@@ -6,13 +6,7 @@ const STORAGE_KEY = "language";
 
 function readInitialLang(): Lang {
   if (typeof window === "undefined") return "zh";
-  const v = window.localStorage.getItem(STORAGE_KEY);
-  return v === "en" ? "en" : "zh";
-}
-
-function applyLang(lang: Lang) {
-  document.documentElement.setAttribute("data-lang", lang);
-  document.documentElement.lang = lang === "en" ? "en" : "zh-TW";
+  return document.documentElement.lang === "en" ? "en" : "zh";
 }
 
 export default function LanguageSwitcher() {
@@ -24,6 +18,9 @@ export default function LanguageSwitcher() {
   useEffect(() => {
     setLang(readInitialLang());
     setHydrated(true);
+    const sync = () => setLang(readInitialLang());
+    document.addEventListener("sofia:language-change", sync);
+    return () => document.removeEventListener("sofia:language-change", sync);
   }, []);
 
   // Close menu on outside click / escape
@@ -45,13 +42,16 @@ export default function LanguageSwitcher() {
 
   const choose = (next: Lang) => {
     setLang(next);
-    applyLang(next);
+    document.documentElement.dataset.lang = next;
+    document.documentElement.lang = next === "en" ? "en" : "zh-TW";
+    document.dispatchEvent(new Event("sofia:language-change"));
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // ignore quota / private mode errors
     }
     setOpen(false);
+    rootRef.current?.querySelector("button")?.focus();
   };
 
   return (

@@ -3,261 +3,92 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import CaptureEye from "@/components/CaptureEye.astro";
-import { workItems, consultingItems, speakingItems, mediaItems, podcastItems } from "@/data/career";
-import T from "@/components/T.astro";
+import Localized from "@/components/Localized.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import PublicRecordList from "@/components/PublicRecordList.astro";
+import { speakingItems, mediaItems, podcastItems } from "@/data/career";
+import { careerIntro, currentRoleDescriptions, earlierRoles, areas } from "@/data/site-copy";
+import { pageMeta } from "@/data/page-meta";
+import { companies, sitePath } from "@/data/site";
+import { cases, casePath } from "@/data/work";
 
-const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const logoUrl = (filename: string) => `${baseUrl}images/logos/${filename}`;
+const recordGroups = [
+  { id: "speaking", title: { zh: "精選演講", en: "Selected talks" }, items: speakingItems },
+  { id: "media", title: { zh: "媒體報導", en: "Press coverage" }, items: mediaItems },
+  { id: "podcasts", title: { zh: "Podcast 與訪談", en: "Podcasts & interviews" }, items: podcastItems },
+];
+const earlierProjects = ["capture", "creative-origin", "dt42"];
 ---
-
-<BaseLayout
-  title="Career"
-  description="演講、媒體報導、Podcast 訪談與工作經歷。了解 Sofia 在 AI、區塊鏈與數位內容驗證領域的專業歷程。"
->
+<BaseLayout metadata={pageMeta["/career/"]}>
   <Header />
-  <main class="pt-24 pb-16">
-    <div class="container max-w-5xl mx-auto px-6">
-      <div class="mb-12 animate-fade-up flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-        <div>
-          <h1 class="font-display text-2xl md:text-3xl font-medium mb-4">
-            <T k="career.title" />
-          </h1>
-          <p class="text-muted-foreground text-lg"><T k="career.description" /></p>
-        </div>
-        <div class="w-48 md:w-56 rounded-xl overflow-hidden flex-shrink-0">
-          <CaptureEye
-            nid="bafkreia5ubvraec2kzmsgjon2kklua5fstlxs6ztbyf7i3exdy75hghgxy"
-            src={`${baseUrl}images/profile/sofia-speak.jpg`}
-            alt="Sofia speaking"
-            imgClass="w-full h-auto"
-          />
+  <main class="site-container space-y-12 pt-28">
+    <div class="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+      <div class="max-w-3xl space-y-4">
+        <h1 class="page-heading"><Localized {...careerIntro.heading} /></h1>
+        <p class="text-lg leading-relaxed text-muted-foreground"><Localized {...careerIntro.copy} /></p>
+      </div>
+      <div class="w-44 shrink-0 overflow-hidden rounded-xl md:w-56">
+        <CaptureEye nid="bafkreia5ubvraec2kzmsgjon2kklua5fstlxs6ztbyf7i3exdy75hghgxy"
+          src={sitePath("/images/profile/sofia-speak.jpg")} alt="嚴世紀在台上演講" altEn="Sofia Yan speaking onstage" />
+      </div>
+    </div>
+
+    <section id="experience" class="space-y-6 border-t border-border pt-8">
+      <span id="work"></span>
+      <SectionHeading title={{ zh: "現職與經歷", en: "Current roles and experience" }} />
+      <div class="space-y-3">
+        <h3 class="font-display text-lg"><Localized zh="目前" en="Current" /></h3>
+        <div class="grid gap-4 md:grid-cols-2">
+          {Object.values(companies).map(({ name, role }, index) => (
+            <article class="site-card space-y-2">
+              <h4 class="font-display text-lg font-medium"><Localized zh={`${name}｜${role.zh}`} en={`${name} · ${role.en}`} /></h4>
+              <p><Localized {...currentRoleDescriptions[index].copy} /></p>
+              <a href={casePath(index === 0 ? cases[0].slug : cases[2].slug)} class="text-link inline-block"><Localized zh="看案例" en="Read case study" /></a>
+            </article>
+          ))}
         </div>
       </div>
-
-      <!-- Work Section -->
-      <section class="mb-16">
-        <div class="flex items-baseline gap-4 border-t border-border pt-4 mb-8">
-          <span class="font-mono text-xs text-muted-foreground">01</span>
-          <h2 class="font-display text-xl font-medium"><T k="career.work" /></h2>
+      <div class="space-y-3">
+        <h3 class="font-display text-lg"><Localized zh="相關經歷" en="Earlier work" /></h3>
+        <div class="grid gap-4 md:grid-cols-3">
+          {earlierRoles.map((role, index) => (
+            <article class="site-card space-y-2">
+              <h4 class="font-display text-lg font-medium"><Localized {...role.title} /></h4>
+              <p><Localized {...role.copy} /></p>
+              <div class="flex flex-wrap gap-3">
+                <a href={sitePath(`/work/#${earlierProjects[index]}`)} class="text-link"><Localized zh="看作品" en="View work" /></a>
+                {index === 0 && <a href={sitePath("/work/#aikea")} class="text-link">AIKEA</a>}
+              </div>
+            </article>
+          ))}
         </div>
-        <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
-          {
-            workItems.map((item) => item.link ? (
-                <a
-                  href={item.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="group relative rounded-lg border border-border/60 transition-colors duration-300 hover:border-primary/40"
-                >
-                  <div class="relative p-5 flex flex-col">
-                    <div class="h-12 mb-4 flex items-center">
-                      {item.logo ? (
-                        <img
-                          src={logoUrl(item.logo)}
-                          alt={item.title}
-                          loading="lazy"
-                          class="max-h-10 max-w-full object-contain filter dark:brightness-0 dark:invert opacity-70 group-hover:opacity-100 transition-opacity"
-                        />
-                      ) : (
-                        <span class="font-mono text-xs uppercase tracking-wider text-muted-foreground">AI Product</span>
-                      )}
-                    </div>
-                    <div>
-                      <h3 class="font-display text-base font-medium mb-2 group-hover:text-primary transition-colors">
-                        {item.title}
-                      </h3>
-                      <p class="text-xs text-muted-foreground line-clamp-3 leading-relaxed">
-                        <span data-l="zh">{item.description}</span>
-                        <span data-l="en">{item.description_en}</span>
-                      </p>
-                    </div>
-                  </div>
-                </a>
-              ) : (
-                <div class="relative rounded-lg border border-border/60">
-                  <div class="relative p-5 flex flex-col">
-                    <div class="h-12 mb-4 flex items-center">
-                      {item.logo ? (
-                        <img
-                          src={logoUrl(item.logo)}
-                          alt={item.title}
-                          loading="lazy"
-                          class="max-h-10 max-w-full object-contain filter dark:brightness-0 dark:invert opacity-70"
-                        />
-                      ) : (
-                        <span class="font-mono text-xs uppercase tracking-wider text-muted-foreground">AI Product</span>
-                      )}
-                    </div>
-                    <div>
-                      <h3 class="font-display text-base font-medium mb-2">
-                        {item.title}
-                      </h3>
-                      <p class="text-xs text-muted-foreground line-clamp-3 leading-relaxed">
-                        <span data-l="zh">{item.description}</span>
-                        <span data-l="en">{item.description_en}</span>
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              ))
-          }
-        </div>
-      </section>
-
-      <!-- AI Consulting & Training -->
-      <section class="mb-16">
-        <div class="flex items-baseline gap-4 border-t border-border pt-4 mb-8">
-          <span class="font-mono text-xs text-muted-foreground">02</span>
-          <h2 class="font-display text-xl font-medium"><T k="career.consulting" /></h2>
-        </div>
-        <div class="grid md:grid-cols-2 gap-4">
-          {
-            consultingItems.map((item) => (
-              <article class="rounded-lg border border-border/60 p-5">
-                <h3 class="font-display text-base font-medium mb-2">
-                  <span data-l="zh">{item.title}</span><span data-l="en">{item.title_en}</span>
-                </h3>
-                <p class="text-sm text-muted-foreground leading-relaxed">
-                  <span data-l="zh">{item.description}</span><span data-l="en">{item.description_en}</span>
-                </p>
-              </article>
-            ))
-          }
-        </div>
-      </section>
-
-      <div class="grid md:grid-cols-2 gap-6">
-        <!-- Speaking -->
-        <section class="h-full flex flex-col">
-          <div class="flex items-baseline gap-4 border-t border-border pt-4 mb-4">
-            <span class="font-mono text-xs text-muted-foreground">03</span>
-            <h2 class="font-display text-xl font-medium"><T k="career.speaking" /></h2>
-          </div>
-          <ul class="divide-y divide-border/60">
-            {
-              speakingItems.map((item) => (
-                <li>
-                  {item.link ? (
-                    <a
-                      href={item.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="group block py-3 text-sm text-foreground/80 hover:text-primary transition-colors"
-                    >
-                      <span data-l="zh">{item.title}</span><span data-l="en">{item.title_en}</span>
-                      <span
-                        aria-hidden="true"
-                        class="ml-1 text-muted-foreground/70 group-hover:text-primary transition-colors"
-                      >↗</span>
-                    </a>
-                  ) : (
-                    <span class="block py-3 text-sm text-foreground/80"><span data-l="zh">{item.title}</span><span data-l="en">{item.title_en}</span></span>
-                  )}
-                </li>
-              ))
-            }
-          </ul>
-        </section>
-
-        <!-- Media -->
-        <section class="h-full flex flex-col">
-          <div class="flex items-baseline gap-4 border-t border-border pt-4 mb-4">
-            <span class="font-mono text-xs text-muted-foreground">04</span>
-            <h2 class="font-display text-xl font-medium"><T k="career.media" /></h2>
-          </div>
-          <ul class="divide-y divide-border/60">
-            {
-              mediaItems.map((item) => (
-                <li>
-                  <a
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="group block py-3"
-                  >
-                    <p class="font-mono text-xs text-muted-foreground uppercase tracking-wider mb-1">
-                      {item.source}
-                    </p>
-                    <p class="text-sm text-foreground/80 group-hover:text-primary transition-colors">
-                      <span data-l="zh">{item.title}</span>
-                      <span data-l="en">{item.title_en}</span>
-                      <span
-                        aria-hidden="true"
-                        class="ml-1 text-muted-foreground/70 group-hover:text-primary transition-colors"
-                      >↗</span>
-                    </p>
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </section>
       </div>
+    </section>
 
-      <!-- Podcast -->
-      <section class="mt-6">
-        <div class="flex items-baseline gap-4 border-t border-border pt-4 mb-4">
-          <span class="font-mono text-xs text-muted-foreground">05</span>
-          <h2 class="font-display text-xl font-medium"><T k="career.podcast" /></h2>
-        </div>
-        <ul class="grid md:grid-cols-2 gap-x-10 gap-y-0">
-          {
-            podcastItems.map((item) => (
-              <li class="border-b border-border/60">
-                <a
-                  href={item.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="group block py-3"
-                >
-                  <p class="font-mono text-xs text-muted-foreground uppercase tracking-wider mb-1">
-                    {item.source}
-                  </p>
-                  <p class="text-sm text-foreground/80 group-hover:text-primary transition-colors">
-                    <span data-l="zh">{item.title}</span>
-                    <span data-l="en">{item.title_en}</span>
-                    <span
-                      aria-hidden="true"
-                      class="ml-1 text-muted-foreground/70 group-hover:text-primary transition-colors"
-                    >↗</span>
-                  </p>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
+    <section id="consulting" class="space-y-5 border-t border-border pt-8">
+      <SectionHeading title={{ zh: "我的三項專長", en: "Areas of work" }} />
+      <div class="grid gap-4 md:grid-cols-3">
+        {areas.map((area) => (
+          <article class="site-card space-y-2">
+            <h3 class="font-display text-lg font-medium"><Localized {...area.title} /></h3>
+            <p><Localized {...area.copy} /></p>
+          </article>
+        ))}
+      </div>
+    </section>
 
-      <section class="mt-16 border-t border-border pt-10 space-y-5">
-        <div class="space-y-2 max-w-2xl">
-          <p class="text-muted-foreground uppercase tracking-widest text-xs font-medium">
-            <span data-l="zh">Speaking</span><span data-l="en">Speaking</span>
-          </p>
-          <h2 class="font-display text-xl md:text-2xl font-medium">
-            <span data-l="zh">如果這些經驗剛好對你的團隊有用</span>
-            <span data-l="en">If this field experience is useful for your team</span>
-          </h2>
-          <p class="text-muted-foreground leading-relaxed">
-            <span data-l="zh">演講與工作坊會把這些 AI 導入、內容溯源、團隊協作的現場，整理成團隊聽得懂、也能帶回去試的版本。</span>
-            <span data-l="en">Talks and workshops turn these AI adoption, content provenance, and team-operation field notes into something teams can understand and try.</span>
-          </p>
-        </div>
-        <div class="flex flex-wrap gap-4">
-          <a
-            href={`${baseUrl}speaker`}
-            class="inline-flex items-center gap-1 px-5 py-3 rounded-md bg-primary text-primary-foreground hover:opacity-90 transition-opacity font-medium"
-          >
-            <span data-l="zh">看演講主題</span><span data-l="en">See speaking topics</span>
-            <span aria-hidden="true">→</span>
-          </a>
-          <a
-            href={`${baseUrl}blog`}
-            class="inline-flex items-center gap-1 px-5 py-3 rounded-md border border-border hover:bg-secondary transition-colors font-medium"
-          >
-            <span data-l="zh">先讀文章</span><span data-l="en">Read essays first</span>
-          </a>
-        </div>
-      </section>
+    <div class="grid gap-8 md:grid-cols-2">
+      {recordGroups.map(({ id, title, items }) => (
+        <section {id} class="border-t border-border pt-5">
+          <SectionHeading {title} />
+          <PublicRecordList {items} />
+        </section>
+      ))}
+    </div>
+
+    <div class="flex flex-wrap gap-4">
+      <a href={sitePath("/work/")} class="button-primary"><Localized zh="看完整作品" en="Explore my work" /></a>
+      <a href={sitePath("/#contact")} class="button-secondary"><Localized zh="討論合作" en="Discuss a partnership" /></a>
     </div>
   </main>
   <Footer />

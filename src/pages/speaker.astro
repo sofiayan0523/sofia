@@ -3,12 +3,24 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import CaptureEye from "@/components/CaptureEye.astro";
+import Localized from "@/components/Localized.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import CopyText from "@/components/CopyText.astro";
+import MailLink from "@/components/MailLink.astro";
+import ContactDetails from "@/components/ContactDetails.astro";
+import { booking, evidence, speakerBio, speakerIntro, topics } from "@/data/speaker-copy";
+import { speakerPhotos } from "@/data/speaker-photos";
+import { contactSubjects, profile, sitePath } from "@/data/site";
+import { consultingItems, speakingItems, tecTalk } from "@/data/career";
+import { pageMeta } from "@/data/page-meta";
 
-const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-
-// FAQ data. `question` / `answer` (zh) are also injected as Schema.org FAQPage
-// via the SEO component; `_en` fields drive the bilingual on-page display.
-const faqs = [
+const baseUrl = sitePath("/");
+const startupTaipeiTalkHref = speakingItems[0].link;
+const bioText = {
+  zh: speakerBio.map(({ zh }) => zh).join("\n\n"),
+  en: speakerBio.map(({ en }) => en).join("\n\n"),
+};
+const originalFaqs = [
   {
     question: "Sofia 通常用什麼語言演講？",
     answer:
@@ -20,10 +32,10 @@ const faqs = [
   {
     question: "演講主題有哪些？可以客製嗎？",
     answer:
-      "四大主軸：（1）文組人也能領導的 AI 導入，（2）AI 同事方法論（Numbers 案例拆解），（3）Code with Vibe：新創團隊的 AI 開發避險課，（4）內容溯源與 AI 時代的信任戰役。可依貴公司產業、團隊規模、AI 成熟度客製。",
+      `${topics.map(({ title }) => title.zh).join("、")}。可依貴公司產業、團隊規模、AI 成熟度客製。`,
     question_en: "What topics are available? Can they be customised?",
     answer_en:
-      "Four pillars: (1) AI adoption a humanities person can lead, (2) the AI coworker methodology (a Numbers teardown), (3) Code with Vibe: AI development risk management for startup teams, (4) content provenance and the trust war of the AI era. Each can be tailored to your industry, team size, and AI maturity.",
+      `${topics.map(({ title }) => title.en).join(" · ")}. Each can be tailored to your industry, team size, and AI maturity.`,
   },
   {
     question: "Sofia 接受怎樣的演講邀約？",
@@ -36,158 +48,71 @@ const faqs = [
   {
     question: "海外活動可以嗎？",
     answer:
-      "可以。Sofia 過去曾在 SXSW (Austin)、AAJA-Asia、UNICRI 等國際場合演講，能處理跨國時差與旅程。",
+      "可以。Sofia 有國際活動經驗，可依時區和地點討論安排。",
     question_en: "Are overseas events possible?",
     answer_en:
-      "Yes. Sofia has spoken at SXSW (Austin), AAJA-Asia, UNICRI and other international venues, and is comfortable with cross-border travel and time zones.",
-  },
-  {
-    question: "為什麼是 Sofia？",
-    answer:
-      "Sofia 的組合比較少見：政大華語教學碩士背景，加上多年 AI 新創共同創辦與成長實務。她擅長把 C2PA、agentic workflow、AI 治理這類工程與治理概念，整理成非工程團隊可以討論、判斷和採取行動的語言。",
-    question_en: "Why Sofia?",
-    answer_en:
-      "She's one of the few speakers who pairs an MA in Teaching Chinese as a Second Language (NCCU) with 7+ years of hands-on AI-startup co-founding. She explains C2PA / agentic workflows / AI governance in language non-technical people understand, instead of just copying engineer concepts.",
+      "Yes. Sofia has experience with international events and can discuss travel and time zones.",
   },
 ];
 
-const speakerEmailHref = "mailto:sofia@numbersprotocol.io?subject=Speaker Booking — [貴公司]&body=Hi Sofia,%0A%0A公司：%0A邀約日期：%0A形式（keynote / workshop / 全天）：%0A主題傾向：%0A聽眾規模與背景：%0A預算區間：%0A%0A謝謝！";
-const speakerLinkedinHref = "https://tw.linkedin.com/in/sofia-yan-b6318a31";
-const startupTaipeiTalkHref = "https://www.startup.taipei/index.php?action=news_detail&id=1566&typeid=1";
-
-const speakerPhotos = [
+const faqs = [
+  ...originalFaqs,
   {
-    nid: "bafkreidbd2rapakt4c374bwpg4m4mpgde6ploqmmeksxtrjjrd5gpkghdy",
-    src: `${baseUrl}images/speaker/code-with-vibe-talk.jpg`,
-    alt: "Sofia Yan speaking beside a Code with Vibe slide about guardrails for startup AI development",
-    captionZh: "Startup@Taipei：Code with Vibe，新創團隊的 AI 開發避險課",
-    captionEn: "Startup@Taipei: Code with Vibe, AI development risk management for startup teams",
-  },
-  {
-    nid: "bafkreifsid5eabm3bavk7nb64h7mbsuwt353b72ncsrm7j5fchj5trlifu",
-    src: `${baseUrl}images/speaker/startup-taipei-panel.jpg`,
-    alt: "Sofia Yan speaking into a microphone during a Startup Taipei session",
-    captionZh: "把 AI 開發速度和風險邊界放在同一張桌上講",
-    captionEn: "Putting AI development speed and risk boundaries on the same table",
-  },
-  {
-    nid: "bafkreibo6i73qxpvizibamw3oic4jmi6x6ko64vvdom64mq6zw3ncucbuq",
-    src: `${baseUrl}images/speaker/community-night-talk.jpg`,
-    alt: "Sofia Yan holding a microphone during an evening community talk",
-    captionZh: "社群現場：用日常語言拆 AI 導入與團隊協作",
-    captionEn: "Community session: unpacking AI adoption and teamwork in plain language",
-  },
-  {
-    nid: "bafkreiatznqymgb73xkl76rwoosrxdjqtjtzpj6jh3k72r22cis7ebc2bq",
-    src: `${baseUrl}images/speaker/digitimes-stage.jpg`,
-    alt: "Sofia Yan presenting on a DIGITIMES stage",
-    captionZh: "DIGITIMES 舞台：把技術趨勢翻成團隊聽得懂的判斷",
-    captionEn: "DIGITIMES stage: translating technical trends into team-level decisions",
+    question: "報價怎麼計算？",
+    question_en: "How is pricing determined?",
+    answer: "報價會依形式、地點、規模與客製深度而定。歡迎在 email 裡先描述場景，我們可以快速判斷適合的規格。",
+    answer_en: "Pricing depends on format, location, audience size, and the degree of customization. Share your context by email so we can discuss a suitable format.",
   },
 ];
 
-const SITE_ORIGIN = "https://sofiayan.cc";
-const CANONICAL = `${SITE_ORIGIN}${baseUrl}speaker`;
 ---
-
-<BaseLayout
-  title="邀請 Sofia 演講 | Speaker Booking"
-  description="邀請 Sofia Yan 為你的團隊 / 企業 / 論壇分享 AI 導入、內容溯源、AI 治理實務經驗。Co-Founder & CGO of Numbers Protocol，從非工程背景出發拆解企業 AI 工作流。"
-  faq={faqs}
->
+<BaseLayout metadata={pageMeta["/speaker/"]} faq={faqs}>
   <Header />
-  <main class="pt-32 pb-20 px-6">
-    <div class="container max-w-3xl mx-auto space-y-16">
+  <main class="site-container space-y-14 pt-28">
+    <section class="max-w-3xl space-y-5">
+      <h1 class="page-heading"><Localized {...speakerIntro.title} /></h1>
+      <p class="text-lg leading-relaxed text-muted-foreground"><Localized {...speakerIntro.copy} /></p>
+      <div class="flex flex-wrap items-start gap-3">
+        <a href="#booking" class="button-primary" data-analytics-event="speaker_booking_section_click" data-cta-location="speaker-hero" data-cta-destination="booking" data-cta-content="speaker-booking"><Localized zh="邀請演講" en="Invite me to speak" /></a>
+        <a href="#topics" class="button-secondary"><Localized zh="挑選主題" en="Explore topics" /></a>
+        <CopyText label={{ zh: "複製講者簡介", en: "Copy speaker bio" }} value={bioText} />
+      </div>
+    </section>
 
-      <!-- Hero -->
-      <section class="space-y-6 animate-fade-up">
-        <p class="text-muted-foreground uppercase tracking-widest text-xs font-medium">
-          <span data-l="zh">Speaker Booking · 演講邀約</span>
-          <span data-l="en">Speaker Booking</span>
-        </p>
-        <h1 class="font-display text-2xl md:text-3xl font-medium leading-tight">
-          <span data-l="zh">
-            邀請一位長期在企業 AI 導入現場工作的人<br class="hidden md:block" />
-            和你的團隊拆解下一步。
-          </span>
-          <span data-l="en">
-            Bring in someone who works inside enterprise AI adoption<br class="hidden md:block" />
-            to help your team unpack the next step.
-          </span>
-        </h1>
-        <p class="text-lg text-foreground/80 leading-relaxed max-w-2xl">
-          <span data-l="zh">
-            不從工具清單開始，也不把工程語言原封不動搬過來；<br />
-            重點是把 AI Agent 的角色、界線和稽核紀錄放回日常工作。
-          </span>
-          <span data-l="en">
-            Not a tool-list lecture or an engineering deep dive —<br />
-            the work is putting AI agent roles, boundaries, and audit trails back into daily operations.
-          </span>
-        </p>
-        <p class="text-base text-foreground/70 leading-relaxed max-w-2xl">
-          <span data-l="zh">
-            Sofia Yan（嚴世紀），Numbers Protocol 共同創辦人與 CGO。
-            政大華語教學碩士，長期在 AI 新創、內容溯源與企業導入現場工作。
-            專長是把企業 AI 導入、內容溯源、AI 治理整理成非工程團隊也能判斷和使用的語言。
-          </span>
-          <span data-l="en">
-            Sofia Yan, Co-Founder & CGO of Numbers Protocol.
-            MA in Teaching Chinese as a Second Language (NCCU), with long-running field work across AI startups, content provenance, and enterprise adoption.
-            Her work is translating enterprise AI adoption, content provenance, and AI governance into language non-engineering teams can judge and use.
-          </span>
-        </p>
-        <!-- Micro-receipts strip — every number traced to source docs -->
-        <div class="flex flex-wrap gap-x-6 gap-y-2 pt-4 text-sm text-muted-foreground">
-          <span>
-            <span data-l="zh">Numbers Protocol 共同創辦與成長策略</span>
-            <span data-l="en">Numbers Protocol co-founding and growth strategy</span>
-          </span>
-          <span>
-            <span data-l="zh">企業 AI 導入 · 內容溯源 · 工作流治理</span>
-            <span data-l="en">Enterprise AI adoption · provenance · workflow governance</span>
-          </span>
-          <span>
-            <span data-l="zh">中英文演講 / 內訓 / workshop</span>
-            <span data-l="en">Bilingual talks, training, and workshops</span>
-          </span>
-          <span>SXSW · UNICRI · GNI · AAJA · APJF · Startup@Taipei · <span data-l="zh">經理人</span><span data-l="en">Manager Today</span></span>
-        </div>
-        <div class="flex flex-wrap gap-4 pt-4">
-          <a
-            href={speakerEmailHref}
-            data-analytics-event="speaker_enquiry_email_click"
-            data-cta-location="speaker-hero"
-            data-cta-destination="email"
-            data-cta-content="speaker-booking-mailto"
-            class="inline-flex items-center gap-1 px-6 py-3 rounded-md bg-primary text-primary-foreground hover:opacity-90 transition-opacity font-medium"
-          >
-            <span data-l="zh">先寄邀約需求</span><span data-l="en">Send an enquiry</span> <span aria-hidden="true">→</span>
-          </a>
-          <button
-            type="button"
-            data-copy-email="sofia@numbersprotocol.io"
-            class="inline-flex items-center gap-1.5 px-6 py-3 rounded-md border border-border hover:bg-secondary transition-colors font-medium text-muted-foreground hover:text-foreground"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="copy-icon"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="check-icon hidden"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            <span data-l="zh" class="copy-text">複製 Email</span>
-            <span data-l="en" class="copy-text">Copy Email</span>
-          </button>
-          <a
-            href="#speaker-fit"
-            class="inline-flex items-center gap-1 px-6 py-3 rounded-md border border-border hover:bg-secondary transition-colors font-medium"
-          >
-            <span data-l="zh">先看適不適合</span><span data-l="en">See if we're a fit</span>
-          </a>
-        </div>
-      </section>
+    <section id="bio" class="space-y-4 border-t border-border pt-8">
+      <SectionHeading title={{ zh: "講者簡介", en: "Speaker bio" }} />
+      <div class="max-w-3xl space-y-3 leading-relaxed">
+        {speakerBio.map((paragraph) => <p><Localized {...paragraph} /></p>)}
+      </div>
+    </section>
 
-      <!-- Fit guide -->
+    <section id="topics" class="space-y-5 border-t border-border pt-8">
+      <SectionHeading title={{ zh: "演講主題", en: "Speaking topics" }} />
+      <div class="grid gap-4 md:grid-cols-2">
+        {topics.map((topic) => (
+          <article class="site-card space-y-2">
+            <h3 class="font-display text-xl font-medium"><Localized {...topic.title} /></h3>
+            <p class="leading-relaxed"><Localized {...topic.copy} /></p>
+          </article>
+        ))}
+      </div>
+      <details class="site-card">
+        <summary class="cursor-pointer font-medium"><Localized zh="企業工作坊可以帶入的問題" en="Questions for a team workshop" /></summary>
+        <ul class="mt-4 grid gap-5 md:grid-cols-2">
+          {consultingItems.map((item) => (
+            <li class="space-y-1">
+              <h3 class="font-medium"><Localized zh={item.title} en={item.title_en} /></h3>
+              <p class="text-sm text-muted-foreground"><Localized zh={item.description} en={item.description_en} /></p>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </section>
+
       <section id="speaker-fit" class="space-y-8 scroll-mt-24">
         <div class="space-y-3">
           <p class="text-muted-foreground uppercase tracking-widest text-xs font-medium">
-            Best fit
+            <Localized zh="適合的場合" en="Best fit" />
           </p>
           <h2 class="font-display text-xl md:text-2xl font-medium">
             <span data-l="zh">什麼場合最適合？</span><span data-l="en">When is it the best fit?</span>
@@ -249,34 +174,7 @@ const CANONICAL = `${SITE_ORIGIN}${baseUrl}speaker`;
             </ul>
           </div>
         </div>
-        <div class="flex flex-wrap gap-4">
-          <a
-            href={speakerEmailHref}
-            data-analytics-event="speaker_enquiry_email_click"
-            data-cta-location="speaker-fit"
-            data-cta-destination="email"
-            data-cta-content="speaker-booking-mailto"
-            class="inline-flex items-center gap-1 px-5 py-3 rounded-md bg-primary text-primary-foreground hover:opacity-90 transition-opacity font-medium"
-          >
-            <span data-l="zh">描述你的場景</span><span data-l="en">Describe your scenario</span> <span aria-hidden="true">→</span>
-          </a>
-          <button
-            type="button"
-            data-copy-email="sofia@numbersprotocol.io"
-            class="inline-flex items-center gap-1.5 px-5 py-3 rounded-md border border-border hover:bg-secondary transition-colors font-medium text-muted-foreground hover:text-foreground"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="copy-icon"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="check-icon hidden"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            <span data-l="zh" class="copy-text">複製 Email</span>
-            <span data-l="en" class="copy-text">Copy Email</span>
-          </button>
-          <a
-            href={`${baseUrl}ai-coworker-methodology`}
-            class="inline-flex items-center gap-1 px-5 py-3 rounded-md border border-border hover:bg-secondary transition-colors font-medium"
-          >
-            <span data-l="zh">先看 AI 同事方法論</span><span data-l="en">Read the AI coworker methodology</span>
-          </a>
-        </div>
+        <a href="#booking" class="button-secondary"><Localized zh="描述你的場景" en="Describe your scenario" /></a>
       </section>
 
       <!-- In-room proof -->
@@ -301,7 +199,8 @@ const CANONICAL = `${SITE_ORIGIN}${baseUrl}speaker`;
                 <CaptureEye
                   nid={photo.nid}
                   src={photo.src}
-                  alt={photo.alt}
+                  alt={photo.altZh}
+                  altEn={photo.alt}
                   mediaClass="block aspect-[4/3] overflow-hidden bg-secondary"
                   imgClass="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
@@ -315,126 +214,8 @@ const CANONICAL = `${SITE_ORIGIN}${baseUrl}speaker`;
         </div>
       </section>
 
-      <!-- Consulting scope -->
-      <section class="space-y-8">
-        <div class="space-y-3">
-          <p class="text-muted-foreground uppercase tracking-widest text-xs font-medium">
-            Scope
-          </p>
-          <h2 class="font-display text-xl md:text-2xl font-medium">
-            <span data-l="zh">我可以幫團隊拆的題目</span>
-            <span data-l="en">What I can help your team unpack</span>
-          </h2>
-          <p class="text-foreground/70 leading-relaxed">
-            <span data-l="zh">如果你們已經知道「要用 AI」，但還卡在要從哪個流程開始、怎麼評估工具、誰來負責後續，我通常會從這幾種題目切進去。</span>
-            <span data-l="en">If your team already knows AI matters but is stuck on where to start, how to evaluate tools, or who owns the follow-through, these are the entry points I usually work from.</span>
-          </p>
-        </div>
-        <div class="grid md:grid-cols-2 gap-4">
-          <div class="rounded-lg border border-border/60 p-5 space-y-2">
-            <h3 class="font-display text-lg font-medium">
-              <span data-l="zh">AI 需求盤點與優先順序</span>
-              <span data-l="en">AI needs mapping and prioritization</span>
-            </h3>
-            <p class="text-sm text-foreground/70 leading-relaxed">
-              <span data-l="zh">把客服、營運、內容生產、知識管理裡真的值得導入 AI 的場景先找出來，不從工具清單開始。</span>
-              <span data-l="en">Find the customer-service, operations, content, and knowledge workflows that are actually worth applying AI to before picking tools.</span>
-            </p>
-          </div>
-          <div class="rounded-lg border border-border/60 p-5 space-y-2">
-            <h3 class="font-display text-lg font-medium">
-              <span data-l="zh">AI Agent 工作流程設計</span>
-              <span data-l="en">AI Agent workflow design</span>
-            </h3>
-            <p class="text-sm text-foreground/70 leading-relaxed">
-              <span data-l="zh">定義 agent 的角色、邊界、交接、稽核紀錄和人類 review 點，讓它真的進到日常流程。</span>
-              <span data-l="en">Define agent roles, boundaries, handoffs, audit trails, and human review points so AI can enter daily work safely.</span>
-            </p>
-          </div>
-          <div class="rounded-lg border border-border/60 p-5 space-y-2">
-            <h3 class="font-display text-lg font-medium">
-              <span data-l="zh">AI 工具與廠商評估</span>
-              <span data-l="en">AI tool and vendor evaluation</span>
-            </h3>
-            <p class="text-sm text-foreground/70 leading-relaxed">
-              <span data-l="zh">協助團隊看懂不同解決方案的能力、限制、資料風險和導入成本，避免買完才發現接不起來。</span>
-              <span data-l="en">Help teams compare capability, constraints, data risk, and implementation cost before committing to a solution.</span>
-            </p>
-          </div>
-          <div class="rounded-lg border border-border/60 p-5 space-y-2">
-            <h3 class="font-display text-lg font-medium">
-              <span data-l="zh">AI 開發避險與技術檢核</span>
-              <span data-l="en">AI development risk review</span>
-            </h3>
-            <p class="text-sm text-foreground/70 leading-relaxed">
-              <span data-l="zh">幫新創與產品團隊拆哪些原型可以放心用 AI 快速試錯，哪些牽涉金流、資安、資料品質或長期維護時一定要工程檢核。</span>
-              <span data-l="en">Help startup and product teams separate safe AI-assisted experiments from work that needs engineering review because of payments, security, data quality, or long-term maintenance.</span>
-            </p>
-          </div>
-          <div class="rounded-lg border border-border/60 p-5 space-y-2">
-            <h3 class="font-display text-lg font-medium">
-              <span data-l="zh">AI 治理與 Vibe Coding 實作</span>
-              <span data-l="en">AI governance and vibe-coding practice</span>
-            </h3>
-            <p class="text-sm text-foreground/70 leading-relaxed">
-              <span data-l="zh">用 TAEA、Vibe Coding 和原型實作，把非工程團隊訓練成看得懂風險、也做得出東西的人。</span>
-              <span data-l="en">Use TAEA, vibe coding, and prototype practice to help non-engineering teams understand risk and build working artifacts.</span>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Topics -->
-      <section class="space-y-8">
-        <h2 class="font-display text-xl md:text-2xl font-medium">
-          <span data-l="zh">主打主題</span><span data-l="en">Signature topics</span>
-        </h2>
-        <div class="space-y-6">
-          <div class="border-l-2 border-primary/30 pl-6">
-            <h3 class="font-display text-xl font-medium mb-2">
-              <span data-l="zh">文組人也能領導的 AI 導入</span>
-              <span data-l="en">AI adoption a humanities person can lead</span>
-            </h3>
-            <p class="text-foreground/70 leading-relaxed">
-              <span data-l="zh">為什麼很多企業 AI pilot 沒有進到日常流程？常見問題不是模型不夠強，而是 AI 沒有被安排角色、界線和 review 方法。這個主題會從非工程背景的 AI 新創現場經驗切入。</span>
-              <span data-l="en">Why do many enterprise AI pilots fail to become daily work? The problem is often not model strength, but the lack of role design, boundaries, and review practice. This topic starts from field notes inside an AI startup, from a non-engineering operator's view.</span>
-            </p>
-          </div>
-          <div class="border-l-2 border-primary/30 pl-6">
-            <h3 class="font-display text-xl font-medium mb-2">
-              <span data-l="zh">AI 同事方法論：Numbers 案例拆解</span>
-              <span data-l="en">The AI coworker methodology: a Numbers teardown</span>
-            </h3>
-            <p class="text-foreground/70 leading-relaxed">
-              <span data-l="zh">用 Numbers 的內部案例，拆解一個團隊如何把 AI 同事分成清楚角色：Amy、Jordan、Clara、小鳳、阿張、老科，各自有工作範圍、權限邊界和人類 review 點。</span>
-              <span data-l="en">Using Numbers' internal practice, this topic breaks down how a team assigns AI coworkers into clear roles: Amy, Jordan, Clara, Xiao-Feng, A-Zhang, and Lao-Ke, each with scope, boundaries, and human review points.</span>
-            </p>
-          </div>
-          <div class="border-l-2 border-primary/30 pl-6">
-            <h3 class="font-display text-xl font-medium mb-2">
-              <span data-l="zh">Code with Vibe：新創團隊的 AI 開發避險課</span>
-              <span data-l="en">Code with Vibe: AI development risk management for startup teams</span>
-            </h3>
-            <p class="text-foreground/70 leading-relaxed">
-              <span data-l="zh">AI 能讓非工程團隊快速做出產品雛形和內部工具，但金流、資安、資料品質和長期維護不能靠「看起來可以跑」就過關。這個主題會拆什麼情境可以用 AI 快速試錯，什麼時候必須請工程師把關。</span>
-              <span data-l="en">AI can help non-engineering teams build prototypes and internal tools quickly, but payments, security, data quality, and long-term maintenance cannot pass just because a demo runs. This topic separates safe rapid experiments from work that needs engineering review.</span>
-            </p>
-          </div>
-          <div class="border-l-2 border-primary/30 pl-6">
-            <h3 class="font-display text-xl font-medium mb-2">
-              <span data-l="zh">內容溯源與 AI 時代的信任戰役</span>
-              <span data-l="en">Content provenance and the trust war of the AI era</span>
-            </h3>
-            <p class="text-foreground/70 leading-relaxed">
-              <span data-l="zh">當生成式 AI 幾秒就能造一張逼真影像，新聞、創作、IP 怎麼保護？C2PA、ERC-7053、TAEA 框架。Numbers 與 UNICRI / Google News Initiative / 伙影的實戰案例。</span>
-              <span data-l="en">When generative AI can fake a photorealistic image in seconds, how do we protect news, creative work, and IP? C2PA, ERC-7053, the TAEA framework — with real cases from Numbers' work with UNICRI, the Google News Initiative, and 伙影.</span>
-            </p>
-          </div>
-        </div>
-      </section>
-
       <!-- Past speaking & credentials -->
-      <section class="space-y-8">
+      <section id="past-talks" class="space-y-8">
         <h2 class="font-display text-xl md:text-2xl font-medium">
           <span data-l="zh">過往演講與課程</span><span data-l="en">Past talks & courses</span>
         </h2>
@@ -456,7 +237,7 @@ const CANONICAL = `${SITE_ORIGIN}${baseUrl}speaker`;
                 <span data-l="en"><strong>"Rebuilding Trust in the AI Era: A Practical Framework for Digital Content Provenance"</strong> (2026)</span>
               </li>
               <li>
-                <strong>"Protecting Creativity in the Age of AI"</strong> <span data-l="zh">— Stage talk（2026）</span><span data-l="en">— stage talk (2026)</span>
+                <a class="text-link" href={speakingItems[9].link}><strong>"Protecting Creativity in the Age of AI"</strong></a> <span data-l="zh">— Stage talk（2026）</span><span data-l="en">— stage talk (2026)</span>
               </li>
               <li>
                 <span data-l="zh"><strong>「職場必備 Vibe Coding 實作課」</strong>，企業內訓系列</span>
@@ -485,10 +266,7 @@ const CANONICAL = `${SITE_ORIGIN}${baseUrl}speaker`;
               <span data-l="zh">國際 panel / 媒體</span><span data-l="en">International panels / media</span>
             </p>
             <ul class="space-y-2 text-sm">
-              <li>
-                <span data-l="zh"><strong>SXSW 2023 Pitch</strong>（Metaverse & Web3 冠軍，Numbers 團隊）</span>
-                <span data-l="en"><strong>SXSW 2023 Pitch</strong> (Metaverse & Web3 winner, Numbers team)</span>
-              </li>
+
               <li>
                 <strong>Asia Pacific Journalism Forum 2025</strong> <span data-l="zh">講者</span><span data-l="en">(speaker)</span>
               </li>
@@ -506,198 +284,68 @@ const CANONICAL = `${SITE_ORIGIN}${baseUrl}speaker`;
                 <span data-l="zh">日內瓦 2024：如何在 AI 驅動的世界對抗假訊息</span>
                 <span data-l="en">Geneva 2024: Fighting disinformation in an AI-driven world</span>
               </li>
+
+
               <li>
+                <a class="text-link" href={tecTalk.link}><Localized zh={tecTalk.title} en={tecTalk.title_en} /></a> · <Localized zh="受訪者" en="Interview guest" />
+              </li>
+
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-display text-lg font-medium"><Localized zh="公司合作與獲獎" en="Company partnerships and awards" /></h3>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li>
+                <span data-l="zh"><strong>SXSW 2023 Pitch</strong>（Metaverse & Web3 冠軍，Numbers 團隊）</span>
+                <span data-l="en"><strong>SXSW 2023 Pitch</strong> (Metaverse & Web3 winner, Numbers team)</span>
+              </li>
+            <li>
                 <strong>UNICRI</strong> <span data-l="zh">（聯合國跨區域犯罪暨司法研究所）合作</span><span data-l="en">(UN Interregional Crime and Justice Research Institute) collaboration</span>
               </li>
-              <li>
+            <li>
                 <strong>Google News Initiative</strong> <span data-l="zh">補助獲獎（2025）</span><span data-l="en">grant recipient (2025)</span>
               </li>
-              <li>
-                <strong>NTU TEC Talk</strong> <span data-l="zh">（台大創創中心 S2EP1）</span><span data-l="en">(NTU entrepreneurship center, S2EP1)</span>
-              </li>
-              <li>
+            <li>
                 <span data-l="zh"><strong>伙影通訊社</strong>（與余志偉攝影記者）</span>
                 <span data-l="en"><strong>伙影 news agency</strong> (with photojournalist Yu Zhi-Wei)</span>
               </li>
-            </ul>
-          </div>
+          </ul>
         </div>
+        <a href={sitePath("/career/#speaking")} class="text-link"><Localized zh="看完整演講紀錄" en="View all speaking engagements" /></a>
       </section>
 
-      <!-- Receipts: real numbers from production -->
-      <section class="space-y-6 bg-card border border-border rounded-xl p-8">
-        <h2 class="font-display text-xl md:text-2xl font-medium">
-          <span data-l="zh">可以拆解的內部案例</span>
-          <span data-l="en">Internal cases we can unpack</span>
-        </h2>
-        <p class="text-sm text-muted-foreground">
-          <span data-l="zh">這些數字保留在 proof context 裡使用，演講時可以回到背後的流程、限制與適用條件，而不只看結果。</span>
-          <span data-l="en">These numbers stay inside a proof context. In a talk, we can trace the workflows, constraints, and conditions behind them, not only the result.</span>
-        </p>
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="space-y-2">
-            <p class="text-xs uppercase tracking-wider text-muted-foreground font-medium">
-              <span data-l="zh">Sofia 在 Numbers Protocol 帶領的成果</span>
-              <span data-l="en">Results Sofia led at Numbers Protocol</span>
-            </p>
-            <ul class="space-y-2 text-sm text-foreground/80">
-              <li>
-                <span data-l="zh">Numbers 平台社群 <strong class="text-foreground">1,000 → 130,000</strong> 人（+12,900%）</span>
-                <span data-l="en">Numbers community <strong class="text-foreground">1,000 → 130,000</strong> (+12,900%)</span>
-              </li>
-              <li>
-                <span data-l="zh">Numbers 內容驗證平台覆蓋 <strong class="text-foreground">190 個國家</strong> · 月流量 <strong class="text-foreground">60 億</strong></span>
-                <span data-l="en">Numbers content-verification platform: <strong class="text-foreground">190 countries</strong> · <strong class="text-foreground">6B</strong> monthly views</span>
-              </li>
-              <li>
-                <span data-l="zh">國際媒體報導 Numbers / Sofia 工作：Politico、Meet Global、Tech Company News、ANI</span>
-                <span data-l="en">International coverage of Numbers / Sofia: Politico, Meet Global, Tech Company News, ANI</span>
-              </li>
-              <li>
-                <span data-l="zh">Vibe Coding 訓練：<strong class="text-foreground">15 分鐘</strong>打造並上線行銷頁面</span>
-                <span data-l="en">Vibe-coding training: build and publish a landing page in <strong class="text-foreground">15 minutes</strong></span>
-              </li>
-            </ul>
-          </div>
-          <div class="space-y-2">
-            <p class="text-xs uppercase tracking-wider text-muted-foreground font-medium">
-              <span data-l="zh">2025 年 4 月全面 AI 導入後（Numbers 內部）</span>
-              <span data-l="en">After full AI adoption in April 2025 (Numbers internal)</span>
-            </p>
-            <ul class="space-y-2 text-sm text-foreground/80">
-              <li>
-                <span data-l="zh">內部 MVP 從需求到完成 <strong class="text-foreground">≤ 24 小時</strong>（原本需要數週）</span>
-                <span data-l="en">Internal MVP from request to done in <strong class="text-foreground">≤ 24 hours</strong> (previously weeks)</span>
-              </li>
-              <li>
-                <span data-l="zh">年度 SaaS / Infra 支出 <strong class="text-foreground">-60%</strong></span>
-                <span data-l="en">Annual SaaS / infra spend <strong class="text-foreground">−60%</strong></span>
-              </li>
-              <li>
-                <span data-l="zh">全職人類同事剩 <strong class="text-foreground">4 位</strong> · 線上 AI 同事 <strong class="text-foreground">15 位</strong> + 實習 8 位</span>
-                <span data-l="en"><strong class="text-foreground">4</strong> full-time human coworkers · <strong class="text-foreground">15</strong> online AI coworkers + 8 interns</span>
-              </li>
-              <li>
-                <span data-l="zh">每位人類同事平均同時跟 <strong class="text-foreground">3 位 AI 同事協作</strong></span>
-                <span data-l="en">Each human works with <strong class="text-foreground">~3 AI coworkers</strong> at once</span>
-              </li>
-              <li>
-                <span data-l="zh">團隊已落地超過 <strong class="text-foreground">100 個微自動化流程</strong></span>
-                <span data-l="en">Team adoption has shipped <strong class="text-foreground">100+ micro-automation workflows</strong></span>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <p class="text-sm text-muted-foreground italic pt-2">
-          <span data-l="zh">Numbers Protocol 是 C2PA 會員、被 NIST AI Risk Management Framework 引用、共同設計 ERC-7053 和 ERC-7517 標準、與 Adobe / Microsoft / Nikon / Reuters 合作、67M+ 數位資產註冊。</span>
-          <span data-l="en">Numbers Protocol is a C2PA member, cited by the NIST AI Risk Management Framework, co-designed the ERC-7053 and ERC-7517 standards, works with Adobe / Microsoft / Nikon / Reuters, and has 67M+ digital assets registered.</span>
-        </p>
-      </section>
 
-      <!-- FAQ -->
-      <section class="space-y-8">
-        <h2 class="font-display text-xl md:text-2xl font-medium">FAQ</h2>
-        <div class="space-y-6">
-          {faqs.map((faq) => (
-            <details class="group border border-border rounded-lg p-5 hover:border-primary/30 transition-colors">
-              <summary class="cursor-pointer font-medium text-foreground flex items-center justify-between">
-                <span>
-                  <span data-l="zh">{faq.question}</span>
-                  <span data-l="en">{faq.question_en}</span>
-                </span>
-                <span class="text-muted-foreground group-open:rotate-45 transition-transform">+</span>
-              </summary>
-              <p class="mt-4 text-foreground/70 leading-relaxed">
-                <span data-l="zh">{faq.answer}</span>
-                <span data-l="en">{faq.answer_en}</span>
-              </p>
-            </details>
-          ))}
-        </div>
-      </section>
+    <section id="evidence" class="site-card space-y-4">
+      <SectionHeading title={{ zh: "團隊實務紀錄", en: "Team results in context" }} intro={evidence} />
+      <div class="flex flex-wrap gap-4">
+        <a href={sitePath("/work/numbers-protocol/#impact")} class="text-link"><Localized zh="看 Numbers Protocol 案例" en="Read the Numbers Protocol case study" /></a>
+        <a href={sitePath("/work/ai-workflows/#impact")} class="text-link"><Localized zh="看 Numbers 團隊 AI 導入案例" en="Read the AI adoption case study" /></a>
+      </div>
+    </section>
 
-      <!-- CTA / Contact -->
-      <section class="space-y-6 border-t border-border pt-12">
-        <h2 class="font-display text-xl md:text-2xl font-medium">
-          <span data-l="zh">邀約方式</span><span data-l="en">How to book</span>
-        </h2>
-        <p class="text-foreground/80 leading-relaxed">
-          <span data-l="zh">目前請以下列任一方式聯絡，48 小時內回覆：</span>
-          <span data-l="en">Reach out through any of the following — reply within 48 hours:</span>
-        </p>
-        <ul class="space-y-3 text-foreground/80">
-          <li>
-            <span data-l="zh">Email：</span><span data-l="en">Email: </span>
-            <a href={speakerEmailHref}
-               data-analytics-event="speaker_enquiry_email_click"
-               data-cta-location="speaker-contact"
-               data-cta-destination="email"
-               data-cta-content="speaker-booking-mailto"
-               class="text-primary underline hover:no-underline mr-2">
-              sofia@numbersprotocol.io
-            </a>
-            <button
-              type="button"
-              data-copy-email="sofia@numbersprotocol.io"
-              class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-border hover:bg-secondary transition-colors text-xs text-muted-foreground hover:text-foreground font-medium"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="copy-icon"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="check-icon hidden"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span data-l="zh" class="copy-text">複製</span>
-              <span data-l="en" class="copy-text">Copy</span>
-            </button>
-          </li>
-          <li>
-            <span data-l="zh">LinkedIn DM：</span><span data-l="en">LinkedIn DM: </span>
-            <a href={speakerLinkedinHref}
-               target="_blank" rel="noopener noreferrer"
-               data-analytics-event="speaker_enquiry_linkedin_click"
-               data-cta-location="speaker-contact"
-               data-cta-destination="linkedin"
-               data-cta-content="speaker-booking-linkedin"
-               class="text-primary underline hover:no-underline">
-              linkedin.com/in/sofia-yan-b6318a31
-            </a>
-          </li>
-        </ul>
-        <p class="text-sm text-muted-foreground italic pt-4">
-          <span data-l="zh">報價會依形式、地點、規模與客製深度而定。歡迎在 email 裡先描述場景，我們可以快速判斷適合的規格。</span>
-          <span data-l="en">Pricing depends on format, location, scale, and customisation. Describe your scenario in the email and we can quickly suggest the right format.</span>
-        </p>
-      </section>
+    <section id="faq" class="space-y-4">
+      <SectionHeading title={{ zh: "常見問題", en: "FAQ" }} />
+      {faqs.map((faq) => (
+        <details class="site-card">
+          <summary class="cursor-pointer font-medium"><Localized zh={faq.question} en={faq.question_en} /></summary>
+          <p class="mt-3 leading-relaxed"><Localized zh={faq.answer} en={faq.answer_en} /></p>
+        </details>
+      ))}
+    </section>
 
-    </div>
+    <section id="booking" class="space-y-5 border-t border-border pt-8">
+      <SectionHeading title={{ zh: "邀約方式", en: "How to book" }} intro={booking} />
+      <div class="flex flex-wrap gap-4">
+        <MailLink class="button-primary" subject={contactSubjects.speaking}
+          label={{ zh: "寄出演講邀約", en: "Email a speaking inquiry" }}
+          data-analytics-event="speaker_enquiry_email_click" data-cta-location="speaker-contact"
+          data-cta-destination="email" data-cta-content="speaker-booking-mailto" />
+        <a href={profile.linkedin} class="button-secondary" data-analytics-event="speaker_enquiry_linkedin_click"
+          data-cta-location="speaker-contact" data-cta-destination="linkedin" data-cta-content="speaker-booking-linkedin">LinkedIn</a>
+      </div>
+      <ContactDetails showLinkedIn={false} />
+    </section>
   </main>
   <Footer />
 </BaseLayout>
-
-<script is:inline>
-  document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll("[data-copy-email]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const email = btn.getAttribute("data-copy-email");
-        navigator.clipboard.writeText(email).then(() => {
-          const copyIcon = btn.querySelector(".copy-icon");
-          const checkIcon = btn.querySelector(".check-icon");
-          const copyTexts = btn.querySelectorAll(".copy-text");
-
-          if (copyIcon) copyIcon.classList.add("hidden");
-          if (checkIcon) checkIcon.classList.remove("hidden");
-
-          copyTexts.forEach((textSpan) => {
-            const originalText = textSpan.textContent;
-            const isZh = textSpan.getAttribute("data-l") === "zh";
-            textSpan.textContent = isZh ? "已複製！" : "Copied!";
-            setTimeout(() => {
-              textSpan.textContent = originalText;
-              if (copyIcon) copyIcon.classList.remove("hidden");
-              if (checkIcon) checkIcon.classList.add("hidden");
-            }, 2000);
-          });
-        }).catch((err) => {
-          console.error("Could not copy text: ", err);
-        });
-      });
-    });
-  });
-</script>

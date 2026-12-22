@@ -1,0 +1,19 @@
+---
+import Localized from "./Localized.astro";
+import { profile, type Localized as Text } from "@/data/site";
+
+interface Props {
+  subject: Text;
+  label: Text;
+  class?: string;
+  "data-analytics-event"?: string;
+  "data-cta-location"?: string;
+  "data-cta-destination"?: string;
+  "data-cta-content"?: string;
+}
+const { subject, label, ...attributes } = Astro.props;
+const draft = (line: string) => `mailto:${profile.email}?subject=${encodeURIComponent(line)}`;
+---
+<a {...attributes} href={draft(subject.zh)} data-mail-zh={draft(subject.zh)} data-mail-en={draft(subject.en)}>
+  <Localized {...label} />
+</a>

@@ -1,0 +1,7 @@
+---
+import type { Localized } from "@/data/site";
+
+interface Props extends Localized {}
+const { zh, en } = Astro.props;
+---
+<span data-l="zh" lang="zh-TW">{zh}</span><span data-l="en" lang="en">{en}</span>

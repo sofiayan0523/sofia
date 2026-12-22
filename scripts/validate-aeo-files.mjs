@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 
 const cwd = process.cwd();
 const checks = [];
+const read = (file) => readFileSync(resolve(cwd, file), "utf-8");
 
 function check(label, fn) {
   try {
@@ -104,38 +105,26 @@ check("src/components/SEO.astro has 5 schema types", () => {
   return "all 5 schemas declared";
 });
 
-check("src/pages/speaker.astro exists with FAQ", () => {
-  const raw = readFileSync(resolve(cwd, "src/pages/speaker.astro"), "utf-8");
-  if (!raw.includes("faqs")) throw new Error("no faqs array");
-  if (!raw.includes("Numbers Protocol")) throw new Error("no Numbers Protocol mention");
-  return "speaker page complete";
+check("Speaker page uses the approved copy, public booking, and FAQ data", () => {
+  const page = read("src/pages/speaker.astro");
+  const copy = read("src/data/speaker-copy.ts");
+  for (const marker of ['id="booking"', 'id="topics"', 'id="evidence"', 'faq={faqs}', "speakerIntro.title"]) {
+    if (!page.includes(marker)) throw new Error(`missing ${marker}`);
+  }
+  if (!copy.includes("讓團隊帶著一個真實的工作問題來。") || !copy.includes("Bring a real work problem to the room.")) {
+    throw new Error("missing bilingual speaker headline");
+  }
+  return "approved bilingual headline, FAQ, and booking anchors present";
 });
 
-check("src/pages/speaker.astro hero has stable Sofia positioning", () => {
-  const raw = readFileSync(resolve(cwd, "src/pages/speaker.astro"), "utf-8");
-  if (raw.includes("踩雷") || raw.includes("XD")) {
-    throw new Error("hero should avoid high-exposure snark");
+check("About page uses the approved education and roles copy", () => {
+  const page = read("src/pages/about.astro");
+  const copy = read("src/data/site-copy.ts");
+  if (!page.includes("about.body")) throw new Error("About page does not use the approved bio");
+  for (const marker of ["National Chengchi University", "National Taipei University of Education", "roleInProse.omni", "roleInProse.numbers"]) {
+    if (!copy.includes(marker)) throw new Error(`missing ${marker}`);
   }
-  if (!raw.includes("長期在企業 AI 導入現場工作")) throw new Error("missing field-operator positioning");
-  if (!raw.includes("不從工具清單開始")) throw new Error("missing non-tool-list framing");
-  if (!raw.includes("AI Agent 的角色、界線和稽核紀錄")) {
-    throw new Error("missing AI workflow scope framing");
-  }
-  if (!raw.includes("Micro-receipts")) throw new Error("missing micro-receipts strip");
-  return "stable hero positioning present without high-exposure snark";
-});
-
-check("src/pages/about.astro has credentials section", () => {
-  const raw = readFileSync(resolve(cwd, "src/pages/about.astro"), "utf-8");
-  if (!raw.includes("Credentials & Speaking") && !raw.includes("E-E-A-T")) {
-    // either header marker accepted
-  }
-  if (!raw.includes("NCCU") && !raw.includes("政治大學")) throw new Error("missing NCCU mention");
-  if (!raw.includes("NTUE") && !raw.includes("臺北教育大學")) throw new Error("missing NTUE mention");
-  if (!raw.includes("ERC-7053")) throw new Error("missing ERC-7053 mention");
-  if (!raw.includes("SXSW")) throw new Error("missing SXSW mention");
-  if (!raw.includes("UNICRI")) throw new Error("missing UNICRI mention");
-  return "all 5 key credentials present";
+  return "both education and both companies are represented in the bilingual bio";
 });
 
 check("public/llms.txt follows llmstxt.org spec", () => {

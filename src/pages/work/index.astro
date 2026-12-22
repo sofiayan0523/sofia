@@ -1,0 +1,51 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Localized from "@/components/Localized.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import WorkCards from "@/components/WorkCards.astro";
+import { pageMeta } from "@/data/page-meta";
+import { workIntro } from "@/data/work-copy";
+import { categoryGroups, casePath } from "@/data/work";
+import { sitePath } from "@/data/site";
+---
+<BaseLayout metadata={pageMeta["/work/"]}>
+  <Header />
+  <main class="site-container space-y-14 pt-28">
+    <div class="max-w-3xl space-y-4">
+      <h1 class="page-heading"><Localized {...workIntro.heading} /></h1>
+      <p class="text-lg leading-relaxed text-muted-foreground"><Localized {...workIntro.copy} /></p>
+    </div>
+    <WorkCards />
+    {categoryGroups.map((group) => (
+      <section class="space-y-5 border-t border-border pt-8">
+        <SectionHeading title={group.title} />
+        {group.cases.length > 0 && (
+          <ul class="flex flex-wrap gap-x-6 gap-y-3">
+            {group.cases.map((item) => (
+              <li><a href={casePath(item.slug)} class="text-link">
+                {item.id === "workflow"
+                  ? <Localized zh="Numbers 團隊 AI 導入" en="AI adoption at Numbers" />
+                  : <Localized {...item.company} />}
+              </a></li>
+            ))}
+          </ul>
+        )}
+        {group.projects.length > 0 && (
+          <div class="grid gap-4 sm:grid-cols-2">
+            {group.projects.map((project) => (
+              <article id={project.id} class="site-card flex flex-col gap-3">
+                {project.logo && <img src={sitePath(`images/logos/${project.logo}`)} alt="" loading="lazy" class="mb-2 h-9 max-w-full self-start object-contain dark:brightness-0 dark:invert" />}
+                <h3 class="font-display text-xl font-medium"><Localized {...project.title} /></h3>
+                <p class="flex-1 text-muted-foreground leading-relaxed"><Localized {...project.copy} /></p>
+                <a class="text-link self-start" href={project.url}><Localized {...project.action} /></a>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+    ))}
+  </main>
+  <Footer />
+</BaseLayout>

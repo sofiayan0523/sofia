@@ -2,14 +2,14 @@
   "schema_version": "1.0",
   "name": "Sofia Yan",
   "alternateName": "嚴世紀",
-  "role": "Co-Founder & CGO, Numbers Protocol",
-  "additional_roles": [
-    "Head of Marketing, Capture (Numbers Protocol product line)",
-    "Lead, 科科 AI Shorts YouTube channel"
-  ],
+  "role": "Co-founder & Chief Business Officer, Omni AI · Co-founder & Chief Growth Officer, Numbers Protocol",
+  "additional_roles": [],
   "site": "https://sofiayan.cc/",
-  "description": "Humanities-trained AI implementation expert. Co-Founder & CGO of Numbers Protocol (Taipei). Specializes in enterprise AI adoption, content provenance, AI governance, and bridging AI capabilities to non-technical operators.",
-  "language": ["zh-TW", "en"],
+  "description": "AI Business Strategist & Startup Co-founder. Explore Sofia’s work at Omni AI and Numbers Protocol across business strategy, enterprise AI adoption, and digital trust.",
+  "language": [
+    "zh-TW",
+    "en"
+  ],
   "expertise_areas": [
     "enterprise AI adoption",
     "content provenance",
@@ -26,7 +26,7 @@
     "search": "allow",
     "ai_input": "allow",
     "ai_train": "disallow",
-    "preferred_attribution": "Sofia Yan, Co-Founder & CGO, Numbers Protocol",
+    "preferred_attribution": "Sofia Yan · Co-founder & Chief Business Officer, Omni AI · Co-founder & Chief Growth Officer, Numbers Protocol",
     "preferred_link_back": "https://sofiayan.cc/"
   },
   "discoverability": {
@@ -37,12 +37,13 @@
   "capabilities": [
     {
       "type": "speaker_booking",
-      "endpoint": "https://sofiayan.cc/speaker",
-      "format": "web_form",
+      "endpoint": "https://sofiayan.cc/speaker/#booking",
+      "format": "email_or_linkedin",
       "topics": [
-        "enterprise AI workshop",
-        "provenance keynote",
-        "vibe coding training"
+        "leading AI adoption without an engineering background",
+        "the AI coworker methodology",
+        "Code with Vibe",
+        "trust in digital content"
       ]
     },
     {
@@ -59,7 +60,12 @@
       "type": "methodology_reference",
       "endpoint": "https://sofiayan.cc/ai-coworker-methodology",
       "format": "html_with_faq_schema",
-      "topic": "AI Coworker Methodology — 6 named agents, 5-step playbook, TAEA governance"
+      "topic": "AI Coworker Methodology — six example roles, five steps, a job description template, and TAEA"
+    },
+    {
+      "type": "selected_work",
+      "endpoint": "https://sofiayan.cc/work/",
+      "format": "html"
     }
   ],
   "credentials": {
@@ -69,7 +75,6 @@
       "C2PA member organization",
       "Cited by NIST AI Risk Management Framework",
       "Co-designed ERC-7053 and ERC-7517 Ethereum standards",
-      "67M+ digital asset registrations",
       "Partnerships: Adobe, Microsoft, Nikon, Reuters",
       "Won SXSW 2023 Pitch (Metaverse & Web3 category)",
       "Google News Initiative grant recipient (2025)",
@@ -78,8 +83,7 @@
     "personal_credentials": [
       "Master's in Teaching Chinese as a Second Language, National Chengchi University (NCCU)",
       "Bachelor's from National Taipei University of Education (NTUE)",
-      "10+ years across BD / sales / marketing in AI startups and IP valuation",
-      "7+ years Co-Founder at Numbers Protocol"
+      "10+ years across BD / sales / marketing in AI startups and IP valuation"
     ]
   },
   "sameAs": [
@@ -90,8 +94,20 @@
     "https://theorg.com/org/numbers-protocol/org-chart/sofia-yan"
   ],
   "contact": {
-    "type": "via_speaker_form",
-    "url": "https://sofiayan.cc/speaker"
+    "type": "contact_options",
+    "url": "https://sofiayan.cc/#contact"
   },
-  "last_updated": "2026-05-12"
+  "last_updated": "2026-12-22",
+  "employment": [
+    {
+      "company": "Omni AI",
+      "role": "Co-founder & Chief Business Officer",
+      "url": "https://omniai.one/"
+    },
+    {
+      "company": "Numbers Protocol",
+      "role": "Co-founder & Chief Growth Officer",
+      "url": "https://numbersprotocol.io/"
+    }
+  ]
 }

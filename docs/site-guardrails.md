@@ -8,16 +8,18 @@ This document turns Actions 17 and 18 into a maintenance checklist. The site sho
 
 | Route | Primary job | Primary CTA | Secondary CTA |
 |---|---|---|---|
-| `/` | Positioning and routing hub | `/speaker` for business visitors | `/blog` and `/about` for readers / credibility |
-| `/about` | Personal origin story and credibility | `/blog` after story | `/speaker` after proof |
-| `/career` | Chronological proof archive | `/speaker` after speaking / media proof | `/blog` for current thinking |
-| `/speaker` | Conversion page for talks and workshops | email enquiry | LinkedIn DM |
-| `/ai-coworker-methodology` | Owned framework / canonical reference | `/speaker` | related AI pillar posts and Numbers / Omni infrastructure |
-| `/blog` | Essays, search, and discovery | AI series / post grid | category-aware post CTAs |
+| `/` | Current roles, selected work, and contact routes | `/work/` | `/#contact` and `/speaker/#booking` |
+| `/work` | Case studies and public projects | Three case study pages | Categorized project links |
+| `/about` | Personal origin story | `/career/` | `/#contact` |
+| `/career` | Current and earlier roles, speaking, press, and interview archive | `/work/` | `/#contact` |
+| `/speaker` | Talks, workshops, and enquiries | `#booking` | `#topics` |
+| `/ai-coworker-methodology` | Roles, examples, and a reusable playbook | `#canvas` | `/work/ai-workflows/` |
+| `/blog` | Essays, search, and discovery | AI series and chronological post grid | Essay-specific related links |
 
 ## Blog Post CTA Rules
 
-- `ai-insights` posts should point to `/ai-coworker-methodology` first and `/speaker` second, only after the essay body and series context.
+- The four featured essays link respectively to the AI workflow case, methodology, enterprise AI contact, or About, as defined in `src/data/writing.ts`.
+- Other `ai-insights` posts should point to `/ai-coworker-methodology` first and `/speaker` second after the essay body.
 - `travel` posts should point to `/about` first and `/blog` second. They should not route to `/speaker` by default.
 - Future `thoughts` posts should choose based on the essay role:
   - founder / AI field note: `/ai-coworker-methodology` or `/speaker`
@@ -27,7 +29,7 @@ This document turns Actions 17 and 18 into a maintenance checklist. The site sho
 ## Authority Signal Rules
 
 - Keep quantitative claims in pages that carry proof context, especially `/speaker`, `/career`, and source-backed posts.
-- Do not promote claims like `7+`, `13萬`, `60億`, or `67M+` in hero copy unless the same page also provides source ownership.
+- The two Numbers historical figures on the home page carry a visible team attribution and link to their context. Keep unverified quantities out of current promotional copy.
 - Use public receipts, source links, or context notes instead of stacking proof metrics in every section.
 - Keep playful and travel links separated from professional conversion paths.
 

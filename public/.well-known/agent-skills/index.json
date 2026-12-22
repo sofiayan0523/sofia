@@ -26,14 +26,14 @@
       "entrypoint": "https://sofiayan.cc/llms.txt",
       "input_modes": ["web_url"],
       "output_modes": ["markdown", "json"],
-      "preferred_attribution": "Sofia Yan, Co-Founder & CGO, Numbers Protocol",
+      "preferred_attribution": "Sofia Yan · Co-founder & Chief Business Officer, Omni AI · Co-founder & Chief Growth Officer, Numbers Protocol",
       "license_signal": "search=yes, ai-input=yes, ai-train=no"
     },
     {
       "id": "route-speaker-enquiry",
       "name": "Route speaker or workshop enquiry",
       "type": "contact_routing",
-      "entrypoint": "https://sofiayan.cc/speaker/",
+      "entrypoint": "https://sofiayan.cc/speaker/#booking",
       "input_modes": ["web_url"],
       "output_modes": ["html"],
       "suitable_for": [

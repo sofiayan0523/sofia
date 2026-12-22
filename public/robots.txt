@@ -83,6 +83,6 @@ Allow: /
 # agent.json: machine-readable agent capability + licensing manifest
 # AI model training is NOT permitted (ai-train=no). Search indexing and AI input
 # (answering with citation) are allowed; required credit when citing:
-# "Sofia Yan, Co-Founder & CGO, Numbers Protocol". See /llms.txt and /agent.json.
+# "Sofia Yan · Co-founder & Chief Business Officer, Omni AI · Co-founder & Chief Growth Officer, Numbers Protocol". See /llms.txt and /agent.json.
 
 Sitemap: https://sofiayan.cc/sitemap-index.xml

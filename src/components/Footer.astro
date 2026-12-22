@@ -1,28 +1,19 @@
 ---
 import T from "@/components/T.astro";
-import type { TranslationKey } from "@/i18n";
+import Localized from "./Localized.astro";
+import { navItems, profile, sitePath } from "@/data/site";
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const year = new Date().getFullYear();
 
-const navLinks: { path: string; key: TranslationKey }[] = [
-  { path: "/", key: "nav.home" },
-  { path: "/about", key: "nav.about" },
-  { path: "/blog", key: "nav.blog" },
-  { path: "/career", key: "nav.career" },
-  { path: "/speaker", key: "nav.speaker" },
-  { path: "/ai-coworker-methodology", key: "nav.methodology" },
-];
-
 const externalLinks = [
   { url: "https://x.com/sofia_numbers", label: "Twitter" },
-  { url: "https://www.linkedin.com/in/sofia-yan-b6318a31/", label: "LinkedIn" },
+  { url: profile.linkedin, label: "LinkedIn" },
   { url: "https://github.com/sofiayan0523", label: "GitHub" },
-  { url: "mailto:sag305320@gmail.com", label: "Email" },
+  { url: `mailto:${profile.email}`, label: "Email" },
 ];
 
-const href = (path: string) =>
-  path === "/" ? baseUrl : `${baseUrl.replace(/\/$/, "")}${path}`;
+
 ---
 
 <footer class="border-t border-border py-12 mt-24">
@@ -31,7 +22,7 @@ const href = (path: string) =>
       <div>
         <a href={baseUrl} class="font-display text-lg font-medium">Sofia Yan</a>
         <p class="text-muted-foreground text-sm mt-2 max-w-xs">
-          <T k="footer.tagline" />
+          <Localized {...profile.tagline} />
         </p>
       </div>
 
@@ -42,9 +33,9 @@ const href = (path: string) =>
           </p>
           <div class="flex flex-col gap-2">
             {
-              navLinks.map((item) => (
+              navItems.map((item) => (
                 <a
-                  href={href(item.path)}
+                  href={sitePath(item.path)}
                   class="text-foreground/80 hover:text-foreground transition-colors"
                 >
                   <T k={item.key} />

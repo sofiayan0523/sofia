@@ -1,0 +1,15 @@
+---
+import Localized from "./Localized.astro";
+import type { Localized as Text } from "@/data/site";
+
+interface Props {
+  title: Text;
+  intro?: Text;
+  id?: string;
+}
+const { title, intro, id } = Astro.props;
+---
+<div class="max-w-3xl space-y-3">
+  <h2 id={id} class="font-display text-xl font-medium md:text-2xl"><Localized {...title} /></h2>
+  {intro && <p class="text-muted-foreground leading-relaxed"><Localized {...intro} /></p>}
+</div>

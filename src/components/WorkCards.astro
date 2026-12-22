@@ -1,0 +1,14 @@
+---
+import Localized from "./Localized.astro";
+import { casePath, cases } from "@/data/work";
+---
+<div class="grid gap-4 md:grid-cols-3">
+  {cases.map((item) => (
+    <a href={casePath(item.slug)} class="site-card group flex h-full flex-col gap-3 transition-colors hover:border-primary/50">
+      <p class="text-sm font-medium text-muted-foreground"><Localized {...item.company} /></p>
+      <h3 class="font-display text-xl font-medium group-hover:text-primary"><Localized {...item.title} /></h3>
+      <p class="flex-1 text-sm leading-relaxed text-muted-foreground"><Localized {...item.summary} /></p>
+      <span class="text-link text-sm"><Localized zh="看案例" en="Read case study" /> <span aria-hidden="true">→</span></span>
+    </a>
+  ))}
+</div>
