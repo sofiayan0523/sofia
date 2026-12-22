@@ -1,7 +1,12 @@
 ---
 import type { Localized } from "@/data/site";
+import { breakAfterFullStops } from "@/lib/sentence-lines";
 
-interface Props extends Localized {}
-const { zh, en } = Astro.props;
+interface Props extends Localized {
+  sentenceLines?: boolean;
+}
+
+const { zh, en, sentenceLines = false } = Astro.props;
+const lineClass = sentenceLines ? "whitespace-pre-line" : undefined;
 ---
-<span data-l="zh" lang="zh-TW">{zh}</span><span data-l="en" lang="en">{en}</span>
+<span data-l="zh" lang="zh-TW" class={lineClass}>{sentenceLines ? breakAfterFullStops(zh, "zh") : zh}</span><span data-l="en" lang="en" class={lineClass}>{sentenceLines ? breakAfterFullStops(en, "en") : en}</span>

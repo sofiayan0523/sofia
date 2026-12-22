@@ -11,6 +11,7 @@ import Reactions from "@/components/Reactions";
 import type { TranslationKey } from "@/i18n";
 import Localized from "@/components/Localized.astro";
 import ReadingList from "@/components/ReadingList.astro";
+import { breakAfterFullStops } from "@/lib/sentence-lines";
 import { articleContext, articleLanguage, findWriting, publishedDate, readingLinks } from "@/data/writing";
 import { authorBio } from "@/data/writing-copy";
 
@@ -94,7 +95,7 @@ const contextualCta =
       </a>
 
       <div data-l="en" lang="en" class="p-4 mb-8 rounded-lg bg-secondary/50 border border-border text-sm text-muted-foreground leading-relaxed" data-pagefind-ignore>
-        <strong>{articleLanguage.en}</strong>{intro && <p class="mt-1">{intro.summary.en}</p>}
+        <strong>{articleLanguage.en}</strong>{intro && <p class="mt-1 whitespace-pre-line">{breakAfterFullStops(intro.summary.en, "en")}</p>}
       </div>
 
       <header class="space-y-4 mb-8">
@@ -114,7 +115,7 @@ const contextualCta =
 
         {
           post.data.excerpt && (
-            <p data-l="zh" lang="zh-TW" class="text-lg text-muted-foreground">{post.data.excerpt}</p>
+            <p data-l="zh" lang="zh-TW" class="whitespace-pre-line text-lg text-muted-foreground">{breakAfterFullStops(post.data.excerpt, "zh")}</p>
           )
         }
       </header>
@@ -177,7 +178,7 @@ const contextualCta =
 
       <section class="site-card mt-10 space-y-3" data-pagefind-ignore>
         <h2 class="font-display text-xl font-medium"><Localized zh="關於作者" en="About the author" /></h2>
-        <p class="leading-relaxed"><Localized {...authorBio} /></p>
+        <p class="leading-relaxed"><Localized {...authorBio} sentenceLines /></p>
         {related && (
           <div class="space-y-2">
             {currentSlug === "zero-to-ai-native" && <p class="text-sm text-muted-foreground"><Localized {...articleContext} /></p>}
@@ -203,8 +204,7 @@ const contextualCta =
                 <span data-l="en">{contextualCta.titleEn}</span>
               </h2>
               <p class="text-sm text-muted-foreground leading-relaxed">
-                <span data-l="zh">{contextualCta.descriptionZh}</span>
-                <span data-l="en">{contextualCta.descriptionEn}</span>
+                <Localized zh={contextualCta.descriptionZh} en={contextualCta.descriptionEn} sentenceLines />
               </p>
             </div>
 

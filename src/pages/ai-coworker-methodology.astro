@@ -27,7 +27,7 @@ const decisionColumns = [
       <section class="space-y-5">
         <h1 class="page-heading"><Localized {...methodology.title} /></h1>
         <p class="font-display text-xl font-medium"><Localized {...methodology.subtitle} /></p>
-        <p class="text-lg leading-relaxed text-muted-foreground"><Localized {...methodology.intro} /></p>
+        <p class="text-lg leading-relaxed text-muted-foreground"><Localized {...methodology.intro} sentenceLines /></p>
         <div class="flex flex-wrap gap-4">
           <a href="#canvas" class="button-primary"><Localized zh="試寫一份職務說明" en="Draft a role" /></a>
           <a href={sitePath("/work/ai-workflows/")} class="button-secondary"><Localized zh="看完整案例" en="Read the case study" /></a>
@@ -40,7 +40,7 @@ const decisionColumns = [
           {roles.map((role) => (
             <article class="site-card space-y-2">
               <h3 class="font-display text-lg font-medium"><Localized {...role.name} /></h3>
-              <p class="leading-relaxed"><Localized {...role.copy} /></p>
+              <p class="leading-relaxed"><Localized {...role.copy} sentenceLines /></p>
             </article>
           ))}
         </div>
@@ -110,12 +110,14 @@ const decisionColumns = [
         </h2>
         <p class="text-foreground/80 leading-relaxed">
           <span data-l="zh">
-            每一次交辦都要留下輸入資料、交付版本、負責人、審核決定與修正紀錄，下一位同事才能接手。Numbers Protocol 的 TAEA 原則
+            每一次交辦都要留下輸入資料、交付版本、負責人、審核決定與修正紀錄，下一位同事才能接手。<br />
+            Numbers Protocol 的 TAEA 原則
             ，<strong>Transparent</strong>、<strong>Auditable</strong>、<strong>Explainable</strong>、<strong>Agentic</strong>
             ，在這裡比較像日常檢查清單：人要知道 AI 在做什麼、留下什麼紀錄、為什麼這樣判斷，以及什麼時候需要升級給真人。
           </span>
           <span data-l="en">
-            For each handoff, we keep the inputs, the delivered version, the owner, the review decision, and any corrections so another teammate can take over. Numbers Protocol's TAEA principles
+            For each handoff, we keep the inputs, the delivered version, the owner, the review decision, and any corrections so another teammate can take over.<br />
+            Numbers Protocol's TAEA principles
             (<strong>Transparent</strong>, <strong>Auditable</strong>, <strong>Explainable</strong>, <strong>Agentic</strong>)
             act like an operating checklist: people should know what AI is doing, what record it leaves, why it made a judgment, and when the work should escalate to a human.
           </span>

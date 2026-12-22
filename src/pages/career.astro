@@ -25,7 +25,7 @@ const earlierProjects = ["capture", "creative-origin", "dt42"];
     <div class="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
       <div class="max-w-3xl space-y-4">
         <h1 class="page-heading"><Localized {...careerIntro.heading} /></h1>
-        <p class="text-lg leading-relaxed text-muted-foreground"><Localized {...careerIntro.copy} /></p>
+        <p class="text-lg leading-relaxed text-muted-foreground"><Localized {...careerIntro.copy} sentenceLines /></p>
       </div>
       <div class="w-44 shrink-0 overflow-hidden rounded-xl md:w-56">
         <CaptureEye nid="bafkreia5ubvraec2kzmsgjon2kklua5fstlxs6ztbyf7i3exdy75hghgxy"
@@ -42,7 +42,7 @@ const earlierProjects = ["capture", "creative-origin", "dt42"];
           {Object.values(companies).map(({ name, role }, index) => (
             <article class="site-card space-y-2">
               <h4 class="font-display text-lg font-medium"><Localized zh={`${name}｜${role.zh}`} en={`${name} · ${role.en}`} /></h4>
-              <p><Localized {...currentRoleDescriptions[index].copy} /></p>
+              <p><Localized {...currentRoleDescriptions[index].copy} sentenceLines /></p>
               <a href={casePath(index === 0 ? cases[0].slug : cases[2].slug)} class="text-link inline-block"><Localized zh="看案例" en="Read case study" /></a>
             </article>
           ))}
@@ -54,7 +54,7 @@ const earlierProjects = ["capture", "creative-origin", "dt42"];
           {earlierRoles.map((role, index) => (
             <article class="site-card space-y-2">
               <h4 class="font-display text-lg font-medium"><Localized {...role.title} /></h4>
-              <p><Localized {...role.copy} /></p>
+              <p><Localized {...role.copy} sentenceLines /></p>
               <div class="flex flex-wrap gap-3">
                 <a href={sitePath(`/work/#${earlierProjects[index]}`)} class="text-link"><Localized zh="看作品" en="View work" /></a>
                 {index === 0 && <a href={sitePath("/work/#aikea")} class="text-link">AIKEA</a>}
@@ -71,7 +71,7 @@ const earlierProjects = ["capture", "creative-origin", "dt42"];
         {areas.map((area) => (
           <article class="site-card space-y-2">
             <h3 class="font-display text-lg font-medium"><Localized {...area.title} /></h3>
-            <p><Localized {...area.copy} /></p>
+            <p><Localized {...area.copy} sentenceLines /></p>
           </article>
         ))}
       </div>

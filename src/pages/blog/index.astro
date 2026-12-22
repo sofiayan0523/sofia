@@ -28,7 +28,7 @@ const categories = ["all", ...categoryOrder.filter((cat) => publishedCategories.
       <div class="space-y-8 animate-fade-up">
         <div class="max-w-2xl">
           <h1 class="page-heading"><Localized {...blogIntro.title} /></h1>
-          <p class="mt-4 text-lg text-muted-foreground"><Localized {...blogIntro.copy} /></p>
+          <p class="mt-4 text-lg text-muted-foreground"><Localized {...blogIntro.copy} sentenceLines /></p>
         </div>
         <ReadingList />
 

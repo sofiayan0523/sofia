@@ -15,7 +15,7 @@ import { sitePath } from "@/data/site";
   <main class="site-container space-y-14 pt-28">
     <div class="max-w-3xl space-y-4">
       <h1 class="page-heading"><Localized {...workIntro.heading} /></h1>
-      <p class="text-lg leading-relaxed text-muted-foreground"><Localized {...workIntro.copy} /></p>
+      <p class="text-lg leading-relaxed text-muted-foreground"><Localized {...workIntro.copy} sentenceLines /></p>
     </div>
     <WorkCards />
     {categoryGroups.map((group) => (
@@ -38,7 +38,7 @@ import { sitePath } from "@/data/site";
               <article id={project.id} class="site-card flex flex-col gap-3">
                 {project.logo && <img src={sitePath(`images/logos/${project.logo}`)} alt="" loading="lazy" class="mb-2 h-9 max-w-full self-start object-contain dark:brightness-0 dark:invert" />}
                 <h3 class="font-display text-xl font-medium"><Localized {...project.title} /></h3>
-                <p class="flex-1 text-muted-foreground leading-relaxed"><Localized {...project.copy} /></p>
+                <p class="flex-1 text-muted-foreground leading-relaxed"><Localized {...project.copy} sentenceLines /></p>
                 <a class="text-link self-start" href={project.url}><Localized {...project.action} /></a>
               </article>
             ))}

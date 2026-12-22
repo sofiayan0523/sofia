@@ -11,7 +11,7 @@ export const profile = {
   email: "sofia@numbersprotocol.io",
   linkedin: "https://tw.linkedin.com/in/sofia-yan-b6318a31",
   positioning: { zh: "AI 商業策略師、科技新創共同創辦人", en: "AI Business Strategist & Startup Co-founder" },
-  tagline: { zh: "對技術充滿好奇，也認真把它用好。", en: "Curious about technology. Serious about making it work." },
+  tagline: { zh: "以好奇仰望，以認真落地", en: "Look up with curiosity, put ideas to work with care." },
 };
 
 export const companies = {
@@ -40,10 +40,6 @@ export const numbersResults = {
   communityFrom: "1,000",
   communityTo: "130,000",
   automations: 100,
-  note: {
-    zh: "社群與流程數字引用自 Numbers 團隊過往紀錄，未標明統計期間。",
-    en: "The community and automation figures come from past Numbers team records. The reporting period was not specified.",
-  },
 };
 
 export const contactSubjects = {
