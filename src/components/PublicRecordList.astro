@@ -1,5 +1,6 @@
 ---
 import Localized from "./Localized.astro";
+import SiteLink from "./SiteLink.astro";
 import type { Localized as Text } from "@/data/site";
 
 interface Props {
@@ -12,7 +13,7 @@ const { items } = Astro.props;
     <li class="py-3 text-sm leading-relaxed">
       {item.source && <p class="mb-1 font-medium text-muted-foreground">{item.source}</p>}
       {item.role && <p class="mb-1 text-muted-foreground"><Localized {...item.role} /></p>}
-      {item.link ? <a href={item.link} class="text-link"><Localized zh={item.title} en={item.title_en} /> <span aria-hidden="true">↗</span></a>
+      {item.link ? <SiteLink href={item.link} class="text-link"><Localized zh={item.title} en={item.title_en} /> <span aria-hidden="true">↗</span></SiteLink>
         : <Localized zh={item.title} en={item.title_en} />}
     </li>
   ))}

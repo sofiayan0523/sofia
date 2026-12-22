@@ -2,6 +2,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+import SiteLink from "@/components/SiteLink.astro";
 import Localized from "@/components/Localized.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
 import WorkCards from "@/components/WorkCards.astro";
@@ -39,7 +40,7 @@ import { sitePath } from "@/data/site";
                 {project.logo && <img src={sitePath(`images/logos/${project.logo}`)} alt="" loading="lazy" class="mb-2 h-9 max-w-full self-start object-contain dark:brightness-0 dark:invert" />}
                 <h3 class="font-display text-xl font-medium"><Localized {...project.title} /></h3>
                 <p class="flex-1 text-muted-foreground leading-relaxed"><Localized {...project.copy} sentenceLines /></p>
-                <a class="text-link self-start" href={project.url}><Localized {...project.action} /></a>
+                <SiteLink class="text-link self-start" href={project.url}><Localized {...project.action} /></SiteLink>
               </article>
             ))}
           </div>

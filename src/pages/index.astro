@@ -2,6 +2,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+import SiteLink from "@/components/SiteLink.astro";
 import CaptureEye from "@/components/CaptureEye.astro";
 import Localized from "@/components/Localized.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
@@ -79,7 +80,7 @@ const highlights = [
             <article class="site-card space-y-3">
               <h3 class="font-display text-xl font-medium">{name}</h3>
               <p class="leading-relaxed"><Localized {...home.building[index]} sentenceLines /></p>
-              <a href={url} class="text-link inline-block"><Localized zh={`認識 ${name}`} en={`Visit ${name}`} /></a>
+              <SiteLink href={url} class="text-link inline-block"><Localized zh={`認識 ${name}`} en={`Visit ${name}`} /></SiteLink>
             </article>
           ))}
         </div>
@@ -103,7 +104,7 @@ const highlights = [
           {featuredAppearances.map(({ role, link, title, title_en, photo }) => (
             <article class="site-card flex flex-col gap-3">
               <p class="text-sm font-medium text-muted-foreground"><Localized {...role} /></p>
-              <h3 class="font-display text-lg font-medium"><a href={link} class="text-link"><Localized zh={title} en={title_en} /></a></h3>
+              <h3 class="font-display text-lg font-medium"><SiteLink href={link} class="text-link"><Localized zh={title} en={title_en} /></SiteLink></h3>
               <div class="mt-auto overflow-hidden rounded-md">
                 {"nid" in photo ? (
                   <CaptureEye nid={photo.nid} src={photo.src}

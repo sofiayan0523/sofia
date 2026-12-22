@@ -2,6 +2,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+import SiteLink from "@/components/SiteLink.astro";
 import CaptureEye from "@/components/CaptureEye.astro";
 import Localized from "@/components/Localized.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
@@ -36,7 +37,7 @@ const outsideLinks = [
     <section class="space-y-5 border-t border-border pt-8">
       <SectionHeading title={{ zh: "工作以外的我", en: "Outside work" }} intro={about.outside} />
       <ul class="flex flex-wrap gap-5">
-        {outsideLinks.map(({ label, url }) => <li><a href={url} class="text-link"><Localized {...label} /></a></li>)}
+        {outsideLinks.map(({ label, url }) => <li><SiteLink href={url} class="text-link"><Localized {...label} /></SiteLink></li>)}
       </ul>
     </section>
 

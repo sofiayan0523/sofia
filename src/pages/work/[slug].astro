@@ -2,6 +2,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+import SiteLink from "@/components/SiteLink.astro";
 import Localized from "@/components/Localized.astro";
 import JordanExample from "@/components/JordanExample.astro";
 import { cases } from "@/data/work";
@@ -76,11 +77,11 @@ const links = {
       {item.id === "workflow" && <p class="text-sm text-muted-foreground"><Localized {...articleContext} /></p>}
       <div class="flex flex-wrap gap-4">
         {links[item.id].map(({ url, ...label }, index) => (
-          <a href={url} class={index === 0 ? "button-primary" : "button-secondary"}>
+          <SiteLink href={url} class={index === 0 ? "button-primary" : "button-secondary"}>
             <span><Localized {...label} />
               {item.id === "workflow" && index === 0 && <span data-l="en" lang="en"> · Article in Traditional Chinese</span>}
             </span>
-          </a>
+          </SiteLink>
         ))}
       </div>
     </article>
