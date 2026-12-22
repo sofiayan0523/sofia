@@ -2,6 +2,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+import SiteLink from "@/components/SiteLink.astro";
 import Localized from "@/components/Localized.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
 import JordanExample from "@/components/JordanExample.astro";
@@ -163,7 +164,7 @@ const decisionColumns = [
         <ul class="space-y-2">
           <li><a href={sitePath("/blog/humanities-ai-expert/")} class="text-link"><Localized zh="文組人在企業 AI 導入裡的角色" en="What a humanities background brings to AI adoption · Article in Traditional Chinese" /></a></li>
           <li><a href={sitePath("/blog/ai-anxiety-survival-guide/")} class="text-link"><Localized zh="AI 焦慮" en="What AI anxiety can tell us · Article in Traditional Chinese" /></a></li>
-          <li><strong>→ <a
+          <li><strong>→ <SiteLink
               href="https://numbersprotocol.io/?utm_source=sofia-blog&utm_medium=blog-internal&utm_campaign=numbers-omni-demo&utm_content=ai-coworker-methodology-cta-omni"
               data-analytics-event="numbers_omni_outbound_click"
               data-cta-location="ai-coworker-methodology-next-steps"
@@ -173,7 +174,7 @@ const decisionColumns = [
             >
               <span data-l="zh">Numbers Protocol & Omni：AI 工作流與內容信任基礎</span>
               <span data-l="en">Numbers Protocol & Omni: AI workflows and content trust</span>
-            </a></strong></li>
+            </SiteLink></strong></li>
         </ul>
         <p class="text-sm text-muted-foreground"><Localized zh="方法整理與撰寫：Sofia Yan 嚴世紀，根據 Numbers Protocol 團隊實務經驗整理。" en="Written by Sofia Yan, based on the team’s experience at Numbers Protocol." /></p>
       </section>

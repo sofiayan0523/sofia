@@ -1,11 +1,12 @@
 ---
 import CopyText from "./CopyText.astro";
+import SiteLink from "./SiteLink.astro";
 import { profile } from "@/data/site";
 interface Props { showLinkedIn?: boolean }
 const { showLinkedIn = true } = Astro.props;
 ---
 <div class="flex flex-wrap items-start gap-x-5 gap-y-3">
   <a href={`mailto:${profile.email}`} class="text-link py-2 [overflow-wrap:anywhere]">{profile.email}</a>
-  {showLinkedIn && <a href={profile.linkedin} class="text-link py-2">LinkedIn</a>}
+  {showLinkedIn && <SiteLink href={profile.linkedin} class="text-link py-2">LinkedIn</SiteLink>}
   <CopyText label={{ zh: "複製 Email", en: "Copy email" }} value={{ zh: profile.email, en: profile.email }} />
 </div>

@@ -1,6 +1,7 @@
 ---
 import T from "@/components/T.astro";
 import Localized from "./Localized.astro";
+import SiteLink from "./SiteLink.astro";
 import { navItems, profile, sitePath } from "@/data/site";
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
@@ -52,14 +53,13 @@ const externalLinks = [
           <div class="flex flex-col gap-2">
             {
               externalLinks.map((item) => (
-                <a
+                <SiteLink
                   href={item.url}
-                  target={item.url.startsWith("mailto:") ? undefined : "_blank"}
                   rel="noopener noreferrer"
                   class="text-foreground/80 hover:text-foreground transition-colors"
                 >
                   {item.label}
-                </a>
+                </SiteLink>
               ))
             }
           </div>
