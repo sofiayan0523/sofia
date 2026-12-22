@@ -24,7 +24,7 @@ const outsideLinks = [
           <p class="text-sm font-medium text-muted-foreground"><Localized {...profile.positioning} /></p>
           <h1 class="page-heading"><Localized {...about.heading} /></h1>
         </div>
-        {about.body.map((paragraph) => <p class="leading-relaxed"><Localized {...paragraph} /></p>)}
+        {about.body.map((paragraph) => <p class="leading-relaxed"><Localized {...paragraph} sentenceLines /></p>)}
       </div>
       <div class="w-44 shrink-0 overflow-hidden rounded-xl md:w-56">
         <CaptureEye nid="bafybeigro6ao7gyxcjzfyvgicmmdl56iyuj2vbfdswbu4aicytv4efreo4"

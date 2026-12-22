@@ -71,7 +71,7 @@ const faqs = [
   <main class="site-container space-y-14 pt-28">
     <section class="max-w-3xl space-y-5">
       <h1 class="page-heading"><Localized {...speakerIntro.title} /></h1>
-      <p class="text-lg leading-relaxed text-muted-foreground"><Localized {...speakerIntro.copy} /></p>
+      <p class="text-lg leading-relaxed text-muted-foreground"><Localized {...speakerIntro.copy} sentenceLines /></p>
       <div class="flex flex-wrap items-start gap-3">
         <a href="#booking" class="button-primary" data-analytics-event="speaker_booking_section_click" data-cta-location="speaker-hero" data-cta-destination="booking" data-cta-content="speaker-booking"><Localized zh="邀請演講" en="Invite me to speak" /></a>
         <a href="#topics" class="button-secondary"><Localized zh="挑選主題" en="Explore topics" /></a>
@@ -82,7 +82,7 @@ const faqs = [
     <section id="bio" class="space-y-4 border-t border-border pt-8">
       <SectionHeading title={{ zh: "講者簡介", en: "Speaker bio" }} />
       <div class="max-w-3xl space-y-3 leading-relaxed">
-        {speakerBio.map((paragraph) => <p><Localized {...paragraph} /></p>)}
+        {speakerBio.map((paragraph) => <p><Localized {...paragraph} sentenceLines /></p>)}
       </div>
     </section>
 
@@ -92,7 +92,7 @@ const faqs = [
         {topics.map((topic) => (
           <article class="site-card space-y-2">
             <h3 class="font-display text-xl font-medium"><Localized {...topic.title} /></h3>
-            <p class="leading-relaxed"><Localized {...topic.copy} /></p>
+            <p class="leading-relaxed"><Localized {...topic.copy} sentenceLines /></p>
           </article>
         ))}
       </div>
@@ -102,7 +102,7 @@ const faqs = [
           {consultingItems.map((item) => (
             <li class="space-y-1">
               <h3 class="font-medium"><Localized zh={item.title} en={item.title_en} /></h3>
-              <p class="text-sm text-muted-foreground"><Localized zh={item.description} en={item.description_en} /></p>
+              <p class="text-sm text-muted-foreground"><Localized zh={item.description} en={item.description_en} sentenceLines /></p>
             </li>
           ))}
         </ul>
@@ -118,8 +118,11 @@ const faqs = [
             <span data-l="zh">什麼場合最適合？</span><span data-l="en">When is it the best fit?</span>
           </h2>
           <p class="text-foreground/70 leading-relaxed">
-            <span data-l="zh">我最能發揮的場景，是聽眾已經知道 AI 重要，但還卡在「怎麼讓團隊真的開始用」。如果你要的是工具清單或一小時速成課，可能會有更適合的人。</span>
-            <span data-l="en">I'm at my best when the audience already knows AI matters but is stuck on "how do we get the team to actually use it." If you want a tool list or a one-hour crash course, someone else may fit better.</span>
+            <Localized
+              zh="我最能發揮的場景，是聽眾已經知道 AI 重要，但還卡在「怎麼讓團隊真的開始用」。如果你要的是工具清單或一小時速成課，可能會有更適合的人。"
+              en={`I'm at my best when the audience already knows AI matters but is stuck on "how do we get the team to actually use it." If you want a tool list or a one-hour crash course, someone else may fit better.`}
+              sentenceLines
+            />
           </p>
         </div>
         <div class="grid md:grid-cols-2 gap-6">

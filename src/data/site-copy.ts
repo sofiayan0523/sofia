@@ -5,17 +5,9 @@ export const home = {
     zh: "Sofia Yan 嚴世紀",
     en: "Sofia Yan"
   },
-  heading: {
-    zh: "把新技術變成真正有人用的產品與事業。",
-    en: "Turning emerging technologies into products and businesses people actually use."
-  },
   intro: {
-    zh: "嗨，我是 Sofia。過去十多年，我在科技新創做過產品上市、全球市場開拓，也和團隊一起重新設計每天的工作，讓 AI 參與其中。",
-    en: "Hi, I’m Sofia. Over the past decade, I’ve launched products, helped startups reach global markets, and worked with my team to bring AI into our daily routines."
-  },
-  question: {
-    zh: "每次遇到新技術，我最想知道的是，誰會用它？它能解決什麼問題？我們又怎麼把它做成一門能長久經營的生意？",
-    en: "When I come across a new technology, I want to know who would use it, what problem it solves, and how we could build a lasting business around it."
+    zh: "嗨，我是 Sofia！\n過去十多年，我在 AI、數位信任與科技新創之間工作，從產品上市、全球市場開拓，到企業 AI 導入與工作流程重塑。\n我喜歡處理技術與人之間最複雜的那一段，找到值得解決的問題，和團隊一起把它變成可以持續運作的產品、服務與商業模式。",
+    en: "Hi, I’m Sofia!\nFor more than a decade, I’ve worked in AI, digital trust, and tech startups, from launching products and expanding into global markets to helping companies adopt AI and redesign how they work.\nI enjoy working through the most complicated part of bringing people and technology together, finding problems worth solving and working with teams to turn those solutions into lasting products, services, and business models."
   },
   expertise: {
     zh: "技術商業化・企業 AI 導入・數位信任",
@@ -125,24 +117,24 @@ export const about = {
   },
   body: [
     {
-      zh: "我在臺北教育大學念教育，後來到政大讀華語文教學碩士。學教學的人有個習慣，當對方聽不懂時，你會想換個例子，再試一次。",
+      zh: "我在臺北教育大學念教育，後來到政大讀華語文教學碩士。\n學教學的人有個習慣，當對方聽不懂時，你會想換個例子再試一次。",
       en: "I studied education at National Taipei University of Education and earned a master’s degree in Teaching Chinese as a Second Language at National Chengchi University. Teaching gave me a habit I still rely on. When an explanation doesn’t land, I try a different example."
     },
     {
-      zh: "後來進了科技新創，我才發現自己每天還在做這件事。工程師說明一項新技術，我會想，誰會在什麼時候需要它？客戶說「我們也想用 AI」，我會請他先帶我走一次平常的工作流程。",
+      zh: "後來進了科技新創，我才發現自己每天還是在做這件事。\n工程師說明一項新技術，我會想，誰會在什麼時候需要它？\n客戶說「我們也想用 AI」，我會請他先帶我走一次平常的工作流程。",
       en: "I found myself doing much the same thing in tech startups. When an engineer introduces a technology, I wonder who would need it and when. When a client says, “We want to use AI,” I ask them to walk me through a typical day."
     },
     {
-      zh: `現在，我是 Omni AI ${roleInProse.omni.zh}，也是 Numbers Protocol ${roleInProse.numbers.zh}。在 Omni AI，我和團隊把企業碰到的問題整理成可以執行的合作方案。在 Numbers，我關心一張照片離開拍攝者之後，還能保留多少關於它的故事。`,
+      zh: `現在，我是 Omni AI ${roleInProse.omni.zh}，也是 Numbers Protocol ${roleInProse.numbers.zh}。\n在 Omni AI，我和團隊把企業碰到的問題整理成可以執行的合作方案。\n在 Numbers，我關心一張照片離開拍攝者之後，還能保留多少關於它的故事。`,
       en: `Today I’m ${roleInProse.omni.en} at Omni AI and ${roleInProse.numbers.en} at Numbers Protocol. At Omni AI, I work with the team to turn business problems into projects we can deliver. At Numbers, I’m interested in how much of a photo’s history can travel with it after it leaves the photographer’s hands.`
     },
     {
-      zh: "我一直喜歡「翻譯」這個說法。翻譯有兩個方向。一個方向是把新技術講清楚，另一個方向，是把使用者的猶豫帶回團隊，讓我們重新想想產品該怎麼做。",
-      en: "I like the word “translation” because it goes both ways. I explain technology to people, and I bring their hesitation back to the team. Sometimes that changes what we build."
+      zh: "我一直喜歡「翻譯」這個說法。\n翻譯有兩個方向，一個方向是把新技術講清楚；\n另一個方向，是把使用者的猶豫帶回團隊，讓我們重新想想產品該怎麼做。",
+      en: "I’ve always liked the idea of translation.\nIt goes both ways. In one direction, I make new technology easier to understand.\nIn the other, I bring users’ hesitation back to the team so we can rethink what we build."
     }
   ],
   outside: {
-    zh: "我住在台北，喜歡抱石、獨旅，也喜歡在陌生的城市裡漫無目的地走路。家裡有兩隻貓，Zaza 和 Piepie。至於我的好奇心，目前還沒找到計量單位。",
+    zh: "我住在台北，喜歡抱石、獨旅，也喜歡在陌生的城市裡漫無目的地走路。\n家裡有兩隻貓，Zaza 和 Piepie。\n至於我的好奇心，目前還沒找到計量單位。",
     en: "I live in Taipei. I like bouldering, traveling solo, and wandering through unfamiliar cities without much of a plan. I share my home with two cats, Zaza and Piepie. I still haven’t found a unit of measurement for curiosity."
   }
 };
@@ -153,8 +145,8 @@ export const careerIntro = {
     en: "Experience & public work"
   },
   copy: {
-    zh: "我念的是教育和華語文教學。後來做 AI 商務開發、產品上市和新創成長，工作裡一直有一個熟悉的問題。當一個人第一次接觸陌生的東西，要怎麼幫他跨出第一步？",
-    en: "I studied education and teaching Chinese as a second language. In AI business development, product launches, and startup growth, I kept returning to a familiar question. How do you help someone take a first step into unfamiliar territory?"
+    zh: "我念的是教育和華語文教學.\n後來做 AI 商務開發、產品上市和新創成長，工作裡一直有一個熟悉的問題 -- 當一個人第一次接觸陌生的東西，要怎麼幫他跨出第一步？",
+    en: "I studied education and teaching Chinese as a second language.\nIn AI business development, product launches, and startup growth, I kept returning to a familiar question — how do you help someone take a first step into unfamiliar territory?"
   }
 };
 

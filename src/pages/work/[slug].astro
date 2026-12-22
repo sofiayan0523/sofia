@@ -6,7 +6,7 @@ import Localized from "@/components/Localized.astro";
 import JordanExample from "@/components/JordanExample.astro";
 import { cases } from "@/data/work";
 import { omniExample, numbersExample } from "@/data/work-copy";
-import { companies, numbersResults, sitePath } from "@/data/site";
+import { companies, sitePath } from "@/data/site";
 import { workItems } from "@/data/career";
 import { articleContext } from "@/data/writing";
 
@@ -47,15 +47,12 @@ const links = {
           <span class="mb-2 block font-sans text-base font-medium text-muted-foreground"><Localized {...item.company} /></span>
           <Localized {...item.title} />
         </h1>
-        <p class="text-lg leading-relaxed text-muted-foreground"><Localized {...item.summary} /></p>
+        <p class="text-lg leading-relaxed text-muted-foreground"><Localized {...item.summary} sentenceLines /></p>
       </div>
       {item.body.map((part, index) => (
         <section id={index === 4 ? "impact" : undefined} class="space-y-2 border-t border-border pt-5">
           <h2 class="font-display text-xl font-medium"><Localized {...part.heading} /></h2>
-          <p class="leading-relaxed"><Localized {...part.copy} /></p>
-          {index === 4 && item.id !== "omni" && (
-            <a href={sitePath("/speaker/#evidence")} class="text-link text-sm"><Localized {...numbersResults.note} /></a>
-          )}
+          <p class="leading-relaxed"><Localized {...part.copy} sentenceLines /></p>
         </section>
       ))}
       {item.id === "workflow" && <JordanExample historical />}
@@ -64,7 +61,7 @@ const links = {
           <p class="text-sm text-muted-foreground"><Localized zh="服務設計示例" en="Illustrative service design" /></p>
           <h2 class="font-display text-xl font-medium"><Localized zh="一個需求，三個決定" en="One request, three decisions" /></h2>
           <ol class="space-y-3">
-            {omniExample.map((step) => <li><h3 class="font-medium"><Localized {...step.title} /></h3><p><Localized {...step.copy} /></p></li>)}
+            {omniExample.map((step) => <li><h3 class="font-medium"><Localized {...step.title} /></h3><p><Localized {...step.copy} sentenceLines /></p></li>)}
           </ol>
         </section>
       )}
