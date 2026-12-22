@@ -1,6 +1,9 @@
 // Static career data — used by /career page.
 // zh-TW + English: `*_en` fields drive the bilingual (data-l) display.
 
+import { sitePath, type Localized } from "./site";
+import { speakerPhotos } from "./speaker-photos";
+
 export const workItems = [
   {
     title: "Capture App",
@@ -258,8 +261,47 @@ export const tecTalk = {
   link: podcastItems[0].link,
 };
 
-export const featuredAppearances = [
-  { ...speakingItems[0], role: { zh: "講者", en: "Speaker" } },
-  { ...speakingItems[6], role: { zh: "主持與講者", en: "Host and speaker" } },
-  { ...tecTalk, role: { zh: "受訪者", en: "Interview guest" } },
+type AppearancePhoto = {
+  src: string;
+  altZh: string;
+  alt: string;
+} & ({ nid: string } | { width: number; height: number; fit?: "contain" });
+
+type FeaturedAppearance = {
+  title: string;
+  title_en: string;
+  link?: string;
+  role: Localized;
+  photo: AppearancePhoto;
+};
+
+export const featuredAppearances: FeaturedAppearance[] = [
+  {
+    ...speakingItems[0],
+    role: { zh: "講者", en: "Speaker" },
+    photo: speakerPhotos[0],
+  },
+  {
+    ...speakingItems[6],
+    role: { zh: "主持與講者", en: "Host and speaker" },
+    photo: {
+      src: sitePath("/images/speaker/rightscon-2025.webp"),
+      altZh: "嚴世紀手持麥克風，在 RightsCon 2025 周邊活動台上發言",
+      alt: "Sofia Yan speaking onstage at a RightsCon 2025 side event",
+      width: 1280,
+      height: 854,
+    },
+  },
+  {
+    ...tecTalk,
+    role: { zh: "受訪者", en: "Interview guest" },
+    photo: {
+      src: sitePath("/images/speaker/ntu-tec-talk.webp"),
+      altZh: "台大創創中心 TEC TALK 的節目封面",
+      alt: "Cover artwork for NTU TEC TALK",
+      width: 456,
+      height: 456,
+      fit: "contain",
+    },
+  },
 ];
