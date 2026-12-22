@@ -85,7 +85,8 @@ https://numbersprotocol.io/?utm_source=sofia-blog&utm_medium=blog-internal&utm_c
 
 | Event name | 觸發位置 | 用途 |
 |---|---|---|
-| `speaker_enquiry_email_click` | `/speaker` hero、fit guide、contact section 的 email CTA | 區分演講邀約意圖，不與一般 email link 混在一起 |
+| `speaker_booking_section_click` | `/speaker` 首屏連至 `#booking` 的按鈕 | 衡量走到邀約方式的點擊 |
+| `speaker_enquiry_email_click` | `/speaker/#booking` 的 email CTA | 區分演講邀約意圖，不與一般 email link 混在一起 |
 | `speaker_enquiry_linkedin_click` | `/speaker` contact section 的 LinkedIn DM CTA | 區分 warm intro / LinkedIn 私訊邀約 |
 | `numbers_omni_outbound_click` | Speaker / AI methodology / Blog 連到 Numbers 或 Omni 的 CTA | 衡量 Sofia 個人品牌導向 Numbers / Omni 的 product flow |
 | `article_share_click` | Blog post share buttons | 衡量文章擴散，不作為 speaker conversion |
@@ -96,7 +97,7 @@ https://numbersprotocol.io/?utm_source=sofia-blog&utm_medium=blog-internal&utm_c
 
 | Event name | Required metadata | 目前實作 |
 |---|---|---|
-| `speaker_enquiry_email_click` | `data-cta-location`, `data-cta-destination="email"`, `data-cta-content` | `/speaker` hero、fit guide、contact section |
+| `speaker_enquiry_email_click` | `data-cta-location`, `data-cta-destination="email"`, `data-cta-content` | `/speaker/#booking` |
 | `speaker_enquiry_linkedin_click` | `data-cta-location`, `data-cta-destination="linkedin"`, `data-cta-content` | `/speaker` contact section |
 | `numbers_omni_outbound_click` | UTM + `data-cta-location`, `data-cta-destination`, `data-cta-content` | `/ai-coworker-methodology` next steps CTA |
 | `article_share_click` | `data-cta-location="blog-post-share"`, `data-cta-destination`, `data-cta-content` | Blog post X / Facebook / LinkedIn / LINE / copy share controls |

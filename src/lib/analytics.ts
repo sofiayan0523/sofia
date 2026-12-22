@@ -6,7 +6,11 @@ export type ShareChannel = "x" | "facebook" | "linkedin" | "line";
 export type ReactionType = "claps" | "loves" | "insights" | "amazes";
 
 declare global {
+  interface Navigator {
+    globalPrivacyControl?: boolean;
+  }
   interface Window {
+    doNotTrack?: string | null;
     gtag?: (command: "event", eventName: string, params: AnalyticsParams) => void;
   }
 }

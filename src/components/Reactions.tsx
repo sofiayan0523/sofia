@@ -20,7 +20,14 @@ const REACTION_TYPES = [
   { key: "amazes", label_zh: "驚嘆", label_en: "Amazed", emoji: "😮", col: "amazes", activeBg: "bg-[#C1E1DC]/20 border-[#C1E1DC] text-[#2E52A0]" },
 ] as const;
 
-export default function Reactions({ slug, lang = "zh" }: ReactionsProps) {
+export default function Reactions({ slug, lang: initialLang = "zh" }: ReactionsProps) {
+  const [lang, setLang] = useState(initialLang);
+  useEffect(() => {
+    const updateLanguage = () => setLang(document.documentElement.lang === "en" ? "en" : "zh");
+    updateLanguage();
+    document.addEventListener("sofia:language-change", updateLanguage);
+    return () => document.removeEventListener("sofia:language-change", updateLanguage);
+  }, []);
   const [counts, setCounts] = useState<ReactionCounts>({
     claps: 0,
     loves: 0,
@@ -155,11 +162,11 @@ export default function Reactions({ slug, lang = "zh" }: ReactionsProps) {
   const reactTitle = lang === "zh" ? "這篇文章對你有幫助嗎？" : "Did you enjoy this post?";
 
   return (
-    <div class="space-y-3">
-      <p class="text-xs uppercase tracking-wider text-muted-foreground font-display font-medium">
+    <div className="space-y-3">
+      <p className="text-xs uppercase tracking-wider text-muted-foreground font-display font-medium">
         {reactTitle}
       </p>
-      <div class="flex items-center gap-3 flex-wrap">
+      <div className="flex items-center gap-3 flex-wrap">
         {REACTION_TYPES.map(({ key, label_zh, label_en, emoji, col, activeBg }) => {
           const count = counts[key];
           const userCount = userReactions[key] || 0;
@@ -174,7 +181,7 @@ export default function Reactions({ slug, lang = "zh" }: ReactionsProps) {
               key={key}
               onClick={() => handleReact(key, col)}
               disabled={!canClick}
-              class={`px-3 py-2 rounded-lg border text-sm transition-all flex items-center gap-2 font-display ${
+              className={`px-3 py-2 rounded-lg border text-sm transition-all flex items-center gap-2 font-display ${
                 isReacted
                   ? activeBg
                   : "border-border bg-card text-foreground hover:bg-secondary/50"
@@ -185,10 +192,10 @@ export default function Reactions({ slug, lang = "zh" }: ReactionsProps) {
               }`}
               title={`${label}${isClap ? ` (${userCount}/10)` : ""}`}
             >
-              <span class={`text-base ${isAnimating ? "animate-ping" : ""}`}>{emoji}</span>
-              <span class="font-medium">{count}</span>
+              <span className={`text-base ${isAnimating ? "animate-ping" : ""}`}>{emoji}</span>
+              <span className="font-medium">{count}</span>
               {isClap && userCount > 0 && (
-                <span class="text-[10px] px-1 bg-[#7F9C7E]/20 text-[#7F9C7E] rounded-md font-bold">
+                <span className="text-[10px] px-1 bg-[#7F9C7E]/20 text-[#7F9C7E] rounded-md font-bold">
                   +{userCount}
                 </span>
               )}

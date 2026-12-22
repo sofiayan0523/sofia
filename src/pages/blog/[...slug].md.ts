@@ -1,5 +1,6 @@
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
+import { attribution } from "@/data/site";
 
 // Plain-text Markdown mirrors of every blog post, for AI agents / answer engines
 // that prefer clean text over parsing HTML. Linked from /llms.txt.
@@ -22,11 +23,11 @@ export const GET: APIRoute = ({ props }) => {
   const tags = Array.isArray(d.tags) && d.tags.length ? d.tags.join(", ") : "";
 
   const meta = [
-    `- Author: Sofia Yan (嚴世紀), Co-Founder & CGO, Numbers Protocol`,
+    `- Author: ${attribution}`,
     published ? `- Published: ${published}` : null,
     tags ? `- Tags: ${tags}` : null,
     `- Canonical: ${canonical}`,
-    `- License: search=yes, ai-input=yes, ai-train=no (no AI training; cite with credit: "Sofia Yan, Co-Founder & CGO, Numbers Protocol")`,
+    `- License: search=yes, ai-input=yes, ai-train=no (no AI training; cite with credit: "${attribution}")`,
   ]
     .filter(Boolean)
     .join("\n");

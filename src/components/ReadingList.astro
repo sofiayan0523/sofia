@@ -1,0 +1,24 @@
+---
+import Localized from "./Localized.astro";
+import { articleLanguage, getWritingSelection, seriesSlugs, writingPath } from "@/data/writing";
+
+interface Props { currentSlug?: string }
+const { currentSlug } = Astro.props;
+const items = await getWritingSelection(seriesSlugs);
+---
+<section class="my-8 space-y-4 border-y border-border py-5" data-pagefind-ignore>
+  <h2 class="font-display text-xl font-medium"><Localized zh="第一次來，從這裡開始" en="Start here" /></h2>
+  <ol class="list-decimal space-y-3 pl-6 marker:text-muted-foreground">
+    {items.map((item) => (
+      <li>
+        {currentSlug === item.slug ? (
+          <span aria-current="page" class="font-medium"><Localized zh={item.post.data.title} en={item.titleEn} /> <Localized zh="（本篇）" en="(this essay)" /></span>
+        ) : (
+          <a href={writingPath(item.slug)} class="text-link"><Localized zh={item.post.data.title} en={item.titleEn} /></a>
+        )}
+        <span data-l="en" lang="en" class="text-xs text-muted-foreground"> · {articleLanguage.en}</span>
+        <p class="text-sm text-muted-foreground"><Localized {...item.summary} /></p>
+      </li>
+    ))}
+  </ol>
+</section>

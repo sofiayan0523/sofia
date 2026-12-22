@@ -45,16 +45,18 @@ check("BaseLayout dispatches CTA analytics events", () => {
 check("Speaker enquiry CTAs carry event metadata", () => {
   const raw = read("src/pages/speaker.astro");
   const emailEvents = countMatches(raw, /data-analytics-event="speaker_enquiry_email_click"/g);
-  if (emailEvents < 3) throw new Error(`expected at least 3 email CTAs, found ${emailEvents}`);
+  if (emailEvents !== 1) throw new Error(`expected one booking email CTA, found ${emailEvents}`);
   expectIncludes(raw, [
+    'data-analytics-event="speaker_booking_section_click"',
     'data-analytics-event="speaker_enquiry_linkedin_click"',
     'data-cta-location="speaker-hero"',
-    'data-cta-location="speaker-fit"',
+    'href="#booking"',
+    'id="booking"',
     'data-cta-location="speaker-contact"',
     'data-cta-destination="email"',
     'data-cta-destination="linkedin"',
   ]);
-  return `${emailEvents} email CTAs plus LinkedIn CTA tracked`;
+  return "Hero booking jump and booking email/LinkedIn CTAs tracked";
 });
 
 check("AI methodology Numbers / Omni CTA has UTM and event metadata", () => {

@@ -1,5 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import Localized from "./Localized.astro";
+import { articleLanguage, findWriting, publishedDate } from "@/data/writing";
 import CaptureEye from "@/components/CaptureEye.astro";
 import T from "@/components/T.astro";
 import type { TranslationKey } from "@/i18n";
@@ -7,16 +9,16 @@ import type { TranslationKey } from "@/i18n";
 interface Props {
   post: CollectionEntry<"posts">;
   index?: number;
+  headingLevel?: "h2" | "h3";
 }
 
-const { post, index = 0 } = Astro.props;
+const { post, index = 0, headingLevel: Heading = "h3" } = Astro.props;
 const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 
 const slug = post.id.replace(/\.mdx?$/, "");
 const url = `${baseUrl}blog/${slug}`;
 
-const formatDate = (d: Date) =>
-  d.toLocaleDateString("zh-TW", { year: "numeric", month: "long", day: "numeric" });
+const intro = findWriting(slug);
 
 const categoryKey = (`category.${post.data.category}` as unknown) as TranslationKey;
 ---
@@ -32,7 +34,7 @@ const categoryKey = (`category.${post.data.category}` as unknown) as Translation
             <CaptureEye
               nid={post.data.coverNid}
               src={post.data.coverImage}
-              alt={post.data.title}
+              alt=""
               class="h-full"
               mediaClass="block aspect-[16/10] overflow-hidden"
               imgClass="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -41,7 +43,7 @@ const categoryKey = (`category.${post.data.category}` as unknown) as Translation
           ) : (
             <img
               src={post.data.coverImage}
-              alt={post.data.title}
+              alt=""
               loading="lazy"
               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
@@ -55,23 +57,22 @@ const categoryKey = (`category.${post.data.category}` as unknown) as Translation
           <T k={categoryKey} />
         </span>
         {post.data.readTime && (
-          <span class="text-muted-foreground">{post.data.readTime}</span>
+          <span data-l="zh" lang="zh-TW" class="text-muted-foreground">{post.data.readTime}</span>
         )}
       </div>
 
-      <h3 class="font-display text-xl font-medium leading-snug group-hover:text-muted-foreground transition-colors">
-        {post.data.title}
-      </h3>
+      <Heading class="font-display text-xl font-medium leading-snug group-hover:text-muted-foreground transition-colors">
+        {intro ? <Localized zh={post.data.title} en={intro.titleEn} /> : <span lang="zh-TW">{post.data.title}</span>}
+      </Heading>
 
-      {
-        post.data.excerpt && (
-          <p class="text-muted-foreground text-sm line-clamp-2 leading-relaxed">
-            {post.data.excerpt}
-          </p>
-        )
-      }
+      {intro ? (
+        <p class="text-muted-foreground text-sm leading-relaxed"><Localized {...intro.summary} /></p>
+      ) : post.data.excerpt && (
+        <p data-l="zh" lang="zh-TW" class="text-muted-foreground text-sm line-clamp-2 leading-relaxed">{post.data.excerpt}</p>
+      )}
+      <span data-l="en" lang="en" class="text-xs text-muted-foreground">{articleLanguage.en}</span>
 
-      <div class="flex items-center justify-between pt-2 text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs">
         <div class="flex flex-wrap gap-2">
           {
             post.data.tags?.slice(0, 3).map((tag) => (
@@ -79,7 +80,7 @@ const categoryKey = (`category.${post.data.category}` as unknown) as Translation
             ))
           }
         </div>
-        <span class="text-muted-foreground">{formatDate(post.data.publishedAt)}</span>
+        <time class="text-muted-foreground" datetime={post.data.publishedAt.toISOString()}><Localized {...publishedDate(post.data.publishedAt)} /></time>
       </div>
     </div>
   </article>

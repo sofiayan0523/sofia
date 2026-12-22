@@ -1,0 +1,14 @@
+---
+import Localized from "./Localized.astro";
+import { jordan } from "@/data/methodology-copy";
+
+interface Props { historical?: boolean }
+const { historical = false } = Astro.props;
+---
+<section class="site-card space-y-4">
+  {historical && <p class="text-sm text-muted-foreground"><Localized zh="歷史分工示例" en="Example from an earlier workflow" /></p>}
+  <h2 class="font-display text-xl font-medium"><Localized zh="Jordan 示範" en="Jordan in practice" /></h2>
+  <ol class="list-decimal space-y-2 pl-6 leading-relaxed marker:font-mono marker:text-primary">
+    {jordan.map((step) => <li><Localized {...step} /></li>)}
+  </ol>
+</section>

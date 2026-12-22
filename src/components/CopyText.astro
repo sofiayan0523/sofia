@@ -1,0 +1,50 @@
+---
+import Localized from "./Localized.astro";
+import type { Localized as Text } from "@/data/site";
+
+interface Props {
+  label: Text;
+  value: Text;
+}
+const { label, value } = Astro.props;
+---
+<div data-copy-text class="space-y-2">
+  <button type="button" class="button-secondary" data-copy-zh={value.zh} data-copy-en={value.en}>
+    <Localized {...label} />
+  </button>
+  <span data-copy-success hidden role="status" class="ml-2 text-sm"><Localized zh="已複製" en="Copied" /></span>
+  <div data-copy-fallback hidden>
+    <label class="block text-sm">
+      <Localized zh="請選取下方文字並手動複製。" en="Select the text below to copy it manually." />
+      <textarea class="mt-2 block w-full rounded-md border border-border bg-background p-3" rows="4" readonly></textarea>
+    </label>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-copy-text]").forEach((container) => {
+    const button = container.querySelector("button")!;
+    const success = container.querySelector<HTMLElement>("[data-copy-success]")!;
+    const fallback = container.querySelector<HTMLElement>("[data-copy-fallback]")!;
+    const field = fallback.querySelector("textarea")!;
+    let reset: ReturnType<typeof setTimeout>;
+    button.addEventListener("click", async () => {
+      const value = document.documentElement.lang === "en" ? button.dataset.copyEn : button.dataset.copyZh;
+      if (!value) return;
+      clearTimeout(reset);
+      success.hidden = true;
+      fallback.hidden = true;
+      try {
+        await navigator.clipboard.writeText(value);
+        success.hidden = false;
+        reset = setTimeout(() => { success.hidden = true; }, 2000);
+      } catch {
+        field.value = value;
+        fallback.hidden = false;
+        field.focus();
+        field.select();
+      }
+    });
+    document.addEventListener("sofia:language-change", () => { fallback.hidden = true; });
+  });
+</script>

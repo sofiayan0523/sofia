@@ -1,242 +1,163 @@
 ---
-import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import BlogCard from "@/components/BlogCard.astro";
 import CaptureEye from "@/components/CaptureEye.astro";
-import T from "@/components/T.astro";
-import type { TranslationKey } from "@/i18n";
+import Localized from "@/components/Localized.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import WorkCards from "@/components/WorkCards.astro";
+import MailLink from "@/components/MailLink.astro";
+import ContactDetails from "@/components/ContactDetails.astro";
+import { home, contacts } from "@/data/site-copy";
+import { companies, contactSubjects, numbersResults, sitePath } from "@/data/site";
+import { featuredSlugs, getWritingSelection, writingPath, publishedDate, articleLanguage } from "@/data/writing";
+import { featuredAppearances } from "@/data/career";
+import { speakerPhotos } from "@/data/speaker-photos";
 
-const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-
-const allPosts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime(),
-);
-const featured = allPosts.slice(0, 6);
-
-// Guided AI adoption reading path — a "start here" entry for first-time visitors.
-const seriesDefinitions = [
+const featuredWriting = await getWritingSelection(featuredSlugs);
+const highlights = [
+  { value: "10+", label: { zh: "年科技新創經驗", en: "Years in tech startups" }, path: "/career/#experience" },
   {
-    slug: "humanities-ai-expert",
-    noteZh: "先從文組人在企業 AI 導入裡的位置讀起。",
-    noteEn: "Start with the humanities-led AI adoption frame.",
+    value: `${numbersResults.communityFrom} → ${numbersResults.communityTo}`,
+    label: { zh: "社群人數成長 · Numbers 團隊歷史成果", en: "Community growth · Numbers team, historical result" },
+    path: "/work/numbers-protocol/#impact",
   },
   {
-    slug: "ai-anxiety-survival-guide",
-    noteZh: "接著回到個人焦慮：哪些價值值得留下。",
-    noteEn: "Then move into individual AI anxiety and what's worth keeping.",
+    value: `${numbersResults.automations}+`,
+    label: { zh: "微自動化流程 · Numbers 團隊歷史成果", en: "Small workflow automations · Numbers team, historical result" },
+    path: "/work/ai-workflows/#impact",
   },
-  {
-    slug: "why-95-percent-ai-adoption-fails",
-    noteZh: "再看企業現場：為什麼 pilot 常常沒有進到日常流程。",
-    noteEn: "Then look at why enterprise AI pilots fail to become daily work.",
-  },
-  {
-    slug: "zero-to-ai-native",
-    noteZh: "最後走到 AI-Native：公司如何重新長成讓 agent 能工作的樣子。",
-    noteEn: "End with the AI-native operating model.",
-  },
-] as const;
-
-const postBySlug = new Map(allPosts.map((post) => [post.id.replace(/\.mdx?$/, ""), post]));
-const aiSeries = seriesDefinitions
-  .map((item) => ({ ...item, post: postBySlug.get(item.slug) }))
-  .filter((item): item is typeof item & { post: NonNullable<typeof item.post> } => Boolean(item.post));
-
-const stats: { value: string; labelKey: TranslationKey }[] = [
-  { value: "50+", labelKey: "home.stat.cities" },
-  { value: "10+", labelKey: "home.stat.tech" },
-  { value: "20+", labelKey: "home.stat.speaking" },
-  { value: "∞", labelKey: "home.stat.curiosity" },
+  { value: "20+", label: { zh: "場演講與分享", en: "Speaking engagements" }, path: "/speaker/#past-talks" },
 ];
 ---
-
 <BaseLayout>
   <Header />
   <main>
-    <!-- Hero -->
-    <section class="pt-32 pb-20 px-6">
-      <div class="container max-w-5xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-12">
-          <div class="max-w-2xl space-y-6 animate-fade-up">
-            <p class="text-muted-foreground uppercase tracking-widest text-xs font-medium">
-              <T k="home.eyebrow" />
-            </p>
-            <h1 class="font-display text-3xl md:text-4xl lg:text-5xl font-medium leading-[1.1] tracking-tight">
-              <T k="home.greeting" />
-            </h1>
-            <p class="text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl whitespace-pre-line">
-              <T k="home.description" />
-            </p>
-            <div class="flex flex-wrap gap-2 text-sm text-foreground/80">
-              <span class="px-3 py-1 rounded-full bg-secondary">
-                <T k="home.focus.ai" />
-              </span>
-              <span class="px-3 py-1 rounded-full bg-secondary">
-                <T k="home.focus.provenance" />
-              </span>
-              <span class="px-3 py-1 rounded-full bg-secondary">
-                <T k="home.focus.coworker" />
-              </span>
-            </div>
-            <div class="flex flex-wrap gap-4 pt-4">
-              <a
-                href={`${baseUrl}ai-coworker-methodology`}
-                class="inline-flex items-center gap-1 px-6 py-3 rounded-md bg-primary text-primary-foreground hover:opacity-90 transition-opacity font-medium"
-              >
-                <T k="home.methodologyBtn" /> <span aria-hidden="true">→</span>
-              </a>
-              <a
-                href={`${baseUrl}blog`}
-                class="inline-flex items-center gap-1 px-6 py-3 rounded-md border border-border hover:bg-secondary transition-colors font-medium"
-              >
-                <T k="home.blogBtn" />
-              </a>
-              <a
-                href={`${baseUrl}speaker`}
-                class="inline-flex items-center gap-1 px-6 py-3 rounded-md border border-transparent hover:bg-secondary transition-colors font-medium text-muted-foreground hover:text-foreground"
-              >
-                <T k="home.speakerBtn" />
-              </a>
-              <a
-                href={`${baseUrl}about`}
-                class="inline-flex items-center gap-1 px-6 py-3 rounded-md border border-transparent hover:bg-secondary transition-colors font-medium text-muted-foreground hover:text-foreground"
-              >
-                <T k="home.aboutBtn" />
-              </a>
-            </div>
+    <section class="site-container pb-12 pt-24 md:pb-16 md:pt-32">
+      <div class="flex flex-col items-start gap-7 md:flex-row md:items-center md:gap-12">
+        <div class="min-w-0 flex-1 space-y-4">
+          <p class="font-display text-xl font-medium"><Localized {...home.name} /></p>
+          <ul class="space-y-1 text-sm font-medium text-muted-foreground">
+            {Object.values(companies).map(({name, role}) => (
+              <li><Localized zh={`${name} ${role.zh}`} en={`${role.en}, ${name}`} /></li>
+            ))}
+          </ul>
+          <h1 class="page-heading md:text-5xl"><Localized {...home.heading} /></h1>
+          <p class="leading-relaxed"><Localized {...home.intro} /></p>
+          <p class="leading-relaxed"><Localized {...home.question} /></p>
+          <p class="text-sm font-medium text-muted-foreground"><Localized {...home.expertise} /></p>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-3 pt-1">
+            <a href={sitePath("/work/")} class="button-primary"><Localized {...home.work} /></a>
+            <a href="#contact" class="button-secondary"><Localized {...home.contact} /></a>
+            <a href={sitePath("/speaker/#booking")} class="text-link"><Localized {...home.speaker} /></a>
           </div>
-
-          <div
-            class="w-48 md:w-64 rounded-xl overflow-hidden flex-shrink-0 animate-fade-up"
-            style="animation-delay: 200ms"
-          >
-            <CaptureEye
-              nid="bafybeigro6ao7gyxcjzfyvgicmmdl56iyuj2vbfdswbu4aicytv4efreo4"
-              src={`${baseUrl}images/profile/sofia.png`}
-              alt="Sofia Yan"
-              imgClass="w-full h-auto aspect-square object-cover object-top rounded-xl"
-            />
-          </div>
+        </div>
+        <div class="w-40 shrink-0 overflow-hidden rounded-xl md:w-60">
+          <CaptureEye nid="bafybeigro6ao7gyxcjzfyvgicmmdl56iyuj2vbfdswbu4aicytv4efreo4" src={sitePath("/images/profile/sofia.png")}
+            alt="嚴世紀（Sofia Yan）的肖像" altEn="Portrait of Sofia Yan" imgClass="aspect-square w-full rounded-xl object-cover object-top" />
         </div>
       </div>
     </section>
 
-    <!-- Stats -->
-    <section class="py-16 px-6 border-y border-border/50">
-      <div class="container max-w-5xl mx-auto">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-y-8 md:divide-x md:divide-border/60">
-          {
-            stats.map((stat, i) => (
-              <div
-                class="animate-fade-up md:px-8 md:first:pl-0"
-                style={`animation-delay: ${i * 100 + 200}ms`}
-              >
-                <p class="font-display text-2xl font-medium">{stat.value}</p>
-                <p class="font-mono text-xs text-muted-foreground uppercase tracking-wider mt-2">
-                  <T k={stat.labelKey} />
-                </p>
-              </div>
-            ))
-          }
+    <section class="border-y border-border/60 py-10">
+      <div class="site-container space-y-5">
+        <SectionHeading title={{ zh: "經歷摘要", en: "Career highlights" }} />
+        <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {highlights.map(({ value, label, path }) => (
+            <a href={sitePath(path)} class="site-card block space-y-2 !p-3 hover:border-primary/50 sm:!p-5">
+              <p class="font-display text-xl font-medium sm:text-2xl">{value}</p>
+              <p class="text-sm leading-snug text-muted-foreground"><Localized {...label} /></p>
+            </a>
+          ))}
         </div>
+        <a href={sitePath("/speaker/#evidence")} class="text-link text-sm"><Localized {...numbersResults.note} /></a>
       </div>
     </section>
 
-    <!-- Start here: guided AI adoption reading path -->
-    {
-      aiSeries.length > 0 && (
-        <section class="py-20 px-6 border-b border-border/50" aria-labelledby="start-here-heading">
-          <div class="container max-w-5xl mx-auto space-y-8">
-            <div class="max-w-2xl space-y-2">
-              <p class="text-muted-foreground uppercase tracking-widest text-xs font-medium">
-                <span data-l="zh">第一次來？從這裡開始</span>
-                <span data-l="en">First time here? Start here</span>
-              </p>
-              <h2 id="start-here-heading" class="font-display text-xl md:text-2xl font-medium">
-                <span data-l="zh">AI 導入系列：從焦慮、翻譯，到公司真的長出 AI 同事</span>
-                <span data-l="en">AI adoption series: from anxiety and translation to AI coworkers</span>
-              </h2>
-              <p class="text-muted-foreground">
-                <span data-l="zh">四篇一條線，建議照順序讀。</span>
-                <span data-l="en">Four essays, one throughline — best read in order.</span>
-              </p>
-            </div>
-            <div class="grid md:grid-cols-2 gap-4">
-              {aiSeries.map((item, i) => {
-                const slug = item.post.id.replace(/\.mdx?$/, "");
-                return (
-                  <a
-                    href={`${baseUrl}blog/${slug}/`}
-                    class="group block rounded-lg border border-border/60 bg-card p-5 transition-all duration-300 hover:border-primary/40"
-                  >
-                    <div class="flex items-center gap-3 text-xs text-muted-foreground mb-3">
-                      <span class="flex h-6 w-6 items-center justify-center rounded-full bg-secondary text-secondary-foreground font-medium">
-                        {i + 1}
-                      </span>
-                      <span>{item.post.data.readTime}</span>
-                    </div>
-                    <h3 class="font-display text-lg font-medium leading-snug group-hover:text-primary transition-colors">
-                      {item.post.data.title}
-                    </h3>
-                    <p class="mt-3 text-sm text-muted-foreground leading-relaxed">
-                      <span data-l="zh">{item.noteZh}</span>
-                      <span data-l="en">{item.noteEn}</span>
-                    </p>
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      )
-    }
-
-    <!-- Featured posts -->
-    <section class="py-20 px-6">
-      <div class="container max-w-5xl mx-auto">
-        <div class="flex items-end justify-between mb-12">
-          <div>
-            <p class="text-muted-foreground uppercase tracking-widest text-xs font-medium mb-2">
-              <T k="home.latestEyebrow" />
-            </p>
-            <h2 class="font-display text-xl md:text-2xl font-medium">
-              <T k="home.latestTitle" />
-            </h2>
-          </div>
-          <a
-            href={`${baseUrl}blog`}
-            class="hidden md:inline-flex items-center gap-1 text-sm hover:text-muted-foreground transition-colors"
-          >
-            <T k="home.viewAll" /> <span aria-hidden="true">→</span>
-          </a>
+    <div class="site-container">
+      <section class="space-y-6 py-12">
+        <SectionHeading title={{ zh: "我現在投入的兩件事", en: "What I’m building" }} />
+        <div class="grid gap-4 md:grid-cols-2">
+          {Object.values(companies).map(({ name, url }, index) => (
+            <article class="site-card space-y-3">
+              <h3 class="font-display text-xl font-medium">{name}</h3>
+              <p class="leading-relaxed"><Localized {...home.building[index]} /></p>
+              <a href={url} class="text-link inline-block"><Localized zh={`認識 ${name}`} en={`Visit ${name}`} /></a>
+            </article>
+          ))}
         </div>
+      </section>
 
-        {
-          featured.length > 0 ? (
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {featured.map((post, i) => (
-                <BlogCard post={post} index={i} />
-              ))}
-            </div>
-          ) : (
-            <p class="text-center py-12 text-muted-foreground">
-              <T k="home.empty" />
-            </p>
-          )
-        }
+      <section class="space-y-6 border-t border-border/60 py-12">
+        <SectionHeading title={{ zh: "精選作品", en: "Selected work" }} intro={home.selected} />
+        <WorkCards />
+        <a href={sitePath("/work/")} class="text-link"><Localized zh="看全部作品" en="View all work" /></a>
+      </section>
 
-        <div class="mt-8 text-center md:hidden">
-          <a
-            href={`${baseUrl}blog`}
-            class="inline-flex items-center gap-1 px-6 py-3 rounded-md border border-border hover:bg-secondary transition-colors font-medium"
-          >
-            <T k="home.viewAllPosts" /> <span aria-hidden="true">→</span>
-          </a>
+      <section class="space-y-4 border-t border-border/60 py-12">
+        <p class="text-sm font-medium text-muted-foreground"><Localized zh="我怎麼工作" en="How I work" /></p>
+        <SectionHeading title={home.methodHeading} intro={home.methodCopy} />
+        <a href={sitePath("/ai-coworker-methodology/")} class="text-link inline-block"><Localized zh="看 AI 同事方法論" en="Explore the AI Coworker Methodology" /></a>
+      </section>
+
+      <section class="space-y-6 border-t border-border/60 py-12">
+        <SectionHeading title={{ zh: "演講與媒體", en: "Speaking & media" }} intro={home.speaking} />
+        <div class="grid gap-4 md:grid-cols-3">
+          {featuredAppearances.map((item, index) => (
+            <article class="site-card space-y-3">
+              <p class="text-sm font-medium text-muted-foreground"><Localized {...item.role} /></p>
+              <h3 class="font-display text-lg font-medium"><a href={item.link} class="text-link"><Localized zh={item.title} en={item.title_en} /></a></h3>
+              {index === 0 && (
+                <CaptureEye nid={speakerPhotos[0].nid} src={speakerPhotos[0].src}
+                  alt={speakerPhotos[0].altZh} altEn={speakerPhotos[0].alt}
+                  mediaClass="block aspect-[4/3] overflow-hidden rounded-md"
+                  imgClass="h-full w-full object-cover" />
+              )}
+            </article>
+          ))}
         </div>
-      </div>
-    </section>
+        <div class="flex flex-wrap gap-5">
+          <a href={sitePath("/speaker/")} class="text-link"><Localized zh="看演講主題" en="Explore talks" /></a>
+          <a href={sitePath("/career/#media")} class="text-link"><Localized zh="媒體與訪談" en="Media & interviews" /></a>
+        </div>
+      </section>
+
+      <section class="space-y-6 border-t border-border/60 py-12">
+        <SectionHeading title={{ zh: "精選文章", en: "Selected writing" }} />
+        <div class="grid gap-4 md:grid-cols-3">
+          {featuredWriting.map((item) => (
+            <a href={writingPath(item.slug)} class="site-card block space-y-3 hover:border-primary/50">
+              <time datetime={item.post.data.publishedAt.toISOString()} class="text-sm text-muted-foreground"><Localized {...publishedDate(item.post.data.publishedAt)} /></time>
+              <h3 class="font-display text-xl font-medium"><Localized zh={item.post.data.title} en={item.titleEn} /></h3>
+              <p class="text-sm leading-relaxed text-muted-foreground"><Localized {...item.summary} /></p>
+              <span data-l="en" lang="en" class="text-xs text-muted-foreground">{articleLanguage.en}</span>
+            </a>
+          ))}
+        </div>
+        <a href={sitePath("/blog/")} class="text-link"><Localized zh="閱讀更多" en="More writing" /></a>
+      </section>
+
+      <section class="space-y-4 border-t border-border/60 py-12">
+        <SectionHeading title={{ zh: "工作以外", en: "Beyond work" }} intro={home.outside} />
+        <a href={sitePath("/about/")} class="text-link inline-block"><Localized zh="多認識我一點" en="More about me" /></a>
+      </section>
+
+      <section id="contact" class="space-y-6 border-t border-border/60 pt-12">
+        <SectionHeading title={home.contactHeading} intro={home.contactCopy} />
+        <div class="grid gap-4 md:grid-cols-3">
+          {contacts.map((item, index) => (
+            <article class="site-card flex flex-col gap-3">
+              <h3 class="font-display text-xl font-medium"><Localized {...item.title} /></h3>
+              <p class="flex-1 leading-relaxed"><Localized {...item.copy} /></p>
+              {index < 2
+                ? <MailLink class="text-link self-start" subject={index === 0 ? contactSubjects.partnership : contactSubjects.enterprise} label={item.action} />
+                : <a href={sitePath("/speaker/#booking")} class="text-link self-start"><Localized {...item.action} /></a>}
+            </article>
+          ))}
+        </div>
+        <ContactDetails />
+      </section>
+    </div>
   </main>
   <Footer />
 </BaseLayout>

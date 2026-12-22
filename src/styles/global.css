@@ -107,3 +107,17 @@
     display: block !important;
   }
 }
+
+@layer base {
+  html { scroll-padding-top: 5rem; }
+  :focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 4px; }
+}
+
+@layer components {
+  .site-container { @apply mx-auto w-full max-w-5xl px-6; }
+  .page-heading { @apply font-display text-3xl font-medium leading-tight md:text-4xl; }
+  .site-card { @apply min-w-0 rounded-lg border border-border/60 bg-card p-5 sm:p-6; }
+  .text-link { @apply font-medium text-primary underline underline-offset-4 hover:no-underline; }
+  .button-primary { @apply inline-flex items-center rounded-md bg-primary px-5 py-3 font-medium text-primary-foreground transition-opacity hover:opacity-90; }
+  .button-secondary { @apply inline-flex items-center rounded-md border border-border px-4 py-2 font-medium transition-colors hover:bg-secondary; }
+}

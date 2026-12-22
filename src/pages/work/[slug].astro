@@ -1,0 +1,92 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Localized from "@/components/Localized.astro";
+import JordanExample from "@/components/JordanExample.astro";
+import { cases } from "@/data/work";
+import { omniExample, numbersExample } from "@/data/work-copy";
+import { companies, numbersResults, sitePath } from "@/data/site";
+import { workItems } from "@/data/career";
+import { articleContext } from "@/data/writing";
+
+export function getStaticPaths() {
+  return cases.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+const { item } = Astro.props;
+const metadata = {
+  title: {
+    zh: `${item.company.zh}｜${item.title.zh}｜嚴世紀 Sofia Yan`,
+    en: `${item.company.en} · ${item.title.en} — Sofia Yan`,
+  },
+  description: item.summary,
+};
+const links = {
+  omni: [
+    { url: workItems[2].link, zh: "查看 Omni Care 的服務設計", en: "Explore Omni Care" },
+    { url: sitePath("/#contact"), zh: "聊聊你想改善的流程", en: "Tell me about your workflow" },
+  ],
+  workflow: [
+    { url: sitePath("/blog/zero-to-ai-native/"), zh: "讀完整導入紀錄", en: "Read the field notes" },
+    { url: sitePath("/ai-coworker-methodology/#canvas"), zh: "試著寫一份 AI 職務說明", en: "Draft an AI role" },
+  ],
+  numbers: [
+    { url: workItems[0].link, zh: "查看 Capture", en: "Explore Capture" },
+    { url: companies.numbers.url, zh: "認識 Numbers", en: "Visit Numbers" },
+    { url: sitePath("/career/#media"), zh: "看相關報導", en: "Read the coverage" },
+  ],
+};
+---
+<BaseLayout {metadata}>
+  <Header />
+  <main class="site-container pt-28">
+    <article class="mx-auto max-w-3xl space-y-9">
+      <a href={sitePath("/work/")} class="text-link"><span aria-hidden="true">← </span><Localized zh="回到作品" en="Back to work" /></a>
+      <div class="space-y-3">
+        <h1 class="page-heading">
+          <span class="mb-2 block font-sans text-base font-medium text-muted-foreground"><Localized {...item.company} /></span>
+          <Localized {...item.title} />
+        </h1>
+        <p class="text-lg leading-relaxed text-muted-foreground"><Localized {...item.summary} /></p>
+      </div>
+      {item.body.map((part, index) => (
+        <section id={index === 4 ? "impact" : undefined} class="space-y-2 border-t border-border pt-5">
+          <h2 class="font-display text-xl font-medium"><Localized {...part.heading} /></h2>
+          <p class="leading-relaxed"><Localized {...part.copy} /></p>
+          {index === 4 && item.id !== "omni" && (
+            <a href={sitePath("/speaker/#evidence")} class="text-link text-sm"><Localized {...numbersResults.note} /></a>
+          )}
+        </section>
+      ))}
+      {item.id === "workflow" && <JordanExample historical />}
+      {item.id === "omni" && (
+        <section class="site-card space-y-4">
+          <p class="text-sm text-muted-foreground"><Localized zh="服務設計示例" en="Illustrative service design" /></p>
+          <h2 class="font-display text-xl font-medium"><Localized zh="一個需求，三個決定" en="One request, three decisions" /></h2>
+          <ol class="space-y-3">
+            {omniExample.map((step) => <li><h3 class="font-medium"><Localized {...step.title} /></h3><p><Localized {...step.copy} /></p></li>)}
+          </ol>
+        </section>
+      )}
+      {item.id === "numbers" && (
+        <section class="site-card space-y-4">
+          <h2 class="font-display text-xl font-medium"><Localized zh="同一張影像，三種提問" en="One image, three questions" /></h2>
+          <ul class="space-y-2">
+            {numbersExample.map((question) => <li><Localized {...question} /></li>)}
+          </ul>
+        </section>
+      )}
+      {item.id === "workflow" && <p class="text-sm text-muted-foreground"><Localized {...articleContext} /></p>}
+      <div class="flex flex-wrap gap-4">
+        {links[item.id].map(({ url, ...label }, index) => (
+          <a href={url} class={index === 0 ? "button-primary" : "button-secondary"}>
+            <span><Localized {...label} />
+              {item.id === "workflow" && index === 0 && <span data-l="en" lang="en"> · Article in Traditional Chinese</span>}
+            </span>
+          </a>
+        ))}
+      </div>
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>

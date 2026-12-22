@@ -2,7 +2,7 @@
 import T from "@/components/T.astro";
 import ThemeToggle from "@/components/ThemeToggle.tsx";
 import LanguageSwitcher from "@/components/LanguageSwitcher.tsx";
-import type { TranslationKey } from "@/i18n";
+import { navItems, sitePath } from "@/data/site";
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 
@@ -13,26 +13,18 @@ const stripBase = (p: string) =>
   basePrefix && p.startsWith(basePrefix) ? p.slice(basePrefix.length) || "/" : p;
 const here = stripBase(currentPath);
 
-const navItems: { path: string; key: TranslationKey }[] = [
-  { path: "/", key: "nav.home" },
-  { path: "/about", key: "nav.about" },
-  { path: "/blog", key: "nav.blog" },
-  { path: "/career", key: "nav.career" },
-  { path: "/speaker", key: "nav.speaker" },
-  { path: "/ai-coworker-methodology", key: "nav.methodology" },
-];
+const isActive = (path: string) => {
+  if (path.includes("#")) return false;
+  const section = path.replace(/\/$/, "");
+  return path === "/" ? here === "/" : here === section || here.startsWith(path);
+};
 
-const isActive = (path: string) =>
-  path === "/" ? here === "/" : here === path || here.startsWith(`${path}/`);
-
-const hrefFor = (path: string) =>
-  path === "/" ? baseUrl : `${baseUrl.replace(/\/$/, "")}${path}`;
 ---
 
 <header
   class="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50"
 >
-  <div class="container max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+  <div class="container max-w-6xl mx-auto px-6 h-16 gap-3 flex items-center justify-between">
     <a
       href={baseUrl}
       class="font-display text-xl font-medium tracking-tight hover:opacity-70 transition-opacity"
@@ -41,17 +33,20 @@ const hrefFor = (path: string) =>
     </a>
 
     <!-- Desktop nav -->
-    <div class="hidden md:flex items-center gap-3 text-sm">
-      <nav class="flex items-center gap-2">
+    <div class="hidden lg:flex items-center gap-3 text-sm">
+      <nav class="flex items-center gap-1">
         {
           navItems.map((item) => {
             const active = isActive(item.path);
             return (
               <a
-                href={hrefFor(item.path)}
+                href={sitePath(item.path)}
+                aria-current={active ? "page" : undefined}
                 class:list={[
-                  "px-3 py-1.5 rounded-md transition-colors hover:text-foreground",
-                  active ? "text-foreground font-medium" : "text-muted-foreground",
+                  "px-2 py-1.5 rounded-md transition-colors whitespace-nowrap",
+                  item.path === "/" && "hidden xl:inline-flex",
+                  item.key === "nav.contact" && "bg-primary !text-primary-foreground",
+                  item.key === "nav.contact" ? "text-primary font-semibold" : active ? "text-foreground font-medium" : "text-muted-foreground",
                 ]}
               >
                 <T k={item.key} />
@@ -65,7 +60,7 @@ const hrefFor = (path: string) =>
     </div>
 
     <!-- Mobile controls -->
-    <div class="flex items-center gap-1 md:hidden">
+    <div class="flex items-center gap-1 lg:hidden">
       <LanguageSwitcher client:load />
       <ThemeToggle client:load />
       <button
@@ -85,7 +80,7 @@ const hrefFor = (path: string) =>
   <!-- Mobile dropdown panel -->
   <nav
     id="mobile-menu"
-    class="hidden md:hidden border-t border-border/50 bg-background/95 backdrop-blur-md"
+    class="hidden lg:hidden max-h-[calc(100dvh-4rem)] overflow-auto border-t border-border/50 bg-background/95 backdrop-blur-md"
     aria-label="行動裝置選單"
   >
     <ul class="container max-w-5xl mx-auto px-6 py-2 divide-y divide-border/50">
@@ -95,7 +90,7 @@ const hrefFor = (path: string) =>
           return (
             <li>
               <a
-                href={hrefFor(item.path)}
+                href={sitePath(item.path)}
                 aria-current={active ? "page" : undefined}
                 class:list={[
                   "flex items-center justify-between py-3.5 text-base transition-colors hover:text-foreground",
@@ -121,10 +116,23 @@ const hrefFor = (path: string) =>
     const openIcon = btn.querySelector('[data-icon="open"]');
     const closeIcon = btn.querySelector('[data-icon="close"]');
 
+    function updateLabels() {
+      const en = document.documentElement.lang === "en";
+      const open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-label", en ? (open ? "Close menu" : "Open menu") : (open ? "關閉選單" : "開啟選單"));
+      menu.setAttribute("aria-label", en ? "Mobile navigation" : "行動裝置選單");
+    }
+
+    updateLabels();
+    document.addEventListener("sofia:language-change", updateLabels);
+    menu.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setOpen(false);
+    });
+
     function setOpen(open) {
       menu.classList.toggle("hidden", !open);
       btn.setAttribute("aria-expanded", open ? "true" : "false");
-      btn.setAttribute("aria-label", open ? "關閉選單" : "開啟選單");
+      updateLabels();
       if (openIcon) openIcon.classList.toggle("hidden", open);
       if (closeIcon) closeIcon.classList.toggle("hidden", !open);
     }
@@ -135,7 +143,10 @@ const hrefFor = (path: string) =>
 
     // Close on Escape
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        btn.focus();
+      }
     });
   })();
 </script>

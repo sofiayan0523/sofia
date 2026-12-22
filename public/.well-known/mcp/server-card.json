@@ -23,6 +23,12 @@
       "purpose": "Machine-readable profile, licensing, attribution, and site capability summary."
     },
     {
+      "name": "Selected work",
+      "type": "text/html",
+      "url": "https://sofiayan.cc/work/",
+      "purpose": "Public case studies and project links."
+    },
+    {
       "name": "Blog index",
       "type": "text/html",
       "url": "https://sofiayan.cc/blog/",
@@ -43,7 +49,7 @@
   ],
   "contact": {
     "type": "speaker_page",
-    "url": "https://sofiayan.cc/speaker/"
+    "url": "https://sofiayan.cc/speaker/#booking"
   },
   "last_updated": "2026-06-04"
 }

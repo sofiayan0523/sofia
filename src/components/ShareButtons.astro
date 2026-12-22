@@ -10,6 +10,7 @@ interface Props {
 
 const { title, slug, lang = DEFAULT_LANG } = Astro.props;
 const t = getTranslations(DEFAULT_LANG);
+const en = getTranslations("en");
 ---
 
 <div class="space-y-3">
@@ -30,7 +31,7 @@ const t = getTranslations(DEFAULT_LANG);
       target="_blank"
       rel="noopener noreferrer"
       class="p-2 rounded-lg border border-border bg-card text-foreground hover:bg-[#1A1A1A] hover:text-white hover:border-[#1A1A1A] transition-all flex items-center justify-center"
-      title={t("share.twitter")}
+      title={t("share.twitter")} data-title-zh={t("share.twitter")} data-title-en={en("share.twitter")}
       data-title={title}
       data-analytics-event="article_share_click"
       data-cta-location="blog-post-share"
@@ -50,7 +51,7 @@ const t = getTranslations(DEFAULT_LANG);
       target="_blank"
       rel="noopener noreferrer"
       class="p-2 rounded-lg border border-border bg-card text-foreground hover:bg-[#2E52A0] hover:text-white hover:border-[#2E52A0] transition-all flex items-center justify-center"
-      title={t("share.facebook")}
+      title={t("share.facebook")} data-title-zh={t("share.facebook")} data-title-en={en("share.facebook")}
       data-analytics-event="article_share_click"
       data-cta-location="blog-post-share"
       data-cta-destination="facebook"
@@ -69,7 +70,7 @@ const t = getTranslations(DEFAULT_LANG);
       target="_blank"
       rel="noopener noreferrer"
       class="p-2 rounded-lg border border-border bg-card text-foreground hover:bg-[#0077b5] hover:text-white hover:border-[#0077b5] transition-all flex items-center justify-center"
-      title={t("share.linkedin")}
+      title={t("share.linkedin")} data-title-zh={t("share.linkedin")} data-title-en={en("share.linkedin")}
       data-analytics-event="article_share_click"
       data-cta-location="blog-post-share"
       data-cta-destination="linkedin"
@@ -88,7 +89,7 @@ const t = getTranslations(DEFAULT_LANG);
       target="_blank"
       rel="noopener noreferrer"
       class="p-2 rounded-lg border border-border bg-card text-foreground hover:bg-[#06C755] hover:text-white hover:border-[#06C755] transition-all flex items-center justify-center"
-      title={t("share.line")}
+      title={t("share.line")} data-title-zh={t("share.line")} data-title-en={en("share.line")}
       data-analytics-event="article_share_click"
       data-cta-location="blog-post-share"
       data-cta-destination="line"
@@ -105,9 +106,7 @@ const t = getTranslations(DEFAULT_LANG);
     <button
       id="copy-link-btn"
       class="p-2 rounded-lg border border-border bg-card text-foreground hover:bg-[#7F9C7E]/10 hover:text-[#7F9C7E] hover:border-[#7F9C7E]/40 transition-all flex items-center justify-center gap-1.5 text-xs font-medium"
-      title={t("share.copy")}
-      data-copied-text={t("share.copied")}
-      data-original-text={t("share.copy")}
+      title={t("share.copy")} data-title-zh={t("share.copy")} data-title-en={en("share.copy")}
       data-analytics-event="article_share_click"
       data-cta-location="blog-post-share"
       data-cta-destination="clipboard"
@@ -117,7 +116,7 @@ const t = getTranslations(DEFAULT_LANG);
         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
         <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
       </svg>
-      <span id="copy-text"><T k="share.copy" /></span>
+      <span id="copy-text"><T k="share.copy" /></span><span id="copied-text" hidden role="status"><T k="share.copied" /></span>
     </button>
   </div>
 </div>
@@ -127,13 +126,14 @@ const t = getTranslations(DEFAULT_LANG);
 
   // Dynamically set share URLs using the current page's URL
   function setupShareUrls() {
-    const currentUrl = encodeURIComponent(window.location.href);
+    const shareUrl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href || window.location.href;
+    const currentUrl = encodeURIComponent(shareUrl);
     const container = document.getElementById("share-buttons-container");
     if (!container) return;
 
     const postSlug = container.dataset.postSlug || "";
     const postTitle = container.dataset.postTitle || "";
-    const lang = container.dataset.lang === "en" ? "en" : "zh";
+    const currentLang = () => document.documentElement.lang === "en" ? "en" : "zh";
 
     const btnX = container.querySelector("#share-x");
     if (btnX) {
@@ -164,7 +164,7 @@ const t = getTranslations(DEFAULT_LANG);
             channel: button.dataset.shareChannel as ShareChannel,
             slug: postSlug,
             title: postTitle,
-            lang,
+            lang: currentLang(),
             targetUrl: button.href,
           });
         });
@@ -174,8 +174,7 @@ const t = getTranslations(DEFAULT_LANG);
     const btnCopy = container.querySelector("#copy-link-btn");
     if (btnCopy) {
       const copyTextEl = btnCopy.querySelector("#copy-text");
-      const copiedText = btnCopy.getAttribute("data-copied-text");
-      const originalText = btnCopy.getAttribute("data-original-text");
+      const copiedTextEl = btnCopy.querySelector("#copied-text");
       let isCopying = false;
 
       if (btnCopy instanceof HTMLButtonElement && btnCopy.dataset.analyticsBound === "true") {
@@ -188,20 +187,22 @@ const t = getTranslations(DEFAULT_LANG);
       btnCopy.addEventListener("click", async () => {
         if (isCopying) return;
         try {
-          await navigator.clipboard.writeText(window.location.href);
+          await navigator.clipboard.writeText(shareUrl);
           trackLinkCopied({
             slug: postSlug,
             title: postTitle,
-            lang,
+            lang: currentLang(),
             outcome: "success",
           });
           isCopying = true;
-          if (copyTextEl) copyTextEl.textContent = copiedText;
+          copyTextEl?.setAttribute("hidden", "");
+          copiedTextEl?.removeAttribute("hidden");
           btnCopy.classList.remove("border-border", "text-foreground");
           btnCopy.classList.add("border-[#7F9C7E]", "text-[#7F9C7E]", "bg-[#7F9C7E]/10");
 
           setTimeout(() => {
-            if (copyTextEl) copyTextEl.textContent = originalText;
+            copyTextEl?.removeAttribute("hidden");
+            copiedTextEl?.setAttribute("hidden", "");
             btnCopy.classList.add("border-border", "text-foreground");
             btnCopy.classList.remove("border-[#7F9C7E]", "text-[#7F9C7E]", "bg-[#7F9C7E]/10");
             isCopying = false;
@@ -210,7 +211,7 @@ const t = getTranslations(DEFAULT_LANG);
           trackLinkCopied({
             slug: postSlug,
             title: postTitle,
-            lang,
+            lang: currentLang(),
             outcome: "clipboard_error",
           });
           console.error("Failed to copy link:", err);

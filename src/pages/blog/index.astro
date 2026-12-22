@@ -5,9 +5,11 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import BlogCard from "@/components/BlogCard.astro";
 import T from "@/components/T.astro";
-import { getTranslations, DEFAULT_LANG } from "@/i18n";
+import Localized from "@/components/Localized.astro";
+import ReadingList from "@/components/ReadingList.astro";
+import { blogIntro } from "@/data/writing-copy";
+import { pageMeta } from "@/data/page-meta";
 
-const t = getTranslations(DEFAULT_LANG);
 const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 
 const posts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
@@ -19,28 +21,16 @@ const publishedCategories = new Set(posts.map((post) => post.data.category));
 const categories = ["all", ...categoryOrder.filter((cat) => publishedCategories.has(cat))] as const;
 ---
 
-<BaseLayout
-  title={t("blog.headline")}
-  description={t("blog.description")}
->
+<BaseLayout metadata={pageMeta["/blog/"]}>
   <Header />
   <main class="pt-32 pb-20 px-6">
     <div class="container max-w-5xl mx-auto">
       <div class="space-y-8 animate-fade-up">
         <div class="max-w-2xl">
-          <p class="text-muted-foreground uppercase tracking-widest text-xs font-medium mb-4">
-            <T k="blog.eyebrow" />
-          </p>
-          <h1 class="font-display text-2xl md:text-3xl font-medium leading-tight">
-            <T k="blog.headline" />
-          </h1>
-          <p class="text-muted-foreground mt-4 text-lg"><T k="blog.description" /></p>
+          <h1 class="page-heading"><Localized {...blogIntro.title} /></h1>
+          <p class="mt-4 text-lg text-muted-foreground"><Localized {...blogIntro.copy} /></p>
         </div>
-
-        <!-- English Language Notification for Blog Posts -->
-        <div data-l="en" class="p-4 rounded-lg bg-secondary/50 border border-border text-sm text-muted-foreground leading-relaxed">
-          💡 <strong>Note:</strong> My blog essays are currently published in Traditional Chinese only. You can use your browser's translation feature or read a brief English summary.
-        </div>
+        <ReadingList />
 
         <!-- Search (Pagefind UI mounts here) — prominent placement for easy finding -->
         <div class="max-w-md pt-4 pb-2">
@@ -48,6 +38,7 @@ const categories = ["all", ...categoryOrder.filter((cat) => publishedCategories.
             <span data-l="zh">想找特定主題？</span><span data-l="en">Looking for a specific topic?</span>
           </p>
           <div id="search" class="text-sm"></div>
+          <p data-l="en" lang="en" class="text-xs text-muted-foreground">Search results are articles in Traditional Chinese.</p>
         </div>
 
         <!-- Category filter (client-side, progressive enhancement) -->
@@ -57,6 +48,7 @@ const categories = ["all", ...categoryOrder.filter((cat) => publishedCategories.
               <button
                 type="button"
                 data-cat={cat}
+                aria-pressed={cat === "all"}
                 class:list={[
                   "px-4 py-1.5 rounded-full text-sm border transition-colors",
                   cat === "all"
@@ -73,7 +65,7 @@ const categories = ["all", ...categoryOrder.filter((cat) => publishedCategories.
         <div id="posts-grid" class="grid md:grid-cols-2 gap-6 pt-4">
           {posts.map((post, i) => (
             <div data-post data-cat={post.data.category}>
-              <BlogCard post={post} index={i} />
+              <BlogCard post={post} index={i} headingLevel="h2" />
             </div>
           ))}
         </div>
@@ -97,11 +89,14 @@ const categories = ["all", ...categoryOrder.filter((cat) => publishedCategories.
 />
 <script src={`${baseUrl}pagefind/pagefind-ui.js`} is:inline></script>
 <script is:inline define:vars={{ baseUrl }}>
-  document.addEventListener("DOMContentLoaded", () => {
+  let searchUI;
+  function mountSearch() {
     if (window.PagefindUI) {
+      const query = document.querySelector("#search input")?.value || "";
+      searchUI?.destroy();
       const lang = document.documentElement.getAttribute("data-lang") || "zh";
       const isEn = lang === "en";
-      new window.PagefindUI({
+      searchUI = new window.PagefindUI({
         element: "#search",
         showSubResults: true,
         showImages: false,
@@ -122,8 +117,11 @@ const categories = ["all", ...categoryOrder.filter((cat) => publishedCategories.
               searching: "搜尋中：[SEARCH_TERM]...",
             },
       });
+      if (query) searchUI.triggerSearch(query);
     }
-  });
+  }
+  document.addEventListener("DOMContentLoaded", mountSearch);
+  document.addEventListener("sofia:language-change", mountSearch);
 
   // Category filter (vanilla JS with URL Query Persistence)
   document.addEventListener("DOMContentLoaded", () => {
@@ -136,6 +134,7 @@ const categories = ["all", ...categoryOrder.filter((cat) => publishedCategories.
     function setCategory(target) {
       buttons.forEach((b) => {
         const isActive = b.dataset.cat === target;
+        b.setAttribute("aria-pressed", String(isActive));
         b.classList.toggle("bg-primary", isActive);
         b.classList.toggle("text-primary-foreground", isActive);
         b.classList.toggle("border-primary", isActive);

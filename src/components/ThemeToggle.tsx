@@ -20,6 +20,7 @@ function applyTheme(theme: Theme) {
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("light");
   const [hydrated, setHydrated] = useState(false);
+  const [english, setEnglish] = useState(false);
 
   // On mount, sync state with what's in DOM/localStorage. The inline script in
   // BaseLayout has already applied the right class before hydration so we don't
@@ -28,6 +29,10 @@ export default function ThemeToggle() {
     const initial = readInitialTheme();
     setTheme(initial);
     setHydrated(true);
+    const updateLanguage = () => setEnglish(document.documentElement.lang === "en");
+    updateLanguage();
+    document.addEventListener("sofia:language-change", updateLanguage);
+    return () => document.removeEventListener("sofia:language-change", updateLanguage);
   }, []);
 
   const toggle = () => {
@@ -41,11 +46,15 @@ export default function ThemeToggle() {
     }
   };
 
+  const label = theme === "dark"
+    ? (english ? "Switch to light theme" : "切換淺色主題")
+    : (english ? "Switch to dark theme" : "切換深色主題");
+
   // Render a placeholder of the same size pre-hydration to avoid layout shift.
   return (
     <button
       type="button"
-      aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+      aria-label={label}
       onClick={toggle}
       className="inline-flex items-center justify-center h-9 w-9 rounded-md hover:bg-secondary transition-colors text-muted-foreground hover:text-foreground"
     >

@@ -1,6 +1,10 @@
 ---
+import { attribution, companies, profile, type Localized } from "@/data/site";
+import { pageMeta } from "@/data/page-meta";
+
 interface Props {
   title?: string;
+  metadata?: { title: Localized; description: Localized };
   description?: string;
   image?: string;
   type?: "website" | "article";
@@ -14,27 +18,30 @@ interface Props {
 }
 
 const SITE_NAME = "Sofia Yan";
-const DEFAULT_TITLE = "Sofia Yan | 企業 AI 導入與內容信任";
-const DEFAULT_DESCRIPTION =
-  "Sofia Yan（嚴世紀）是 Numbers Protocol 共同創辦人與 CGO，長期在企業 AI 導入、內容溯源（C2PA）與 AI 工作流治理之間，把技術框架整理成非工程團隊也能採取行動的語言。Humanities-trained AI operator.";
+const DEFAULT_TITLE = pageMeta["/"].title.zh;
+const DEFAULT_DESCRIPTION = pageMeta["/"].description.zh;
 const TWITTER_HANDLE = "@sofia_numbers";
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const siteOrigin = Astro.site?.toString().replace(/\/$/, "") ?? "https://sofiayan0523.github.io";
-const canonicalPath = Astro.url.pathname;
+const isNotFound = /^\/404\/?$/.test(Astro.url.pathname);
+const canonicalPath = isNotFound ? `${baseUrl}404.html` : Astro.url.pathname;
 const canonicalUrl = `${siteOrigin}${canonicalPath}`;
 const homeUrl = `${siteOrigin}${baseUrl}`;
 
 const {
   title,
-  description = DEFAULT_DESCRIPTION,
+  metadata,
+  description: articleDescription,
   image = `${siteOrigin}${baseUrl}og-image.jpg`,
   type = "website",
   article,
   faq,
 } = Astro.props;
 
-const fullTitle = title ? `${title} | ${SITE_NAME}` : DEFAULT_TITLE;
+const page = metadata ?? (!title ? pageMeta["/"] : undefined);
+const fullTitle = page?.title.zh ?? `${title} | ${SITE_NAME}`;
+const description = page?.description.zh ?? articleDescription ?? DEFAULT_DESCRIPTION;
 
 // Social crawlers (Facebook / LinkedIn) require absolute og:image URLs;
 // post pages pass relative coverImage paths, so normalize here.
@@ -49,15 +56,12 @@ const personSchema = {
   "@type": "Person",
   name: "Sofia Yan",
   alternateName: "嚴世紀",
-  jobTitle: "Co-Founder & Chief Growth Officer",
-  description:
-    "Co-Founder & CGO at Numbers Protocol. Works across enterprise AI adoption, content provenance (C2PA), and AI workflow governance, translating technical systems into operating language for non-engineering teams.",
-  worksFor: {
-    "@type": "Organization",
-    name: "Numbers Protocol",
-    alternateName: "主張數據股份有限公司",
-    url: "https://www.numbersprotocol.io",
-  },
+  description: profile.positioning.en,
+  worksFor: Object.values(companies).map((company) => ({
+    "@type": "OrganizationRole",
+    roleName: company.role.en,
+    worksFor: { "@type": "Organization", name: company.name, url: company.url },
+  })),
   alumniOf: [
     {
       "@type": "CollegeOrUniversity",
@@ -105,7 +109,7 @@ const personSchema = {
   url: homeUrl,
   image: `${siteOrigin}${baseUrl}images/profile/sofia.png`,
   sameAs: [
-    "https://tw.linkedin.com/in/sofia-yan-b6318a31",
+    profile.linkedin,
     "https://x.com/sofia_numbers",
     "https://www.youtube.com/@kekeAIShorts",
     "https://www.crunchbase.com/person/sofia-yan",
@@ -117,9 +121,9 @@ const personSchema = {
 const orgSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Numbers Protocol",
+  name: companies.numbers.name,
   alternateName: "主張數據股份有限公司",
-  url: "https://www.numbersprotocol.io",
+  url: companies.numbers.url,
   logo: "https://www.numbersprotocol.io/og-image.png",
   description:
     "Numbers Protocol builds provenance infrastructure for the AI agentic economy. Tagline: Human Truth, Machine Proof. C2PA member; cited by NIST AI Risk Management Framework; co-designed ERC-7053 and ERC-7517 Ethereum standards.",
@@ -161,7 +165,7 @@ const articleSchema = type === "article" && article
         alternateName: "嚴世紀",
         url: homeUrl,
         sameAs: [
-          "https://tw.linkedin.com/in/sofia-yan-b6318a31",
+          profile.linkedin,
           "https://x.com/sofia_numbers",
         ],
       },
@@ -196,28 +200,29 @@ const faqSchema = faq && faq.length > 0
   : null;
 ---
 
-<title>{fullTitle}</title>
-<meta name="description" content={description} />
+<title data-zh={fullTitle} data-en={page?.title.en}>{fullTitle}</title>
+<meta name="description" content={description} data-zh={description} data-en={page?.description.en} />
 <link rel="canonical" href={canonicalUrl} />
+{isNotFound && <meta name="robots" content="noindex" />}
 
-<meta property="og:title" content={fullTitle} />
-<meta property="og:description" content={description} />
+<meta property="og:title" content={fullTitle} data-zh={fullTitle} data-en={page?.title.en} />
+<meta property="og:description" content={description} data-zh={description} data-en={page?.description.en} />
 <meta property="og:image" content={ogImage} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={SITE_NAME} />
-<meta property="og:locale" content="zh_TW" />
-<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale" content="zh_TW" data-zh="zh_TW" data-en={page ? "en_US" : undefined} />
+<meta property="og:locale:alternate" content="en_US" data-zh="en_US" data-en={page ? "zh_TW" : undefined} />
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={fullTitle} />
-<meta name="twitter:description" content={description} />
+<meta name="twitter:title" content={fullTitle} data-zh={fullTitle} data-en={page?.title.en} />
+<meta name="twitter:description" content={description} data-zh={description} data-en={page?.description.en} />
 <meta name="twitter:image" content={ogImage} />
 <meta name="twitter:creator" content={TWITTER_HANDLE} />
 
 <!-- ===== AI / Agent / Content-Signal meta ===== -->
 <meta name="ai-content-signal" content="search=yes, ai-input=yes, ai-train=no" />
-<meta name="ai-attribution" content="Sofia Yan, Co-Founder & CGO, Numbers Protocol" />
+<meta name="ai-attribution" content={attribution} />
 <link rel="llms-txt" href={`${baseUrl}llms.txt`} type="text/markdown" />
 <link rel="alternate" type="application/json" href={`${baseUrl}agent.json`} title="Agent capability manifest" />
 
