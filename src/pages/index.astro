@@ -12,7 +12,6 @@ import { home, contacts } from "@/data/site-copy";
 import { companies, contactSubjects, numbersResults, profile, sitePath } from "@/data/site";
 import { featuredSlugs, getWritingSelection, writingPath, publishedDate, articleLanguage } from "@/data/writing";
 import { featuredAppearances } from "@/data/career";
-import { speakerPhotos } from "@/data/speaker-photos";
 
 const featuredWriting = await getWritingSelection(featuredSlugs);
 const highlights = [
@@ -101,16 +100,24 @@ const highlights = [
       <section class="space-y-6 border-t border-border/60 py-12">
         <SectionHeading title={{ zh: "演講與媒體", en: "Speaking & media" }} intro={home.speaking} />
         <div class="grid gap-4 md:grid-cols-3">
-          {featuredAppearances.map((item, index) => (
-            <article class="site-card space-y-3">
-              <p class="text-sm font-medium text-muted-foreground"><Localized {...item.role} /></p>
-              <h3 class="font-display text-lg font-medium"><a href={item.link} class="text-link"><Localized zh={item.title} en={item.title_en} /></a></h3>
-              {index === 0 && (
-                <CaptureEye nid={speakerPhotos[0].nid} src={speakerPhotos[0].src}
-                  alt={speakerPhotos[0].altZh} altEn={speakerPhotos[0].alt}
-                  mediaClass="block aspect-[4/3] overflow-hidden rounded-md"
-                  imgClass="h-full w-full object-cover" />
-              )}
+          {featuredAppearances.map(({ role, link, title, title_en, photo }) => (
+            <article class="site-card flex flex-col gap-3">
+              <p class="text-sm font-medium text-muted-foreground"><Localized {...role} /></p>
+              <h3 class="font-display text-lg font-medium"><a href={link} class="text-link"><Localized zh={title} en={title_en} /></a></h3>
+              <div class="mt-auto overflow-hidden rounded-md">
+                {"nid" in photo ? (
+                  <CaptureEye nid={photo.nid} src={photo.src}
+                    alt={photo.altZh} altEn={photo.alt}
+                    mediaClass="block aspect-[4/3]"
+                    imgClass="h-full w-full object-cover" />
+                ) : (
+                  <div class="aspect-[4/3] bg-muted">
+                    <img src={photo.src} alt={photo.altZh} data-alt-zh={photo.altZh} data-alt-en={photo.alt}
+                      width={photo.width} height={photo.height} loading="lazy" decoding="async"
+                      class:list={["h-full w-full", photo.fit === "contain" ? "object-contain" : "object-cover"]} />
+                  </div>
+                )}
+              </div>
             </article>
           ))}
         </div>
