@@ -1,0 +1,22 @@
+---
+import CaptureEye from "./CaptureEye.astro";
+
+interface Props {
+  photo: {
+    src: string;
+    altZh: string;
+    alt: string;
+    nid?: string;
+    width?: number;
+    height?: number;
+  };
+}
+const { photo } = Astro.props;
+---
+{photo.nid ? (
+  <CaptureEye nid={photo.nid} src={photo.src} alt={photo.altZh} altEn={photo.alt}
+    mediaClass="block aspect-[4/3] overflow-hidden" imgClass="h-full w-full object-cover" />
+) : (
+  <img src={photo.src} alt={photo.altZh} width={photo.width} height={photo.height} loading="lazy" decoding="async"
+    data-alt-zh={photo.altZh} data-alt-en={photo.alt} class="aspect-[4/3] w-full object-cover" />
+)}

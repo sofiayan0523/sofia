@@ -4,24 +4,22 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import SiteLink from "@/components/SiteLink.astro";
 import CaptureEye from "@/components/CaptureEye.astro";
+import AppearancePhoto from "@/components/AppearancePhoto.astro";
 import Localized from "@/components/Localized.astro";
-import SectionHeading from "@/components/SectionHeading.astro";
+import LockedCopy from "@/components/LockedCopy.astro";
 import CopyText from "@/components/CopyText.astro";
 import MailLink from "@/components/MailLink.astro";
 import ContactDetails from "@/components/ContactDetails.astro";
-import { booking, evidence, speakerBio, speakerIntro, topics } from "@/data/speaker-copy";
-import { speakerPhotos } from "@/data/speaker-photos";
+import PublicRecordList from "@/components/PublicRecordList.astro";
+import { booking, speakerBio, topics } from "@/data/speaker-copy";
 import { contactSubjects, profile, sitePath } from "@/data/site";
-import { consultingItems, speakingItems, tecTalk } from "@/data/career";
-import { pageMeta } from "@/data/page-meta";
+import { mediaItems, podcastItems, speakingItems } from "@/data/career";
+import { speakerPhotos } from "@/data/speaker-photos";
+import { eventFeatures } from "@/data/v3-portfolio";
+import { v3Copy } from "@/data/v3-copy";
 
-const baseUrl = sitePath("/");
-const startupTaipeiTalkHref = speakingItems[0].link;
-const bioText = {
-  zh: speakerBio.map(({ zh }) => zh).join("\n\n"),
-  en: speakerBio.map(({ en }) => en).join("\n\n"),
-};
-const originalFaqs = [
+const bio = speakerBio[0];
+const faqs = [
   {
     question: "Sofia 通常用什麼語言演講？",
     answer:
@@ -31,22 +29,6 @@ const originalFaqs = [
       "Both Chinese and English. Corporate training in Taiwan is usually in Chinese; international settings (overseas HQs, cross-border teams) in English. Bilingual sessions are common too, depending on the audience.",
   },
   {
-    question: "演講主題有哪些？可以客製嗎？",
-    answer:
-      `${topics.map(({ title }) => title.zh).join("、")}。可依貴公司產業、團隊規模、AI 成熟度客製。`,
-    question_en: "What topics are available? Can they be customised?",
-    answer_en:
-      `${topics.map(({ title }) => title.en).join(" · ")}. Each can be tailored to your industry, team size, and AI maturity.`,
-  },
-  {
-    question: "Sofia 接受怎樣的演講邀約？",
-    answer:
-      "企業內訓 (in-house corporate training)、產業論壇 keynote、公開研討會、podcast / 媒體訪談。不接 KOL 業配、不開公開線上課。",
-    question_en: "What kinds of bookings does Sofia take?",
-    answer_en:
-      "In-house corporate training, industry-forum keynotes, public seminars, and podcast / media interviews. No influencer promotions and no public online courses.",
-  },
-  {
     question: "海外活動可以嗎？",
     answer:
       "可以。Sofia 有國際活動經驗，可依時區和地點討論安排。",
@@ -54,10 +36,6 @@ const originalFaqs = [
     answer_en:
       "Yes. Sofia has experience with international events and can discuss travel and time zones.",
   },
-];
-
-const faqs = [
-  ...originalFaqs,
   {
     question: "報價怎麼計算？",
     question_en: "How is pricing determined?",
@@ -66,280 +44,98 @@ const faqs = [
   },
 ];
 
+const appearances = [
+  ...speakingItems.filter((_, index) => ![0, 2, 5, 6, 10, 11].includes(index)),
+  { title: "「重建 AI 時代的信任：一個可實踐的數位內容來源框架」（2026）", title_en: '"Rebuilding Trust in the AI Era: A Practical Framework for Digital Content Provenance" (2026)' },
+  { title: "Gen AI 小聚「從工具到同事：全面導入 AI 工作流」", title_en: 'Gen AI Meetup: "From Tool to Coworker — Adopting AI Workflows End to End"' },
+  { title: "Asia Pacific Journalism Forum 2025 講者", title_en: "Asia Pacific Journalism Forum 2025 (speaker)" },
+  { title: "PL Summit 23 | LabWeek23 (Istanbul)", title_en: "PL Summit 23 | LabWeek23 (Istanbul)" },
+  { title: "倫敦 2023：AI 於創意產業之變革性技術", title_en: "London 2023: Transformative tech for the creative industries" },
+  { title: "日內瓦 2024：如何在 AI 驅動的世界對抗假訊息", title_en: "Geneva 2024: Fighting disinformation in an AI-driven world" },
+];
+const topicDescriptions = { 1: topics[0].copy, 3: topics[1].copy, 4: topics[3].copy } as const;
+const featured = eventFeatures.map(({ record, ...event }) => ({
+  ...event,
+  title: event.anchor === "digitimes"
+    ? { zh: speakerPhotos[3].captionZh, en: speakerPhotos[3].captionEn }
+    : event.anchor === "startup-taipei"
+      ? { zh: "Startup@Taipei「CODE WITH VIBE：新創團隊的 AI 開發避險課」，臺北市政府產業發展局（2026/08/19）", en: 'Startup@Taipei "CODE WITH VIBE: AI development risk management for startup teams", Taipei City Government Department of Economic Development (2026/08/19)' }
+      : { zh: record.title, en: record.title_en },
+  href: record.link,
+}));
+const metadata = { title: v3Copy["nav.speaking"], description: bio };
 ---
-<BaseLayout metadata={pageMeta["/speaker/"]} faq={faqs}>
+<BaseLayout {metadata} faq={faqs}>
   <Header />
-  <main class="site-container space-y-14 pt-28">
-    <section class="max-w-3xl space-y-5">
-      <h1 class="page-heading"><Localized {...speakerIntro.title} /></h1>
-      <p class="text-lg leading-relaxed text-muted-foreground"><Localized {...speakerIntro.copy} sentenceLines /></p>
-      <div class="flex flex-wrap items-start gap-3">
-        <a href="#booking" class="button-primary" data-analytics-event="speaker_booking_section_click" data-cta-location="speaker-hero" data-cta-destination="booking" data-cta-content="speaker-booking"><Localized zh="邀請演講" en="Invite me to speak" /></a>
-        <a href="#topics" class="button-secondary"><Localized zh="挑選主題" en="Explore topics" /></a>
-        <CopyText label={{ zh: "複製講者簡介", en: "Copy speaker bio" }} value={bioText} />
+  <main class="site-container space-y-12 pt-28">
+    <section id="bio" class="grid items-start gap-7 md:grid-cols-[minmax(0,1fr)_16rem]">
+      <div class="space-y-4">
+        <h1 class="page-heading"><LockedCopy id="speaking.s1" /></h1>
+        <p class="max-w-2xl leading-relaxed"><Localized {...bio} /></p>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#booking" class="button-primary" data-analytics-event="speaker_booking_section_click" data-cta-location="speaker-hero" data-cta-destination="booking" data-cta-content="speaker-booking"><Localized zh="邀請演講" en="Invite me to speak" /></a>
+          <CopyText label={{ zh: "複製講者簡介", en: "Copy speaker bio" }} value={bio} />
+        </div>
+      </div>
+      <div class="max-w-64 overflow-hidden rounded-xl">
+        <CaptureEye nid="bafkreia5ubvraec2kzmsgjon2kklua5fstlxs6ztbyf7i3exdy75hghgxy"
+          src={sitePath("/images/profile/sofia-speak.jpg")} alt="嚴世紀在台上演講" altEn="Sofia Yan speaking onstage"
+          imgClass="aspect-[4/3] w-full object-cover" />
       </div>
     </section>
-
-    <section id="bio" class="space-y-4 border-t border-border pt-8">
-      <SectionHeading title={{ zh: "講者簡介", en: "Speaker bio" }} />
-      <div class="max-w-3xl space-y-3 leading-relaxed">
-        {speakerBio.map((paragraph) => <p><Localized {...paragraph} sentenceLines /></p>)}
-      </div>
-    </section>
-
     <section id="topics" class="space-y-5 border-t border-border pt-8">
-      <SectionHeading title={{ zh: "演講主題", en: "Speaking topics" }} />
+      <span id="speaker-fit"></span>
+      <h2 class="font-display text-xl font-medium md:text-2xl"><LockedCopy id="speaking.s2" /></h2>
       <div class="grid gap-4 md:grid-cols-2">
-        {topics.map((topic) => (
+        {([1, 2, 3, 4] as const).map(number => (
           <article class="site-card space-y-2">
-            <h3 class="font-display text-xl font-medium"><Localized {...topic.title} /></h3>
-            <p class="leading-relaxed"><Localized {...topic.copy} sentenceLines /></p>
+            <h3 class="font-display text-lg font-medium"><LockedCopy id={`talk.${number}`} /></h3>
+            {number !== 2 && <p><Localized {...topicDescriptions[number]} /></p>}
+          </article>
+        ))}
+      </div>
+      <div class="space-y-1">
+        <h3 class="font-medium"><Localized zh="Vibe Coding 工作坊" en="Vibe-coding workshops" /></h3>
+        <PublicRecordList items={[speakingItems[2]]} />
+      </div>
+    </section>
+    <section id="past-talks" class="space-y-5 border-t border-border pt-8">
+      <h2 class="font-display text-xl font-medium md:text-2xl"><LockedCopy id="speaking.s3" /></h2>
+      <div class="grid gap-4 md:grid-cols-3">
+        {featured.map(({ anchor, photo, title, href }) => (
+          <article id={anchor} class="site-card space-y-3 !p-3">
+            <div class="overflow-hidden rounded-md"><AppearancePhoto {photo} /></div>
+            <h3 class="px-2 pb-2 font-medium"><SiteLink href={href} class="text-link"><Localized {...title} /></SiteLink></h3>
           </article>
         ))}
       </div>
       <details class="site-card">
-        <summary class="cursor-pointer font-medium"><Localized zh="企業工作坊可以帶入的問題" en="Questions for a team workshop" /></summary>
-        <ul class="mt-4 grid gap-5 md:grid-cols-2">
-          {consultingItems.map((item) => (
-            <li class="space-y-1">
-              <h3 class="font-medium"><Localized zh={item.title} en={item.title_en} /></h3>
-              <p class="text-sm text-muted-foreground"><Localized zh={item.description} en={item.description_en} sentenceLines /></p>
-            </li>
-          ))}
-        </ul>
+        <summary class="cursor-pointer font-medium"><Localized zh="看完整演講紀錄" en="View all speaking engagements" /></summary>
+        <PublicRecordList items={appearances} />
       </details>
     </section>
-
-      <section id="speaker-fit" class="space-y-8 scroll-mt-24">
-        <div class="space-y-3">
-          <p class="text-muted-foreground uppercase tracking-widest text-xs font-medium">
-            <Localized zh="適合的場合" en="Best fit" />
-          </p>
-          <h2 class="font-display text-xl md:text-2xl font-medium">
-            <span data-l="zh">什麼場合最適合？</span><span data-l="en">When is it the best fit?</span>
-          </h2>
-          <p class="text-foreground/70 leading-relaxed">
-            <Localized
-              zh="我最能發揮的場景，是聽眾已經知道 AI 重要，但還卡在「怎麼讓團隊真的開始用」。如果你要的是工具清單或一小時速成課，可能會有更適合的人。"
-              en={`I'm at my best when the audience already knows AI matters but is stuck on "how do we get the team to actually use it." If you want a tool list or a one-hour crash course, someone else may fit better.`}
-              sentenceLines
-            />
-          </p>
-        </div>
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="rounded-xl border border-border bg-card p-6 space-y-4">
-            <h3 class="font-display text-xl font-medium">
-              <span data-l="zh">適合</span><span data-l="en">A good fit</span>
-            </h3>
-            <ul class="space-y-3 text-sm text-foreground/80 leading-relaxed">
-              <li>
-                <span data-l="zh">企業主管 offsite：需要對齊 AI 導入方向與團隊語言。</span>
-                <span data-l="en">Leadership offsites: aligning on AI direction and a shared team vocabulary.</span>
-              </li>
-              <li>
-                <span data-l="zh">AI adoption workshop：想從一個真實 workflow 開始改。</span>
-                <span data-l="en">AI adoption workshops: starting from one real workflow.</span>
-              </li>
-              <li>
-                <span data-l="zh">新創 / 產品團隊：想用 AI 加速雛形與內部工具，但需要知道風險邊界。</span>
-                <span data-l="en">Startup and product teams: using AI to move prototypes and internal tools faster, while knowing the risk boundaries.</span>
-              </li>
-              <li>
-                <span data-l="zh">媒體、內容、創作者社群：需要理解內容溯源與 C2PA 為什麼重要。</span>
-                <span data-l="en">Media, content, and creator communities: understanding why content provenance and C2PA matter.</span>
-              </li>
-              <li>
-                <span data-l="zh">非工程背景團隊：想知道自己在 AI 時代可以站在哪裡。</span>
-                <span data-l="en">Non-engineering teams: figuring out where they stand in the AI era.</span>
-              </li>
-            </ul>
-          </div>
-          <div class="rounded-xl border border-border bg-card p-6 space-y-4">
-            <h3 class="font-display text-xl font-medium">
-              <span data-l="zh">不太適合</span><span data-l="en">Not a fit</span>
-            </h3>
-            <ul class="space-y-3 text-sm text-foreground/80 leading-relaxed">
-              <li>
-                <span data-l="zh">只想要一串最新 AI 工具教學，沒有組織情境或導入目標。</span>
-                <span data-l="en">Just want a list of the latest AI tools, with no organisational context or adoption goal.</span>
-              </li>
-              <li>
-                <span data-l="zh">單純 KOL 業配或產品背書。</span>
-                <span data-l="en">Pure influencer promotion or product endorsement.</span>
-              </li>
-              <li>
-                <span data-l="zh">期待一次演講直接取代內部流程設計與後續 owner。</span>
-                <span data-l="en">Expecting one talk to replace internal process design and an ongoing owner.</span>
-              </li>
-              <li>
-                <span data-l="zh">需要純工程細節、模型調參或 infra implementation 深潛。</span>
-                <span data-l="en">Need pure engineering detail, model tuning, or an infra-implementation deep dive.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <a href="#booking" class="button-secondary"><Localized zh="描述你的場景" en="Describe your scenario" /></a>
-      </section>
-
-      <!-- In-room proof -->
-      <section class="space-y-8">
-        <div class="space-y-3">
-          <p class="text-muted-foreground uppercase tracking-widest text-xs font-medium">
-            <span data-l="zh">現場照片</span><span data-l="en">In the room</span>
-          </p>
-          <h2 class="font-display text-xl md:text-2xl font-medium">
-            <span data-l="zh">不是只存在於簡報裡的 AI 導入</span>
-            <span data-l="en">AI adoption beyond the slide deck</span>
-          </h2>
-          <p class="text-foreground/70 leading-relaxed">
-            <span data-l="zh">我比較常做的事，是把企業、媒體、新創和非工程團隊卡住的 AI 問題，放回真實工作現場裡拆。</span>
-            <span data-l="en">Most of my work happens by taking AI problems from enterprises, media teams, startups, and non-engineering teams back into the room where work actually happens.</span>
-          </p>
-        </div>
-        <div class="grid sm:grid-cols-2 gap-4">
-          {
-            speakerPhotos.map((photo) => (
-              <figure class="group overflow-hidden rounded-lg border border-border/60 bg-card">
-                <CaptureEye
-                  nid={photo.nid}
-                  src={photo.src}
-                  alt={photo.altZh}
-                  altEn={photo.alt}
-                  mediaClass="block aspect-[4/3] overflow-hidden bg-secondary"
-                  imgClass="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <figcaption class="p-4 text-sm text-foreground/70 leading-relaxed">
-                  <span data-l="zh">{photo.captionZh}</span>
-                  <span data-l="en">{photo.captionEn}</span>
-                </figcaption>
-              </figure>
-            ))
-          }
-        </div>
-      </section>
-
-      <!-- Past speaking & credentials -->
-      <section id="past-talks" class="space-y-8">
-        <h2 class="font-display text-xl md:text-2xl font-medium">
-          <span data-l="zh">過往演講與課程</span><span data-l="en">Past talks & courses</span>
-        </h2>
-        <div class="grid md:grid-cols-2 gap-x-8 gap-y-3 text-foreground/80 leading-relaxed">
-          <div>
-            <p class="text-xs uppercase tracking-wider text-muted-foreground font-medium mb-3">
-              <span data-l="zh">2024-2026 主題課程 / Keynote</span>
-              <span data-l="en">2024–2026 courses / keynotes</span>
-            </p>
-            <ul class="space-y-2 text-sm">
-              <li>
-                <SiteLink href={startupTaipeiTalkHref} rel="noopener noreferrer" class="hover:text-primary transition-colors">
-                  <span data-l="zh"><strong>Startup@Taipei「CODE WITH VIBE：新創團隊的 AI 開發避險課」</strong>，臺北市政府產業發展局（2026/08/19）</span>
-                  <span data-l="en"><strong>Startup@Taipei "CODE WITH VIBE: AI development risk management for startup teams"</strong>, Taipei City Government Department of Economic Development (2026/08/19)</span>
-                </SiteLink>
-              </li>
-              <li>
-                <span data-l="zh"><strong>「重建 AI 時代的信任：一個可實踐的數位內容來源框架」</strong>（2026）</span>
-                <span data-l="en"><strong>"Rebuilding Trust in the AI Era: A Practical Framework for Digital Content Provenance"</strong> (2026)</span>
-              </li>
-              <li>
-                <SiteLink class="text-link" href={speakingItems[9].link}><strong>"Protecting Creativity in the Age of AI"</strong></SiteLink> <span data-l="zh">— Stage talk（2026）</span><span data-l="en">— stage talk (2026)</span>
-              </li>
-              <li>
-                <span data-l="zh"><strong>「職場必備 Vibe Coding 實作課」</strong>，企業內訓系列</span>
-                <span data-l="en"><strong>"Workplace Vibe Coding hands-on course"</strong>, corporate training series</span>
-              </li>
-              <li>
-                <span data-l="zh"><strong>MyVideo 企業內訓</strong>，AI 導入與 Vibe Coding 實作</span>
-                <span data-l="en"><strong>MyVideo corporate training</strong>, AI adoption and vibe-coding practice</span>
-              </li>
-              <li>
-                <span data-l="zh"><strong>「顧問業的 AI 協作方法」</strong>，課程教材 v3</span>
-                <span data-l="en"><strong>"AI collaboration methods for consulting"</strong>, courseware v3</span>
-              </li>
-              <li>
-                <span data-l="zh"><strong>經理人課程</strong>（Manager Today）</span>
-                <span data-l="en"><strong>Manager Today</strong> course</span>
-              </li>
-              <li>
-                <span data-l="zh"><strong>Gen AI 小聚</strong>「從工具到同事：全面導入 AI 工作流」</span>
-                <span data-l="en"><strong>Gen AI Meetup</strong>: "From Tool to Coworker — Adopting AI Workflows End to End"</span>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <p class="text-xs uppercase tracking-wider text-muted-foreground font-medium mb-3">
-              <span data-l="zh">國際 panel / 媒體</span><span data-l="en">International panels / media</span>
-            </p>
-            <ul class="space-y-2 text-sm">
-
-              <li>
-                <strong>Asia Pacific Journalism Forum 2025</strong> <span data-l="zh">講者</span><span data-l="en">(speaker)</span>
-              </li>
-              <li>
-                <strong>AAJA Webinar</strong> <span data-l="zh">「Surviving the AI Flood: Trust & Revenue」（主持，2025/06）</span><span data-l="en">"Surviving the AI Flood: Trust & Revenue" (host, 2025/06)</span>
-              </li>
-              <li>
-                <strong>PL Summit 23 | LabWeek23</strong> (Istanbul)
-              </li>
-              <li>
-                <span data-l="zh">倫敦 2023：AI 於創意產業之變革性技術</span>
-                <span data-l="en">London 2023: Transformative tech for the creative industries</span>
-              </li>
-              <li>
-                <span data-l="zh">日內瓦 2024：如何在 AI 驅動的世界對抗假訊息</span>
-                <span data-l="en">Geneva 2024: Fighting disinformation in an AI-driven world</span>
-              </li>
-
-
-              <li>
-                <SiteLink class="text-link" href={tecTalk.link}><Localized zh={tecTalk.title} en={tecTalk.title_en} /></SiteLink> · <Localized zh="受訪者" en="Interview guest" />
-              </li>
-
-            </ul>
-          </div>
-        </div>
-        <div>
-          <h3 class="font-display text-lg font-medium"><Localized zh="公司合作與獲獎" en="Company partnerships and awards" /></h3>
-          <ul class="mt-3 space-y-2 text-sm">
-            <li>
-                <span data-l="zh"><strong>SXSW 2023 Pitch</strong>（Metaverse & Web3 冠軍，Numbers 團隊）</span>
-                <span data-l="en"><strong>SXSW 2023 Pitch</strong> (Metaverse & Web3 winner, Numbers team)</span>
-              </li>
-            <li>
-                <strong>UNICRI</strong> <span data-l="zh">（聯合國跨區域犯罪暨司法研究所）合作</span><span data-l="en">(UN Interregional Crime and Justice Research Institute) collaboration</span>
-              </li>
-            <li>
-                <strong>Google News Initiative</strong> <span data-l="zh">補助獲獎（2025）</span><span data-l="en">grant recipient (2025)</span>
-              </li>
-            <li>
-                <span data-l="zh"><strong>伙影通訊社</strong>（與余志偉攝影記者）</span>
-                <span data-l="en"><strong>伙影 news agency</strong> (with photojournalist Yu Zhi-Wei)</span>
-              </li>
-          </ul>
-        </div>
-        <a href={sitePath("/career/#speaking")} class="text-link"><Localized zh="看完整演講紀錄" en="View all speaking engagements" /></a>
-      </section>
-
-
-    <section id="evidence" class="site-card space-y-4">
-      <SectionHeading title={{ zh: "團隊實務紀錄", en: "Team results in context" }} intro={evidence} />
-      <div class="flex flex-wrap gap-4">
+    <section id="media" class="space-y-5 border-t border-border pt-8">
+      <h2 class="font-display text-xl font-medium md:text-2xl"><LockedCopy id="speaking.s4" /></h2>
+      <div id="podcasts">
+        <h3 class="font-medium"><Localized zh="Podcast 與訪談" en="Podcasts & interviews" /></h3>
+        <PublicRecordList items={podcastItems} />
+      </div>
+      <div>
+        <h3 class="font-medium"><Localized zh="主持" en="host" /></h3>
+        <PublicRecordList items={[speakingItems[5], speakingItems[10]]} />
+      </div>
+      <div>
+        <h3 class="font-medium"><Localized zh="媒體報導" en="Press coverage" /></h3>
+        <PublicRecordList items={mediaItems} />
+      </div>
+      <div id="evidence" class="flex flex-wrap gap-4">
         <a href={sitePath("/work/numbers-protocol/#impact")} class="text-link"><Localized zh="看 Numbers Protocol 案例" en="Read the Numbers Protocol case study" /></a>
         <a href={sitePath("/work/ai-workflows/#impact")} class="text-link"><Localized zh="看 Numbers 團隊 AI 導入案例" en="Read the AI adoption case study" /></a>
       </div>
     </section>
-
-    <section id="faq" class="space-y-4">
-      <SectionHeading title={{ zh: "常見問題", en: "FAQ" }} />
-      {faqs.map((faq) => (
-        <details class="site-card">
-          <summary class="cursor-pointer font-medium"><Localized zh={faq.question} en={faq.question_en} /></summary>
-          <p class="mt-3 leading-relaxed"><Localized zh={faq.answer} en={faq.answer_en} /></p>
-        </details>
-      ))}
-    </section>
-
     <section id="booking" class="space-y-5 border-t border-border pt-8">
-      <SectionHeading title={{ zh: "邀約方式", en: "How to book" }} intro={booking} />
+      <h2 class="font-display text-xl font-medium md:text-2xl"><LockedCopy id="speaking.s5" /></h2>
+      <p class="max-w-3xl text-muted-foreground"><Localized {...booking} /></p>
       <div class="flex flex-wrap gap-4">
         <MailLink class="button-primary" subject={contactSubjects.speaking}
           label={{ zh: "寄出演講邀約", en: "Email a speaking inquiry" }}
@@ -349,6 +145,15 @@ const faqs = [
           data-cta-location="speaker-contact" data-cta-destination="linkedin" data-cta-content="speaker-booking-linkedin">LinkedIn</SiteLink>
       </div>
       <ContactDetails showLinkedIn={false} />
+      <div id="faq" class="space-y-3">
+        <h3 class="font-medium"><Localized zh="常見問題" en="FAQ" /></h3>
+        {faqs.map(faq => (
+          <details class="site-card">
+            <summary class="cursor-pointer font-medium"><Localized zh={faq.question} en={faq.question_en} /></summary>
+            <p class="mt-3 leading-relaxed"><Localized zh={faq.answer} en={faq.answer_en} /></p>
+          </details>
+        ))}
+      </div>
     </section>
   </main>
   <Footer />

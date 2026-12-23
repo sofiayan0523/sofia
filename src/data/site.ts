@@ -1,4 +1,4 @@
-import type { TranslationKey } from "@/i18n";
+import type { CopyId } from "./v3-copy";
 
 export type Localized = { zh: string; en: string };
 
@@ -48,13 +48,10 @@ export const contactSubjects = {
   speaking: { zh: "演講與工作坊邀約", en: "Speaking and workshop inquiry" },
 };
 
-export const navItems: { path: string; key: TranslationKey }[] = [
-  { path: "/", key: "nav.home" },
-  { path: "/work/", key: "nav.work" },
-  { path: "/career/", key: "nav.career" },
-  { path: "/ai-coworker-methodology/", key: "nav.methodology" },
-  { path: "/blog/", key: "nav.blog" },
-  { path: "/speaker/", key: "nav.speaker" },
-  { path: "/about/", key: "nav.about" },
-  { path: "/#contact", key: "nav.contact" },
+export const navItems: readonly { path: string; id: CopyId }[] = [
+  { path: "/work/", id: "nav.work" },
+  { path: "/blog/", id: "nav.writing" },
+  { path: "/speaker/", id: "nav.speaking" },
+  { path: "/about/", id: "nav.about" },
+  { path: "/#contact", id: "nav.contact" },
 ];

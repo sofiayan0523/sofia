@@ -15,5 +15,5 @@ const { subject, label, ...attributes } = Astro.props;
 const draft = (line: string) => `mailto:${profile.email}?subject=${encodeURIComponent(line)}`;
 ---
 <a {...attributes} href={draft(subject.zh)} data-mail-zh={draft(subject.zh)} data-mail-en={draft(subject.en)}>
-  <Localized {...label} />
+  <slot><Localized {...label} /></slot>
 </a>

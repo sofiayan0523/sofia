@@ -37,9 +37,10 @@ Every blog post has a clean Markdown mirror — append `.md` to the post slug (n
 
 - [Home](https://sofiayan.cc/)
 - [Selected work](https://sofiayan.cc/work/): cases from Omni AI and Numbers Protocol.
-- [Work with Sofia](https://sofiayan.cc/#contact): pathways for partnerships, enterprise AI, and speaking.
+- [Let's Talk ↗](https://sofiayan.cc/#contact)
 - [About — Sofia's full bio](https://sofiayan.cc/about)
-- [Career — speaking history & projects](https://sofiayan.cc/career)
+- [Experience](https://sofiayan.cc/about/#experience)
+- [Press & Podcasts](https://sofiayan.cc/speaker/#media)
 - [Blog index](https://sofiayan.cc/blog)
 - [RSS feed](https://sofiayan.cc/rss.xml)
 - [Sitemap](https://sofiayan.cc/sitemap-index.xml)

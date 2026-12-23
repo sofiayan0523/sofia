@@ -1,0 +1,11 @@
+---
+import type { Localized } from "@/data/site";
+interface Props { image: Localized }
+const { image } = Astro.props;
+---
+<div data-l="zh" class="h-full min-h-0 w-full">
+  <img src={image.zh} alt="" loading="lazy" decoding="async" class="h-full w-full object-contain" />
+</div>
+<div data-l="en" class="h-full min-h-0 w-full">
+  <img src={image.en} alt="" loading="lazy" decoding="async" class="h-full w-full object-contain" />
+</div>

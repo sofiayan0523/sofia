@@ -1,11 +1,12 @@
 ---
 import T from "@/components/T.astro";
-import Localized from "./Localized.astro";
+import LockedCopy from "./LockedCopy.astro";
 import SiteLink from "./SiteLink.astro";
 import { navItems, profile, sitePath } from "@/data/site";
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const year = new Date().getFullYear();
+const isHome = Astro.url.pathname === baseUrl;
 
 const externalLinks = [
   { url: "https://x.com/sofia_numbers", label: "Twitter" },
@@ -21,13 +22,11 @@ const externalLinks = [
   <div class="container max-w-5xl mx-auto px-6">
     <div class="flex flex-col md:flex-row justify-between items-start gap-8">
       <div>
-        <a href={baseUrl} class="font-display text-lg font-medium">Sofia Yan</a>
-        <p class="text-muted-foreground text-sm mt-2 max-w-xs">
-          <Localized {...profile.tagline} />
-        </p>
+        <a href={baseUrl} class="font-display text-lg font-medium"><LockedCopy id="nav.brand" /></a>
+        {!isHome && <p class="text-muted-foreground text-sm mt-2 max-w-xs"><LockedCopy id="hero.tag" /></p>}
       </div>
 
-      <div class="flex gap-12 text-sm">
+      <div class="flex flex-wrap gap-x-12 gap-y-6 text-sm">
         <div class="space-y-3">
           <p class="text-muted-foreground uppercase tracking-wider text-xs">
             <T k="footer.navigate" />
@@ -37,9 +36,9 @@ const externalLinks = [
               navItems.map((item) => (
                 <a
                   href={sitePath(item.path)}
-                  class="text-foreground/80 hover:text-foreground transition-colors"
+                  class={item.id === "nav.contact" ? "button-secondary self-start min-h-11" : "text-foreground/80 hover:text-foreground transition-colors"}
                 >
-                  <T k={item.key} />
+                  <LockedCopy id={item.id} />
                 </a>
               ))
             }

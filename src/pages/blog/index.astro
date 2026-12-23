@@ -6,7 +6,8 @@ import Footer from "@/components/Footer.astro";
 import BlogCard from "@/components/BlogCard.astro";
 import T from "@/components/T.astro";
 import Localized from "@/components/Localized.astro";
-import ReadingList from "@/components/ReadingList.astro";
+import LockedCopy from "@/components/LockedCopy.astro";
+import { sitePath } from "@/data/site";
 import { blogIntro } from "@/data/writing-copy";
 import { pageMeta } from "@/data/page-meta";
 
@@ -16,7 +17,8 @@ const posts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime(),
 );
 
-const categoryOrder = ["travel", "ai-insights", "thoughts"] as const;
+const categoryOrder = ["ai-insights", "travel"] as const;
+const categoryLabels = { "ai-insights": "category.ai", travel: "category.life" } as const;
 const publishedCategories = new Set(posts.map((post) => post.data.category));
 const categories = ["all", ...categoryOrder.filter((cat) => publishedCategories.has(cat))] as const;
 ---
@@ -30,7 +32,7 @@ const categories = ["all", ...categoryOrder.filter((cat) => publishedCategories.
           <h1 class="page-heading"><Localized {...blogIntro.title} /></h1>
           <p class="mt-4 text-lg text-muted-foreground"><Localized {...blogIntro.copy} sentenceLines /></p>
         </div>
-        <ReadingList />
+        <a href={sitePath("/ai-coworker-methodology/")} class="text-link inline-block"><LockedCopy id="method.name" /></a>
 
         <!-- Search (Pagefind UI mounts here) — prominent placement for easy finding -->
         <div class="max-w-md pt-4 pb-2">
@@ -56,16 +58,16 @@ const categories = ["all", ...categoryOrder.filter((cat) => publishedCategories.
                     : "border-border hover:bg-secondary",
                 ]}
               >
-                <T k={`category.${cat}` as const} />
+                {cat === "all" ? <T k="category.all" /> : <LockedCopy id={categoryLabels[cat]} />}
               </button>
             ))
           }
         </div>
 
-        <div id="posts-grid" class="grid md:grid-cols-2 gap-6 pt-4">
+        <div id="posts-grid" class="divide-y divide-border/60 border-y border-border/60">
           {posts.map((post, i) => (
             <div data-post data-cat={post.data.category}>
-              <BlogCard post={post} index={i} headingLevel="h2" />
+              <BlogCard post={post} index={i} headingLevel="h2" compact />
             </div>
           ))}
         </div>

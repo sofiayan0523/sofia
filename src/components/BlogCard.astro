@@ -9,10 +9,11 @@ import type { TranslationKey } from "@/i18n";
 interface Props {
   post: CollectionEntry<"posts">;
   index?: number;
+  compact?: boolean;
   headingLevel?: "h2" | "h3";
 }
 
-const { post, index = 0, headingLevel: Heading = "h3" } = Astro.props;
+const { post, index = 0, headingLevel: Heading = "h3", compact = false } = Astro.props;
 const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 
 const slug = post.id.replace(/\.mdx?$/, "");
@@ -24,6 +25,23 @@ const categoryKey = (`category.${post.data.category}` as unknown) as Translation
 ---
 
 <a href={url} class="group block" style={`animation-delay: ${index * 100}ms`}>
+{compact ? (
+  <article class="grid gap-3 py-4 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-start sm:gap-5">
+    {post.data.coverImage && <img src={post.data.coverImage} alt="" loading="lazy" decoding="async" class="aspect-[16/10] w-full max-w-[10rem] rounded-md object-cover sm:max-w-none" />}
+    <div class="space-y-1">
+      <Heading class="font-display text-lg font-medium leading-snug group-hover:text-primary">
+        {intro ? <Localized zh={post.data.title} en={intro.titleEn} /> : <span lang="zh-TW">{post.data.title}</span>}
+      </Heading>
+      <p class="flex flex-wrap gap-x-3 text-xs text-muted-foreground">
+        <time datetime={post.data.publishedAt.toISOString()}><Localized {...publishedDate(post.data.publishedAt)} /></time>
+        {post.data.readTime && <span>{post.data.readTime}</span>}
+        <span data-l="en" lang="en">{articleLanguage.en}</span>
+      </p>
+      {intro ? <p class="text-sm text-muted-foreground"><Localized {...intro.summary} /></p>
+        : post.data.excerpt && <p data-l="zh" lang="zh-TW" class="text-sm text-muted-foreground">{post.data.excerpt}</p>}
+    </div>
+  </article>
+) : (
   <article
     class="animate-fade-up bg-card rounded-xl overflow-hidden border border-border/50 hover:border-border transition-all duration-500"
   >
@@ -84,4 +102,5 @@ const categoryKey = (`category.${post.data.category}` as unknown) as Translation
       </div>
     </div>
   </article>
+  )}
 </a>

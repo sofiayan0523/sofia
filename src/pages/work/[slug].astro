@@ -4,29 +4,29 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import SiteLink from "@/components/SiteLink.astro";
 import Localized from "@/components/Localized.astro";
+import LockedCopy from "@/components/LockedCopy.astro";
+import CaptureEye from "@/components/CaptureEye.astro";
+import LocalizedPanel from "@/components/LocalizedPanel.astro";
 import JordanExample from "@/components/JordanExample.astro";
 import { cases } from "@/data/work";
 import { omniExample, numbersExample } from "@/data/work-copy";
 import { companies, sitePath } from "@/data/site";
 import { workItems } from "@/data/career";
 import { articleContext } from "@/data/writing";
+import { v3Copy } from "@/data/v3-copy";
+import { selectedWork } from "@/data/v3-portfolio";
+
 
 export function getStaticPaths() {
   return cases.map((item) => ({ params: { slug: item.slug }, props: { item } }));
 }
+
 const { item } = Astro.props;
-const metadata = {
-  title: {
-    zh: `${item.company.zh}｜${item.title.zh}｜嚴世紀 Sofia Yan`,
-    en: `${item.company.en} · ${item.title.en} — Sofia Yan`,
-  },
-  description: item.summary,
-};
+const headingId = `case.${item.id}.cn` as const;
+const metadata = { title: v3Copy[headingId], description: item.summary };
+const nextPath = { omni: "/work/numbers-protocol/", numbers: "/work/ai-workflows/", workflow: "/work/omni-ai/" };
 const links = {
-  omni: [
-    { url: workItems[2].link, zh: "查看 Omni Care 的服務設計", en: "Explore Omni Care" },
-    { url: sitePath("/#contact"), zh: "聊聊你想改善的流程", en: "Tell me about your workflow" },
-  ],
+  omni: [],
   workflow: [
     { url: sitePath("/blog/zero-to-ai-native/"), zh: "讀完整導入紀錄", en: "Read the field notes" },
     { url: sitePath("/ai-coworker-methodology/#canvas"), zh: "試著寫一份 AI 職務說明", en: "Draft an AI role" },
@@ -34,55 +34,103 @@ const links = {
   numbers: [
     { url: workItems[0].link, zh: "查看 Capture", en: "Explore Capture" },
     { url: companies.numbers.url, zh: "認識 Numbers", en: "Visit Numbers" },
-    { url: sitePath("/career/#media"), zh: "看相關報導", en: "Read the coverage" },
+    { url: sitePath("/speaker/#media"), zh: "看相關報導", en: "Read the coverage" },
   ],
-};
+} as const;
 ---
 <BaseLayout {metadata}>
   <Header />
   <main class="site-container pt-28">
     <article class="mx-auto max-w-3xl space-y-9">
       <a href={sitePath("/work/")} class="text-link"><span aria-hidden="true">← </span><Localized zh="回到作品" en="Back to work" /></a>
-      <div class="space-y-3">
-        <h1 class="page-heading">
-          <span class="mb-2 block font-sans text-base font-medium text-muted-foreground"><Localized {...item.company} /></span>
-          <Localized {...item.title} />
-        </h1>
-        <p class="text-lg leading-relaxed text-muted-foreground"><Localized {...item.summary} sentenceLines /></p>
-      </div>
-      {item.body.map((part, index) => (
-        <section id={index === 4 ? "impact" : undefined} class="space-y-2 border-t border-border pt-5">
-          <h2 class="font-display text-xl font-medium"><Localized {...part.heading} /></h2>
-          <p class="leading-relaxed"><Localized {...part.copy} sentenceLines /></p>
-        </section>
-      ))}
-      {item.id === "workflow" && <JordanExample historical />}
-      {item.id === "omni" && (
-        <section class="site-card space-y-4">
-          <p class="text-sm text-muted-foreground"><Localized zh="服務設計示例" en="Illustrative service design" /></p>
-          <h2 class="font-display text-xl font-medium"><Localized zh="一個需求，三個決定" en="One request, three decisions" /></h2>
-          <ol class="space-y-3">
-            {omniExample.map((step) => <li><h3 class="font-medium"><Localized {...step.title} /></h3><p><Localized {...step.copy} sentenceLines /></p></li>)}
-          </ol>
-        </section>
-      )}
-      {item.id === "numbers" && (
-        <section class="site-card space-y-4">
-          <h2 class="font-display text-xl font-medium"><Localized zh="同一張影像，三種提問" en="One image, three questions" /></h2>
-          <ul class="space-y-2">
-            {numbersExample.map((question) => <li><Localized {...question} /></li>)}
+      <h1 class="page-heading"><LockedCopy id={headingId} /></h1>
+      <section class="space-y-4 border-t border-border pt-5">
+        <h2 class="font-display text-xl font-medium"><LockedCopy id="case.s1" /></h2>
+        {item.id === "omni" ? (
+          <>
+            <LockedCopy id="overview.name" as="p" only="zh" class="text-lg font-medium" />
+            <p class="text-lg"><LockedCopy id="overview.line" /></p>
+            <dl class="divide-y divide-border/60 rounded-lg border border-border">
+              {(["role", "focus", "industry", "site"] as const).map(field => (
+                <div class="grid grid-cols-[minmax(5rem,1fr)_minmax(0,3fr)] gap-3 px-4 py-3 leading-snug">
+                  <dt class="font-medium"><LockedCopy id={`overview.${field}.label`} /></dt>
+                  <dd>{field === "site" ? (
+                    <SiteLink href={companies.omni.url} class="text-link"><LockedCopy id="overview.site" /></SiteLink>
+                  ) : <LockedCopy id={`overview.${field}`} />}</dd>
+                </div>
+              ))}
+            </dl>
+            <SiteLink href={workItems[2].link} class="block max-w-lg space-y-2 text-link">
+              <div class="grid aspect-[5/2] place-items-center overflow-hidden rounded-md bg-secondary/60"><LocalizedPanel image={selectedWork[0].image} /></div>
+              <Localized zh="查看 Omni Care 的服務設計" en="Explore Omni Care" />
+            </SiteLink>
+          </>
+        ) : (
+          <>
+            <p class="text-lg text-muted-foreground"><Localized {...item.summary} /></p>
+            <p><Localized {...item.body[0].copy} /></p>
+            {item.id === "numbers" ? (
+              <div class="max-w-sm overflow-hidden rounded-lg">
+                <CaptureEye nid="bafkreibo7vbbqz76nx2ys5nij2nh2mbq7lmstlugy6njrfke4hqsg32vkq"
+                  src={sitePath("/images/posts/2024-rome/cover.jpg")} alt="2024, 羅馬見聞."
+                  mediaClass="block aspect-video" imgClass="h-full w-full object-cover" />
+              </div>
+            ) : (
+              <>
+                <JordanExample historical />
+                <a href={sitePath("/ai-coworker-methodology/#canvas")} class="text-link"><LockedCopy id="method.name" /></a>
+              </>
+            )}
+          </>
+        )}
+      </section>
+      <section class="space-y-3 border-t border-border pt-5">
+        <h2 class="font-display text-xl font-medium"><LockedCopy id="case.s2" /></h2>
+        <p><Localized {...item.body[1].copy} /></p>
+      </section>
+      <section class="space-y-4 border-t border-border pt-5">
+        <h2 class="font-display text-xl font-medium"><LockedCopy id="case.s3" /></h2>
+        {item.id === "omni" && (
+          <ul class="grid list-disc gap-x-8 gap-y-1 pl-5 sm:grid-cols-2">
+            {([1, 2, 3, 4] as const).map(n => <li><LockedCopy id={`contribution.${n}`} /></li>)}
           </ul>
-        </section>
-      )}
-      {item.id === "workflow" && <p class="text-sm text-muted-foreground"><Localized {...articleContext} /></p>}
-      <div class="flex flex-wrap gap-4">
+        )}
+        <p><Localized {...item.body[2].copy} /></p>
+        <p><Localized {...item.body[3].copy} /></p>
+        {item.id === "omni" && (
+          <div id="service-design" class="site-card space-y-3">
+            <p class="text-sm text-muted-foreground"><Localized zh="服務設計示例" en="Illustrative service design" /></p>
+            <h3 class="font-display text-lg font-medium"><Localized zh="一個需求，三個決定" en="One request, three decisions" /></h3>
+            <ol class="grid gap-4 sm:grid-cols-3">
+              {omniExample.map(step => <li class="space-y-1"><h4 class="font-medium"><Localized {...step.title} /></h4><p class="text-sm"><Localized {...step.copy} /></p></li>)}
+            </ol>
+          </div>
+        )}
+        {item.id === "numbers" && (
+          <div class="site-card space-y-3">
+            <h3 class="font-display text-lg font-medium"><Localized zh="同一張影像，三種提問" en="One image, three questions" /></h3>
+            <ul class="space-y-2">
+              {numbersExample.map(question => <li><Localized {...question} /></li>)}
+            </ul>
+          </div>
+        )}
+      </section>
+      <section id="impact" class="space-y-3 border-t border-border pt-5">
+        <h2 class="font-display text-xl font-medium"><LockedCopy id="case.s4" /></h2>
+        <p><Localized {...item.body[4].copy} /></p>
+        <p><Localized {...item.body[5].copy} /></p>
+        {item.id === "workflow" && <p class="text-sm text-muted-foreground"><Localized {...articleContext} /></p>}
+      </section>
+      <div class="flex flex-wrap gap-3">
+        {item.id === "omni" && <SiteLink href={companies.omni.url} class="button-primary"><LockedCopy id="case.visit" /></SiteLink>}
         {links[item.id].map(({ url, ...label }, index) => (
-          <SiteLink href={url} class={index === 0 ? "button-primary" : "button-secondary"}>
+          <SiteLink href={url} class="button-secondary">
             <span><Localized {...label} />
               {item.id === "workflow" && index === 0 && <span data-l="en" lang="en"> · Article in Traditional Chinese</span>}
             </span>
           </SiteLink>
         ))}
+        <a href={sitePath(nextPath[item.id])} class="button-primary"><LockedCopy id="case.next" /></a>
       </div>
     </article>
   </main>

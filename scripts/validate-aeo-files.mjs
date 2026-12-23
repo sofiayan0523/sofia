@@ -105,26 +105,20 @@ check("src/components/SEO.astro has 5 schema types", () => {
   return "all 5 schemas declared";
 });
 
-check("Speaker page uses the approved copy, public booking, and FAQ data", () => {
+check("Speaker page uses the V3 sections, public booking, and FAQ data", () => {
   const page = read("src/pages/speaker.astro");
-  const copy = read("src/data/speaker-copy.ts");
-  for (const marker of ['id="booking"', 'id="topics"', 'id="evidence"', 'faq={faqs}', "speakerIntro.title"]) {
+  for (const marker of ['id="booking"', 'id="topics"', 'id="past-talks"', 'id="media"', 'id="evidence"', 'faq={faqs}', 'id="speaking.s1"', 'speakerBio[0]']) {
     if (!page.includes(marker)) throw new Error(`missing ${marker}`);
   }
-  if (!copy.includes("讓團隊帶著一個真實的工作問題來。") || !copy.includes("Bring a real work problem to the room.")) {
-    throw new Error("missing bilingual speaker headline");
-  }
-  return "approved bilingual headline, FAQ, and booking anchors present";
+  return "V3 speaking sections, FAQ, and compatibility anchor present";
 });
 
-check("About page uses the approved education and roles copy", () => {
+check("About page uses the V3 story, experience, and education", () => {
   const page = read("src/pages/about.astro");
-  const copy = read("src/data/site-copy.ts");
-  if (!page.includes("about.body")) throw new Error("About page does not use the approved bio");
-  for (const marker of ["National Chengchi University", "National Taipei University of Education", "roleInProse.omni", "roleInProse.numbers"]) {
-    if (!copy.includes(marker)) throw new Error(`missing ${marker}`);
+  for (const marker of ['id="story.open"', 'about.body[0]', 'id="experience"', 'id="edu.1"', 'id="edu.2"']) {
+    if (!page.includes(marker)) throw new Error(`missing ${marker}`);
   }
-  return "both education and both companies are represented in the bilingual bio";
+  return "story, experience, and education present";
 });
 
 check("public/llms.txt follows llmstxt.org spec", () => {
