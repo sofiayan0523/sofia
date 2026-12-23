@@ -14,7 +14,7 @@ import { companies, sitePath } from "@/data/site";
 import { workItems } from "@/data/career";
 import { articleContext } from "@/data/writing";
 import { v3Copy } from "@/data/v3-copy";
-import { selectedWork } from "@/data/v3-portfolio";
+import { numbersPhoto, selectedWork } from "@/data/v3-portfolio";
 
 
 export function getStaticPaths() {
@@ -24,6 +24,8 @@ export function getStaticPaths() {
 const { item } = Astro.props;
 const headingId = `case.${item.id}.cn` as const;
 const metadata = { title: v3Copy[headingId], description: item.summary };
+const taiwanProject = "https://votetw2024.numbersprotocol.io";
+const captureLaunch = "https://medium.com/numbers-protocol/empower-the-web3-creative-economy-introducing-the-new-capture-app-the-first-decentralized-web3-c1a08785e950";
 const nextPath = { omni: "/work/numbers-protocol/", numbers: "/work/ai-workflows/", workflow: "/work/omni-ai/" };
 const links = {
   omni: [],
@@ -70,11 +72,21 @@ const links = {
             <p class="text-lg text-muted-foreground"><Localized {...item.summary} /></p>
             <p><Localized {...item.body[0].copy} /></p>
             {item.id === "numbers" ? (
-              <div class="max-w-sm overflow-hidden rounded-lg">
-                <CaptureEye nid="bafkreibo7vbbqz76nx2ys5nij2nh2mbq7lmstlugy6njrfke4hqsg32vkq"
-                  src={sitePath("/images/posts/2024-rome/cover.jpg")} alt="2024, 羅馬見聞."
-                  mediaClass="block aspect-video" imgClass="h-full w-full object-cover" />
-              </div>
+              <figure class="max-w-lg space-y-2">
+                <div class="overflow-hidden rounded-lg">
+                  <CaptureEye nid={numbersPhoto.nid} src={numbersPhoto.src} alt={numbersPhoto.alt.zh} altEn={numbersPhoto.alt.en}
+                    mediaClass="block aspect-video" imgClass="h-full w-full object-cover" />
+                </div>
+                <figcaption class="space-y-2 text-sm text-muted-foreground">
+                  <p><LockedCopy id="numbers.photo.caption" /></p>
+                  <div class="flex flex-wrap gap-x-4 gap-y-1">
+                    <SiteLink href={`https://verify.numbersprotocol.io/asset-profile/${numbersPhoto.nid}`} class="text-link">
+                      <LockedCopy id="numbers.photo.verify" /><span aria-hidden="true"> ↗</span>
+                    </SiteLink>
+                    <a href={sitePath("/blog/2024-rome/")} class="text-link"><LockedCopy id="numbers.photo.article" /></a>
+                  </div>
+                </figcaption>
+              </figure>
             ) : (
               <>
                 <JordanExample historical />
@@ -104,6 +116,18 @@ const links = {
             <ol class="grid gap-4 sm:grid-cols-3">
               {omniExample.map(step => <li class="space-y-1"><h4 class="font-medium"><Localized {...step.title} /></h4><p class="text-sm"><Localized {...step.copy} /></p></li>)}
             </ol>
+            <SiteLink href={workItems[2].link} class="text-link">
+              <LockedCopy id="omni.evidence.link" /><span aria-hidden="true"> ↗</span>
+            </SiteLink>
+          </div>
+        )}
+        {item.id === "workflow" && (
+          <div class="site-card space-y-2">
+            <h3 class="font-display text-lg font-medium"><LockedCopy id="workflow.evidence.heading" /></h3>
+            <p><LockedCopy id="workflow.evidence.body" /></p>
+            <a href={sitePath("/blog/zero-to-ai-native/#把流程當機器拆")} class="text-link">
+              <LockedCopy id="workflow.evidence.link" /><span data-l="en" lang="en"> · Article in Traditional Chinese</span>
+            </a>
           </div>
         )}
         {item.id === "numbers" && (
@@ -120,6 +144,25 @@ const links = {
         <p><Localized {...item.body[4].copy} /></p>
         <p><Localized {...item.body[5].copy} /></p>
         {item.id === "workflow" && <p class="text-sm text-muted-foreground"><Localized {...articleContext} /></p>}
+        {item.id === "numbers" && (
+          <div class="site-card space-y-3">
+            <h3 class="font-display text-lg font-medium"><LockedCopy id="numbers.evidence.heading" /></h3>
+            <p><LockedCopy id="numbers.evidence.body" /></p>
+            <ul class="space-y-2">
+              <li><SiteLink href={captureLaunch} class="text-link">
+                <LockedCopy id="numbers.evidence.launch" /><span aria-hidden="true"> ↗</span>
+              </SiteLink></li>
+              <li>
+                <SiteLink href={`${taiwanProject}/`} data-l="zh" lang="zh-TW" class="text-link">
+                  <LockedCopy id="numbers.evidence.project" only="zh" /><span aria-hidden="true"> ↗</span>
+                </SiteLink>
+                <SiteLink href={`${taiwanProject}/En`} data-l="en" lang="en" class="text-link">
+                  <LockedCopy id="numbers.evidence.project" only="en" /><span aria-hidden="true"> ↗</span>
+                </SiteLink>
+              </li>
+            </ul>
+          </div>
+        )}
       </section>
       <div class="flex flex-wrap gap-3">
         {item.id === "omni" && <SiteLink href={companies.omni.url} class="button-primary"><LockedCopy id="case.visit" /></SiteLink>}

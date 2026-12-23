@@ -24,6 +24,10 @@ const jobs = [
   { id: 5, href: sitePath("/work/#launch") },
   { id: 6, href: workItems[4].link, anchor: "dt42", copy: earlierRoles[2].copy },
 ] as const;
+const jobGroups = [
+  { heading: "experience.current", jobs: jobs.slice(0, 2) },
+  { heading: "experience.previous", jobs: jobs.slice(2) },
+] as const;
 ---
 <BaseLayout metadata={pageMeta["/about/"]}>
   <Header />
@@ -45,20 +49,25 @@ const jobs = [
     </section>
     <section id="experience" class="space-y-4 border-t border-border pt-8">
       <h2 class="font-display text-xl font-medium md:text-2xl"><LockedCopy id="about.s2" /></h2>
-      <ol class="divide-y divide-border/60 border-y border-border/60">
-        {jobs.map(job => (
-          <li id={"anchor" in job ? job.anchor : undefined} class="grid gap-1 py-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-4">
-            <p class="font-medium">
-              {"href" in job ? <SiteLink href={job.href} class="text-link"><LockedCopy id={`job.${job.id}.org`} /></SiteLink>
-                : <LockedCopy id={`job.${job.id}.org`} />}
-            </p>
-            <div>
-              <p><LockedCopy id={`job.${job.id}.role`} /></p>
-              {"copy" in job && <p class="text-sm text-muted-foreground"><Localized {...job.copy} /></p>}
-            </div>
-          </li>
-        ))}
-      </ol>
+      {jobGroups.map(group => (
+        <div class="space-y-2">
+          <h3 class="font-medium"><LockedCopy id={group.heading} /></h3>
+          <ol class="divide-y divide-border/60 border-y border-border/60">
+            {group.jobs.map(job => (
+              <li id={"anchor" in job ? job.anchor : undefined} class="grid gap-1 py-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-4">
+                <p class="font-medium">
+                  {"href" in job ? <SiteLink href={job.href} class="text-link"><LockedCopy id={`job.${job.id}.org`} /></SiteLink>
+                    : <LockedCopy id={`job.${job.id}.org`} />}
+                </p>
+                <div>
+                  <p><LockedCopy id={`job.${job.id}.role`} /></p>
+                  {"copy" in job && <p class="text-sm text-muted-foreground"><Localized {...job.copy} /></p>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
     </section>
     <section class="space-y-4 border-t border-border pt-8">
       <h2 class="font-display text-xl font-medium md:text-2xl"><LockedCopy id="about.s3" /></h2>

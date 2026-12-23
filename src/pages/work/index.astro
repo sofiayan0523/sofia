@@ -14,8 +14,10 @@ import { sitePath } from "@/data/site";
 <BaseLayout metadata={pageMeta["/work/"]}>
   <Header />
   <main class="site-container space-y-8 pt-28" data-about-path={sitePath("/about/")}>
-    <span id="dt42"><a href={sitePath("/about/#dt42")} class="sr-only focus:not-sr-only"><LockedCopy id="job.6.org" /></a></span>
     <h1 class="page-heading"><Localized {...workIntro.heading} /></h1>
+    <div id="dt42" class="hidden target:block">
+      <a href={sitePath("/about/#dt42")} class="text-link"><LockedCopy id="job.6.org" /></a>
+    </div>
     <div id="work-filters" class="flex flex-wrap gap-2 [&[hidden]]:hidden" hidden>
       {galleryFilters.map((category) => (
         <button type="button" data-filter={category} aria-pressed={category === "all"} aria-controls="work-gallery"
@@ -31,6 +33,10 @@ import { sitePath } from "@/data/site";
           <SiteLink href={item.href} class="site-card group flex h-full flex-col gap-3 hover:border-primary/50">
             {"image" in item && item.image ? (
               <div class="grid aspect-[5/2] place-items-center overflow-hidden rounded-md bg-secondary/60"><LocalizedPanel image={item.image} /></div>
+            ) : "photo" in item && item.photo ? (
+              <div class="aspect-[5/2] overflow-hidden rounded-md">
+                <img src={item.photo} alt="" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+              </div>
             ) : (
               <div class="flex h-20 items-center justify-center rounded-md bg-secondary/60 p-4">
                 {"logo" in item && item.logo && <img src={logoPath(item.logo)} alt="" class="max-h-full max-w-[75%] object-contain dark:brightness-0 dark:invert" loading="lazy" />}
@@ -39,10 +45,19 @@ import { sitePath } from "@/data/site";
             <h2 class="font-display text-xl font-medium group-hover:text-primary"><LockedCopy id={`gallery.${item.key}`} /></h2>
             <p class="font-mono text-xs text-muted-foreground"><LockedCopy id={`focus.${item.key}`} /></p>
             <p class="text-sm leading-relaxed"><Localized {...item.copy} /></p>
+            <p class="mt-auto pt-1 text-sm font-medium text-primary">
+              <LockedCopy id={`destination.${item.destination}`} />
+              <span aria-hidden="true">{item.destination === "case" || item.destination === "method" ? " →" : " ↗"}</span>
+            </p>
           </SiteLink>
         </li>
       ))}
     </ul>
+    <p>
+      <a href={sitePath("/work/ai-workflows/")} class="text-link">
+        <LockedCopy id="work.workflow" /><span aria-hidden="true"> →</span>
+      </a>
+    </p>
   </main>
   <Footer />
 </BaseLayout>
@@ -75,8 +90,7 @@ import { sitePath } from "@/data/site";
     const linked = document.getElementById(hash);
     const item = linked?.closest<HTMLLIElement>("#work-gallery > li");
     if (!item) return;
-    if (hash === "launch") selectCategory("products");
-    else if (item.hidden) selectCategory(item.dataset.category ?? "all");
+    if (hash === "launch" || item.hidden) selectCategory(item.dataset.category ?? "all");
     requestAnimationFrame(() => linked.scrollIntoView());
   }
 

@@ -76,6 +76,10 @@ const metadata = { title: v3Copy["nav.speaking"], description: bio };
           <a href="#booking" class="button-primary" data-analytics-event="speaker_booking_section_click" data-cta-location="speaker-hero" data-cta-destination="booking" data-cta-content="speaker-booking"><Localized zh="邀請演講" en="Invite me to speak" /></a>
           <CopyText label={{ zh: "複製講者簡介", en: "Copy speaker bio" }} value={bio} />
         </div>
+        <p>
+          <a href={sitePath("/speaker/kit-zh.txt")} data-l="zh" class="text-link" download><LockedCopy id="speaking.kit" only="zh" /></a>
+          <a href={sitePath("/speaker/kit-en.txt")} data-l="en" class="text-link" download><LockedCopy id="speaking.kit" only="en" /></a>
+        </p>
       </div>
       <div class="max-w-64 overflow-hidden rounded-xl">
         <CaptureEye nid="bafkreia5ubvraec2kzmsgjon2kklua5fstlxs6ztbyf7i3exdy75hghgxy"
@@ -90,7 +94,9 @@ const metadata = { title: v3Copy["nav.speaking"], description: bio };
         {([1, 2, 3, 4] as const).map(number => (
           <article class="site-card space-y-2">
             <h3 class="font-display text-lg font-medium"><LockedCopy id={`talk.${number}`} /></h3>
-            {number !== 2 && <p><Localized {...topicDescriptions[number]} /></p>}
+            {number === 2
+              ? <LockedCopy id="talk.2.description" as="p" />
+              : <p><Localized {...topicDescriptions[number]} /></p>}
           </article>
         ))}
       </div>
