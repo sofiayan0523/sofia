@@ -4,6 +4,7 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import SiteLink from "@/components/SiteLink.astro";
 import Localized from "@/components/Localized.astro";
+import LockedCopy from "@/components/LockedCopy.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
 import JordanExample from "@/components/JordanExample.astro";
 import CopyText from "@/components/CopyText.astro";
@@ -27,7 +28,7 @@ const decisionColumns = [
     <div class="mx-auto max-w-3xl space-y-12">
       <section class="space-y-5">
         <h1 class="page-heading"><Localized {...methodology.title} /></h1>
-        <p class="font-display text-xl font-medium"><Localized {...methodology.subtitle} /></p>
+        <p class="font-display text-xl font-medium"><LockedCopy id="method.question" /></p>
         <p class="text-lg leading-relaxed text-muted-foreground"><Localized {...methodology.intro} sentenceLines /></p>
         <div class="flex flex-wrap gap-4">
           <a href="#canvas" class="button-primary"><Localized zh="試寫一份職務說明" en="Draft a role" /></a>

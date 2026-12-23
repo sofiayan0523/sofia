@@ -5,46 +5,76 @@ import Footer from "@/components/Footer.astro";
 import SiteLink from "@/components/SiteLink.astro";
 import CaptureEye from "@/components/CaptureEye.astro";
 import Localized from "@/components/Localized.astro";
-import SectionHeading from "@/components/SectionHeading.astro";
-import { about, home } from "@/data/site-copy";
-import { profile, sitePath } from "@/data/site";
+import LockedCopy from "@/components/LockedCopy.astro";
+import { about, earlierRoles } from "@/data/site-copy";
+import { sitePath } from "@/data/site";
 import { pageMeta } from "@/data/page-meta";
+import { workItems } from "@/data/career";
 
 const outsideLinks = [
   { label: { zh: "貓咪日常", en: "Cat notes" }, url: "https://www.instagram.com/shiji_zapie/reels/" },
   { label: { zh: "我的書架", en: "Bookshelf" }, url: "https://wecollect.fun/home/pP5lSFvUzlHHo1oBkbF9" },
   { label: { zh: "旅行足跡", en: "Travel notes" }, url: sitePath("/blog/?category=travel") },
 ];
+const jobs = [
+  { id: 1, href: sitePath("/work/omni-ai/") },
+  { id: 2, href: sitePath("/work/numbers-protocol/") },
+  { id: 3, href: sitePath("/work/#creative-origin") },
+  { id: 4 },
+  { id: 5, href: sitePath("/work/#launch") },
+  { id: 6, href: workItems[4].link, anchor: "dt42", copy: earlierRoles[2].copy },
+] as const;
 ---
 <BaseLayout metadata={pageMeta["/about/"]}>
   <Header />
-  <main class="site-container space-y-12 pt-28">
-    <div class="flex flex-col gap-8 md:flex-row md:items-start md:gap-12">
-      <div class="max-w-3xl space-y-5">
-        <div class="space-y-3">
-          <p class="text-sm font-medium text-muted-foreground"><Localized {...profile.positioning} /></p>
-          <h1 class="page-heading"><Localized {...about.heading} /></h1>
-        </div>
-        {about.body.map((paragraph) => <p class="leading-relaxed"><Localized {...paragraph} sentenceLines /></p>)}
+  <main class="site-container space-y-9 pt-28">
+    <h1 class="page-heading"><LockedCopy id="about.h1" /></h1>
+    <section class="grid items-start gap-7 md:grid-cols-[minmax(0,1fr)_14rem]">
+      <div class="space-y-4">
+        <h2 class="font-display text-xl font-medium md:text-2xl"><LockedCopy id="about.s1" /></h2>
+        <p><LockedCopy id="story.open" /></p>
+        {[about.body[0], about.body[1], about.body[3]].map(paragraph => (
+          <p class="whitespace-pre-line leading-relaxed"><Localized {...paragraph} /></p>
+        ))}
       </div>
-      <div class="w-44 shrink-0 overflow-hidden rounded-xl md:w-56">
+      <div class="w-44 overflow-hidden rounded-xl md:w-full">
         <CaptureEye nid="bafybeigro6ao7gyxcjzfyvgicmmdl56iyuj2vbfdswbu4aicytv4efreo4"
           src={sitePath("/images/profile/sofia.png")} alt="嚴世紀（Sofia Yan）的肖像" altEn="Portrait of Sofia Yan"
           imgClass="w-full rounded-xl" />
       </div>
-    </div>
-
-    <section class="space-y-5 border-t border-border pt-8">
-      <SectionHeading title={{ zh: "工作以外的我", en: "Outside work" }} intro={about.outside} />
-      <ul class="flex flex-wrap gap-5">
+    </section>
+    <section id="experience" class="space-y-4 border-t border-border pt-8">
+      <h2 class="font-display text-xl font-medium md:text-2xl"><LockedCopy id="about.s2" /></h2>
+      <ol class="divide-y divide-border/60 border-y border-border/60">
+        {jobs.map(job => (
+          <li id={"anchor" in job ? job.anchor : undefined} class="grid gap-1 py-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-4">
+            <p class="font-medium">
+              {"href" in job ? <SiteLink href={job.href} class="text-link"><LockedCopy id={`job.${job.id}.org`} /></SiteLink>
+                : <LockedCopy id={`job.${job.id}.org`} />}
+            </p>
+            <div>
+              <p><LockedCopy id={`job.${job.id}.role`} /></p>
+              {"copy" in job && <p class="text-sm text-muted-foreground"><Localized {...job.copy} /></p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section class="space-y-4 border-t border-border pt-8">
+      <h2 class="font-display text-xl font-medium md:text-2xl"><LockedCopy id="about.s3" /></h2>
+      <ul class="space-y-2">
+        <li><LockedCopy id="edu.1" /></li>
+        <li><LockedCopy id="edu.2" /></li>
+      </ul>
+    </section>
+    <section class="space-y-4 border-t border-border pt-8">
+      <h2 class="font-display text-xl font-medium md:text-2xl"><LockedCopy id="about.s4" /></h2>
+      <LockedCopy id="life.p1" as="p" class="whitespace-pre-line" />
+      <LockedCopy id="life.p2" as="p" class="whitespace-pre-line" />
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
         {outsideLinks.map(({ label, url }) => <li><SiteLink href={url} class="text-link"><Localized {...label} /></SiteLink></li>)}
       </ul>
     </section>
-
-    <div class="flex flex-wrap gap-4">
-      <a href={sitePath("/career/")} class="button-primary"><Localized zh="看我的職涯" en="Explore my experience" /></a>
-      <a href={sitePath("/#contact")} class="button-secondary"><Localized {...home.contact} /></a>
-    </div>
   </main>
   <Footer />
 </BaseLayout>

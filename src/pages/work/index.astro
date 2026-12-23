@@ -4,49 +4,86 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import SiteLink from "@/components/SiteLink.astro";
 import Localized from "@/components/Localized.astro";
-import SectionHeading from "@/components/SectionHeading.astro";
-import WorkCards from "@/components/WorkCards.astro";
+import LocalizedPanel from "@/components/LocalizedPanel.astro";
+import LockedCopy from "@/components/LockedCopy.astro";
 import { pageMeta } from "@/data/page-meta";
 import { workIntro } from "@/data/work-copy";
-import { categoryGroups, casePath } from "@/data/work";
+import { gallery, galleryFilters, logoPath } from "@/data/v3-portfolio";
 import { sitePath } from "@/data/site";
 ---
 <BaseLayout metadata={pageMeta["/work/"]}>
   <Header />
-  <main class="site-container space-y-14 pt-28">
-    <div class="max-w-3xl space-y-4">
-      <h1 class="page-heading"><Localized {...workIntro.heading} /></h1>
-      <p class="text-lg leading-relaxed text-muted-foreground"><Localized {...workIntro.copy} sentenceLines /></p>
+  <main class="site-container space-y-8 pt-28" data-about-path={sitePath("/about/")}>
+    <span id="dt42"><a href={sitePath("/about/#dt42")} class="sr-only focus:not-sr-only"><LockedCopy id="job.6.org" /></a></span>
+    <h1 class="page-heading"><Localized {...workIntro.heading} /></h1>
+    <div id="work-filters" class="flex flex-wrap gap-2 [&[hidden]]:hidden" hidden>
+      {galleryFilters.map((category) => (
+        <button type="button" data-filter={category} aria-pressed={category === "all"} aria-controls="work-gallery"
+          class="min-h-11 rounded-full border border-border px-4 text-sm font-medium hover:bg-secondary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground">
+          <LockedCopy id={`filter.${category}`} />
+        </button>
+      ))}
     </div>
-    <WorkCards />
-    {categoryGroups.map((group) => (
-      <section class="space-y-5 border-t border-border pt-8">
-        <SectionHeading title={group.title} />
-        {group.cases.length > 0 && (
-          <ul class="flex flex-wrap gap-x-6 gap-y-3">
-            {group.cases.map((item) => (
-              <li><a href={casePath(item.slug)} class="text-link">
-                {item.id === "workflow"
-                  ? <Localized zh="Numbers 團隊 AI 導入" en="AI adoption at Numbers" />
-                  : <Localized {...item.company} />}
-              </a></li>
-            ))}
-          </ul>
-        )}
-        {group.projects.length > 0 && (
-          <div class="grid gap-4 sm:grid-cols-2">
-            {group.projects.map((project) => (
-              <article id={project.id} class="site-card flex flex-col gap-3">
-                {project.logo && <img src={sitePath(`images/logos/${project.logo}`)} alt="" loading="lazy" class="mb-2 h-9 max-w-full self-start object-contain dark:brightness-0 dark:invert" />}
-                <h3 class="font-display text-xl font-medium"><Localized {...project.title} /></h3>
-                <p class="flex-1 text-muted-foreground leading-relaxed"><Localized {...project.copy} sentenceLines /></p>
-                <SiteLink class="text-link self-start" href={project.url}><Localized {...project.action} /></SiteLink>
-              </article>
-            ))}
-          </div>
-        )}
-      </section>
-    ))}
+    <ul id="work-gallery" class="grid items-stretch gap-4 sm:grid-cols-2 md:grid-cols-3">
+      {gallery.map((item) => (
+        <li id={"anchor" in item ? item.anchor : item.key} data-category={item.category} class="min-w-0">
+          {item.key === "capture" && <span id="launch" class="block"></span>}
+          <SiteLink href={item.href} class="site-card group flex h-full flex-col gap-3 hover:border-primary/50">
+            {"image" in item && item.image ? (
+              <div class="grid aspect-[5/2] place-items-center overflow-hidden rounded-md bg-secondary/60"><LocalizedPanel image={item.image} /></div>
+            ) : (
+              <div class="flex h-20 items-center justify-center rounded-md bg-secondary/60 p-4">
+                {"logo" in item && item.logo && <img src={logoPath(item.logo)} alt="" class="max-h-full max-w-[75%] object-contain dark:brightness-0 dark:invert" loading="lazy" />}
+              </div>
+            )}
+            <h2 class="font-display text-xl font-medium group-hover:text-primary"><LockedCopy id={`gallery.${item.key}`} /></h2>
+            <p class="font-mono text-xs text-muted-foreground"><LockedCopy id={`focus.${item.key}`} /></p>
+            <p class="text-sm leading-relaxed"><Localized {...item.copy} /></p>
+          </SiteLink>
+        </li>
+      ))}
+    </ul>
   </main>
   <Footer />
 </BaseLayout>
+
+<script>
+  const filters = document.querySelector<HTMLElement>("#work-filters")!;
+  const buttons = [...filters.querySelectorAll<HTMLButtonElement>("button")];
+  const items = [...document.querySelectorAll<HTMLLIElement>("#work-gallery > li")];
+
+  function selectCategory(category: string) {
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.filter === category));
+    }
+    for (const item of items) {
+      item.hidden = category !== "all" && item.dataset.category !== category;
+    }
+  }
+
+  function revealFragment() {
+    const hash = location.hash.slice(1);
+    if (hash === "dt42") {
+      const aboutPath = filters.closest("main")?.dataset.aboutPath;
+      if (!aboutPath) return;
+      const next = new URL(aboutPath, location.origin);
+      next.search = location.search;
+      next.hash = "dt42";
+      location.replace(next);
+      return;
+    }
+    const linked = document.getElementById(hash);
+    const item = linked?.closest<HTMLLIElement>("#work-gallery > li");
+    if (!item) return;
+    if (hash === "launch") selectCategory("products");
+    else if (item.hidden) selectCategory(item.dataset.category ?? "all");
+    requestAnimationFrame(() => linked.scrollIntoView());
+  }
+
+  filters.hidden = false;
+  buttons.forEach(button => {
+    button.addEventListener("click", () => selectCategory(button.dataset.filter ?? "all"));
+  });
+  revealFragment();
+  window.addEventListener("hashchange", revealFragment);
+</script>

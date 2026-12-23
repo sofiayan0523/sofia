@@ -1,95 +1,39 @@
 ---
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import Header from "@/components/Header.astro";
-import Footer from "@/components/Footer.astro";
-import CaptureEye from "@/components/CaptureEye.astro";
-import Localized from "@/components/Localized.astro";
-import SectionHeading from "@/components/SectionHeading.astro";
-import PublicRecordList from "@/components/PublicRecordList.astro";
-import { speakingItems, mediaItems, podcastItems } from "@/data/career";
-import { careerIntro, currentRoleDescriptions, earlierRoles, areas } from "@/data/site-copy";
-import { pageMeta } from "@/data/page-meta";
-import { companies, sitePath } from "@/data/site";
-import { cases, casePath } from "@/data/work";
+import LockedCopy from "@/components/LockedCopy.astro";
+import { sitePath } from "@/data/site";
+import { v3Copy } from "@/data/v3-copy";
 
-const recordGroups = [
-  { id: "speaking", title: { zh: "精選演講", en: "Selected talks" }, items: speakingItems },
-  { id: "media", title: { zh: "媒體報導", en: "Press coverage" }, items: mediaItems },
-  { id: "podcasts", title: { zh: "Podcast 與訪談", en: "Podcasts & interviews" }, items: podcastItems },
-];
-const earlierProjects = ["capture", "creative-origin", "dt42"];
+const routes = {
+  experience: sitePath("/about/#experience"),
+  work: sitePath("/about/#experience"),
+  consulting: sitePath("/about/#experience"),
+  speaking: sitePath("/speaker/#past-talks"),
+  media: sitePath("/speaker/#media"),
+  podcasts: sitePath("/speaker/#podcasts"),
+};
 ---
-<BaseLayout metadata={pageMeta["/career/"]}>
-  <Header />
-  <main class="site-container space-y-12 pt-28">
-    <div class="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-      <div class="max-w-3xl space-y-4">
-        <h1 class="page-heading"><Localized {...careerIntro.heading} /></h1>
-        <p class="text-lg leading-relaxed text-muted-foreground"><Localized {...careerIntro.copy} sentenceLines /></p>
-      </div>
-      <div class="w-44 shrink-0 overflow-hidden rounded-xl md:w-56">
-        <CaptureEye nid="bafkreia5ubvraec2kzmsgjon2kklua5fstlxs6ztbyf7i3exdy75hghgxy"
-          src={sitePath("/images/profile/sofia-speak.jpg")} alt="嚴世紀在台上演講" altEn="Sofia Yan speaking onstage" />
-      </div>
-    </div>
-
-    <section id="experience" class="space-y-6 border-t border-border pt-8">
-      <span id="work"></span>
-      <SectionHeading title={{ zh: "現職與經歷", en: "Current roles and experience" }} />
-      <div class="space-y-3">
-        <h3 class="font-display text-lg"><Localized zh="目前" en="Current" /></h3>
-        <div class="grid gap-4 md:grid-cols-2">
-          {Object.values(companies).map(({ name, role }, index) => (
-            <article class="site-card space-y-2">
-              <h4 class="font-display text-lg font-medium"><Localized zh={`${name}｜${role.zh}`} en={`${name} · ${role.en}`} /></h4>
-              <p><Localized {...currentRoleDescriptions[index].copy} sentenceLines /></p>
-              <a href={casePath(index === 0 ? cases[0].slug : cases[2].slug)} class="text-link inline-block"><Localized zh="看案例" en="Read case study" /></a>
-            </article>
-          ))}
-        </div>
-      </div>
-      <div class="space-y-3">
-        <h3 class="font-display text-lg"><Localized zh="相關經歷" en="Earlier work" /></h3>
-        <div class="grid gap-4 md:grid-cols-3">
-          {earlierRoles.map((role, index) => (
-            <article class="site-card space-y-2">
-              <h4 class="font-display text-lg font-medium"><Localized {...role.title} /></h4>
-              <p><Localized {...role.copy} sentenceLines /></p>
-              <div class="flex flex-wrap gap-3">
-                <a href={sitePath(`/work/#${earlierProjects[index]}`)} class="text-link"><Localized zh="看作品" en="View work" /></a>
-                {index === 0 && <a href={sitePath("/work/#aikea")} class="text-link">AIKEA</a>}
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section id="consulting" class="space-y-5 border-t border-border pt-8">
-      <SectionHeading title={{ zh: "我的三項專長", en: "Areas of work" }} />
-      <div class="grid gap-4 md:grid-cols-3">
-        {areas.map((area) => (
-          <article class="site-card space-y-2">
-            <h3 class="font-display text-lg font-medium"><Localized {...area.title} /></h3>
-            <p><Localized {...area.copy} sentenceLines /></p>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <div class="grid gap-8 md:grid-cols-2">
-      {recordGroups.map(({ id, title, items }) => (
-        <section {id} class="border-t border-border pt-5">
-          <SectionHeading {title} />
-          <PublicRecordList {items} />
-        </section>
-      ))}
-    </div>
-
-    <div class="flex flex-wrap gap-4">
-      <a href={sitePath("/work/")} class="button-primary"><Localized zh="看完整作品" en="Explore my work" /></a>
-      <a href={sitePath("/#contact")} class="button-secondary"><Localized zh="討論合作" en="Discuss a partnership" /></a>
-    </div>
-  </main>
-  <Footer />
-</BaseLayout>
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <title>{v3Copy["nav.about"].zh}</title>
+    <script is:inline define:vars={{ routes }}>
+      const previousAnchor = location.hash.slice(1);
+      const path = Object.hasOwn(routes, previousAnchor) ? routes[previousAnchor] : routes.experience;
+      const destination = new URL(path, location.origin);
+      destination.search = location.search;
+      location.replace(destination.href);
+    </script>
+    <style is:global>[data-l="en"] { display: none; }</style>
+  </head>
+  <body>
+    <main>
+      <ul>
+        <li><a href={routes.experience} lang="zh-TW"><LockedCopy id="nav.about" only="zh" /></a> · <a href={routes.experience} lang="en">{v3Copy["nav.about"].en}</a></li>
+        <li><a href={routes.media} lang="zh-TW"><LockedCopy id="nav.speaking" only="zh" /></a> · <a href={routes.media} lang="en">{v3Copy["nav.speaking"].en}</a></li>
+      </ul>
+    </main>
+  </body>
+</html>

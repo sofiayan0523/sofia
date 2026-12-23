@@ -19,16 +19,6 @@ export const pageMeta = {
       "en": "Explore cases in service design, AI workflows, product launches, and market development."
     }
   },
-  "/career/": {
-    "title": {
-      "zh": "職涯與公開紀錄｜嚴世紀 Sofia Yan",
-      "en": "Experience & Media — Sofia Yan"
-    },
-    "description": {
-      "zh": "現職、過往專案、媒體報導、演講與 Podcast 訪談。",
-      "en": "Roles, projects, talks, press coverage, and podcast interviews."
-    }
-  },
   "/about/": {
     "title": {
       "zh": "關於我｜嚴世紀 Sofia Yan",

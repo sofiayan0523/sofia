@@ -1,0 +1,15 @@
+---
+import { v3Copy, type CopyId } from "@/data/v3-copy";
+import { keptCopy } from "@/data/v3-kept";
+
+interface Props {
+  id: CopyId;
+  as?: "span" | "p";
+  class?: string;
+  only?: "zh" | "en";
+}
+const { id, as: Tag = "span", class: className, only } = Astro.props;
+const value = v3Copy[id] as { zh: string; en?: string };
+const english = value.en ?? keptCopy[id];
+---
+{only !== "en" && <Tag class={className} data-copy={id} data-l="zh" lang="zh-TW">{value.zh}</Tag>}{only !== "zh" && english !== undefined && <Tag class={className} data-copy={id} data-l="en" lang="en">{english}</Tag>}
