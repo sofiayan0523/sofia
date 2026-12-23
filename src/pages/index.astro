@@ -55,9 +55,11 @@ const posts = [
       <div class="grid gap-4 md:grid-cols-2">
         {selectedWork.map(({ key, href, image, teamResult }) => (
           <a href={href} class="site-card group flex flex-col gap-4 hover:border-primary/50">
-            <div class="grid aspect-[5/2] place-items-center overflow-hidden rounded-md bg-secondary/60">
+            <div class="relative grid aspect-[5/2] place-items-center overflow-hidden rounded-md bg-secondary/60">
               {typeof image === "string" ? (
                 <img src={image} alt="" loading="lazy" decoding="async" class="max-h-16 max-w-[55%] object-contain dark:brightness-0 dark:invert" />
+              ) : "photo" in image ? (
+                <img src={image.photo} alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover" />
               ) : (
                 <LocalizedPanel {image} />
               )}
@@ -75,6 +77,7 @@ const posts = [
           </a>
         ))}
       </div>
+      <p><a href={sitePath("/work/")} class="text-link"><LockedCopy id="work.all" /></a></p>
     </section>
 
     <section aria-labelledby="home-writing" class="space-y-5 border-t border-border/60 py-12">
