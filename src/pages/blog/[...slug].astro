@@ -13,7 +13,7 @@ import type { TranslationKey } from "@/i18n";
 import Localized from "@/components/Localized.astro";
 import ReadingList from "@/components/ReadingList.astro";
 import { breakAfterFullStops } from "@/lib/sentence-lines";
-import { articleContext, articleLanguage, findWriting, publishedDate, readingLinks } from "@/data/writing";
+import { articleContext, articleLanguage, findWriting, publishedDate, readingLinks, seriesSlugs } from "@/data/writing";
 import { authorBio } from "@/data/writing-copy";
 
 export async function getStaticPaths() {
@@ -31,6 +31,7 @@ const currentSlug = post.id.replace(/\.mdx?$/, "");
 
 const intro = findWriting(currentSlug);
 const related = readingLinks[currentSlug as keyof typeof readingLinks];
+const inSeries = (seriesSlugs as readonly string[]).includes(currentSlug);
 
 const categoryKey = (`category.${post.data.category}` as unknown) as TranslationKey;
 const contextualCta =
@@ -121,7 +122,7 @@ const contextualCta =
         }
       </header>
 
-      {intro && <ReadingList {currentSlug} />}
+      {inSeries && <ReadingList {currentSlug} />}
 
       {
         post.data.coverImage && (

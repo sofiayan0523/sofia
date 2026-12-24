@@ -39,6 +39,34 @@ export const writing = {
       zh: "當 AI 開始接手熟悉的工作，我想重新想想，哪些判斷值得自己留下。",
       en: "A reflection on the judgments we want to keep as AI takes on familiar tasks."
     }
+  },
+  "2020-06-10-catkea-qa": {
+    titleEn: "CatKea: A Q&A on motion detection",
+    summary: {
+      zh: "從觀察貓咪上廁所和喝水開始，聊聊家用 AI 相機的實際用途與隱私考量。",
+      en: "What an AI camera can tell me about my cats’ litter box and drinking habits, and the privacy questions that come with it."
+    }
+  },
+  "2020-04-01-hackathon": {
+    titleEn: "Going undercover in tech communities and at a hackathon",
+    summary: {
+      zh: "從第一次參加黑客松，回看團隊如何與社群一起做 MyLog14，以及防疫與隱私之間的取捨。",
+      en: "My first hackathon, building MyLog14 with the community, and the trade-offs between pandemic response and privacy."
+    }
+  },
+  "2020-03-25-catkea-diy": {
+    titleEn: "CatKea: A beginner’s DIY guide",
+    summary: {
+      zh: "記錄團隊怎麼把 AIKEA 的物件偵測用到貓咪身上，做成觀察貓咪如廁的小幫手。",
+      en: "How our team adapted AIKEA’s object detection to keep an eye on the litter box."
+    }
+  },
+  "2020-02-21-remote-work": {
+    titleEn: "What remote work looked like at our startup",
+    summary: {
+      zh: "寫下團隊多年遠距工作的經驗，從彈性工時、溝通方式，到怎麼維持共同的工作文化。",
+      en: "What we learned over several years of remote work about flexible hours, communication, and keeping a team culture alive."
+    }
   }
 };
 

@@ -1,0 +1,135 @@
+---
+title: "CatKea: 麻瓜手把手教學 DIY 篇"
+excerpt: "記錄團隊怎麼把 AIKEA 的物件偵測用到貓咪身上，做成觀察貓咪如廁的小幫手。"
+category: "ai-insights"
+tags:
+  - "animal-friendly"
+  - "edge-ai"
+  - "ai-products"
+  - "environmental-friendly"
+  - "aikea"
+coverImage: "/images/posts/2020-03-25-catkea-diy/01.jpg"
+publishedAt: "2020-03-25T09:00:00+08:00"
+updatedAt: "2021-03-02T13:08:43.067Z"
+readTime: "4 min"
+draft: false
+---
+
+團隊於 2019 年 9 月在 Kickstarter 上架了 [AIKEA](https://www.kickstarter.com/projects/aikea5/aikea-your-private-camera-at-home?ref=user_menu)，出廠預設的 AI 應用是入侵偵測，但身在一個動物友善的科技新創團隊，大家顯然對偵測人沒什麼興趣XD，內部開發人員全都想把 AIKEA 拿來做動物觀測，於是就默默地在公司內部誕生了 AIKEA 二代產品 — CatKea。  
+(插花回顧一下 2019 年的愚人節產品 [BerryCat](https://www.youtube.com/watch?v=HgHWwvH9ivY) ，突然覺得產品化也不是不可能了XD)
+
+<figure>
+  <img src="/images/posts/2020-03-25-catkea-diy/01.jpg" alt="AIKEA 鏡頭拍下兩隻貓咪在貓砂盆旁的畫面，並以藍框標註 label:cat 偵測結果" loading="lazy" decoding="async" />
+  <figcaption>其實是個蒐集貓貓奇異表情的 AI 應用 (誤)</figcaption>
+</figure>
+
+為了造福廣大的貓奴群眾，在科技新創臥底的文組人要來手把手教科技麻瓜刷機，把 AIKEA 變成貓貓如廁觀察小幫手！
+
+## 準備設備/材料
+
+<figure>
+  <img src="/images/posts/2020-03-25-catkea-diy/02.png" alt="CatKea DIY 所需設備、軟體與道具圖示清單：筆電或桌機、已設定好的 AIKEA、手機、PuTTY 與貓" loading="lazy" decoding="async" />
+  <figcaption>貼心小叮嚀: 設定時請先把貓存放於安全的地方，避免設備損壞</figcaption>
+</figure>
+
+### 設備
+
+1. 可連網的筆電或桌機 1 台
+2. 已設定好、插上電並連網的 AIKEA 1 台
+3. 接收訊息通知的手機 1 台
+
+### 軟體
+
+- Ubuntu 使用者不需要特別準備
+- Windows 10 系統使用者請下載並安裝 [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)
+
+### 道具
+
+- 貓 (適量)，狗也是可以的！但建議設定時務必與道具保持距離，避免設備損壞或影響設定效率。
+
+## 手把手麻瓜教學
+
+### 步驟一：獲取 AIKEA 的 IP address
+
+(需使用設備：手機)(AIKEA 設定請參考廠出[設定指南](https://drive.google.com/drive/u/1/search?q=aikea))
+
+1. 使用手機 Wi-Fi 連接入 AIKEA Wi-Fi (原始出廠 ESSID: raspi-webgui)
+2. 開啟手機瀏覽器，輸入 192.168.50.1  
+   (原始出廠帳號: admin，密碼: secret，若有更換，請使用更換後帳密)
+3. Dashboard 頁面可看見 Interface Information **IPv4 Address xxx.xxx.x.xxx**，請記得這組 IP Address，步驟二將使用到它
+
+<figure>
+  <img src="/images/posts/2020-03-25-catkea-diy/03.png" alt="手機瀏覽器開啟 192.168.50.1 Dashboard 畫面，紅框標示 Interface Information 中的 IPv4 Address" loading="lazy" decoding="async" />
+  <figcaption>知道 IP 後，才能使用此 IP 跟你的 AIKEA 進行 ssh 連線，注意連線時需要在同一網路下才能進行喔！</figcaption>
+</figure>
+
+### 步驟二：更改 AIKEA 物件偵測設定
+
+(需使用設備：筆電或桌機、開機中的 AIKEA)
+
+1. 使用筆電或桌機以 ssh 方式連入 AIKEA  
+   (Ubuntu 可開啟 terminal , windows 請使用 PuTTY 連入 AIKEA)
+
+> 有鑑於科技麻瓜使用者如我應該都是使用 Windows 系統介面，故以下以 PuTTY 圖示做操作說明
+
+2\. 打開 PuTTY，於下圖中藍框處填入步驟一得到的 IP address，並按下 Open
+
+![PuTTY Configuration 設定視窗，於 Host Name 欄位填入 IP address 並選擇 SSH 連線](/images/posts/2020-03-25-catkea-diy/04.png)
+
+3\. 輸入帳號密碼來與 AIKEA 連線 (預設帳號：pi，密碼：raspberry)
+
+![PuTTY 終端機畫面，以 pi 帳號密碼登入 Raspberry Pi 並進入命令列](/images/posts/2020-03-25-catkea-diy/05.png)
+
+4\. 輸入指令 **cd /etc/dyda/pipelines/configs/aikea**
+
+![終端機輸入 cd /etc/dyda/pipelines/configs/aikea 切換至設定檔目錄的畫面](/images/posts/2020-03-25-catkea-diy/06.png)
+
+5\. 再輸入 **ls**(小寫L及S) 即可看到 三個.config 檔案，分別是 high/low/medium，代表 AIKEA 物件偵測的敏感度，若要更改偵測物件內容，三個 .config 檔案都要記得更改喔！
+
+<figure>
+  <img src="/images/posts/2020-03-25-catkea-diy/07.png" alt="終端機輸入 ls 後列出 high、low、medium 三個 object_detection_and_tracking_aikea 設定檔" loading="lazy" decoding="async" />
+  <figcaption>high/low/medium 三個 .config 檔案都要更改物件內容喔！</figcaption>
+</figure>
+
+6\. 輸入指令 **sudo vi + config 檔案名稱**  
+例如：**sudo vi object_detection_and_tracking_aikea_high.config**
+
+7\. 向下找到一行顯示 `"target": ["person"]`
+
+![以 vi 編輯 AIKEA 設定檔的終端機畫面，紅框標出 label_determinator 中的 target 陣列設定](/images/posts/2020-03-25-catkea-diy/08.webp)
+
+8\. 輸入 a 進入編輯模式
+
+9\. 於 `[ ]` 內輸入 `"cat"`  
+(如果想保留偵測人，`"person"` 不必刪除，若想偵測多種類別，不同類別間請以逗號 `,` 分隔)
+
+10\. 按下 ESC 退出編輯模式 ， 輸入 `:wq`
+
+11\. 重複 6.~ 10. 將三個.config 檔案(high/low/medium)，依此方式全數修改
+
+### 步驟三：裝設 CatKea
+
+(需使用設備：已完成步驟一與二的 AIKEA、貓)
+
+1. 把已完成步驟一、二的 AIKEA 放在你想觀察貓貓的地方，我是雙貓貓奴，一直很想知道貓貓們的如廁狀況(應該只有貓奴懂...)，所以安裝點是廁所 XD，正對貓砂盆。
+
+<figure>
+  <img src="/images/posts/2020-03-25-catkea-diy/09.webp" alt="將白色 AIKEA 藏在廁所木架縫隙中對準貓砂盆，下方放置動態感應燈的實體裝設照" loading="lazy" decoding="async" />
+  <figcaption>鏡頭正對貓砂盆，下方搭配動態感應燈，廁所無光源也不用擔心捕捉不到貓貓身影</figcaption>
+</figure>
+
+2\. 打開接收偵測訊息的 Telegram 後，使用 `/shot` 來調整鏡頭位置
+
+<figure>
+  <img src="/images/posts/2020-03-25-catkea-diy/10.jpg" alt="Telegram 機器人對話截圖，輸入 /shot 指令回傳即時畫面來校正貓砂盆鏡頭角度" loading="lazy" decoding="async" />
+  <figcaption>利用 /shot 指令調整鏡頭擺放位置</figcaption>
+</figure>
+
+3\. 調整好位置後，輸入 `/camera` 指令，你就算在天涯海角，只要有手機，貓貓去上廁所的時候立馬就會接收到通知啦！
+
+<figure>
+  <img src="/images/posts/2020-03-25-catkea-diy/11.jpg" alt="Telegram 對話截圖，輸入 /camera 後收到 CatKea 自動推播的貓咪如廁偵測照片" loading="lazy" decoding="async" />
+  <figcaption>使用 /camera 指令後，只要偵測到貓貓，就會推播一張照片到 Telegram</figcaption>
+</figure>
+
+延伸閱讀：[CatKea: 偵測應用 Q&A 篇](/blog/2020-06-10-catkea-qa/)
