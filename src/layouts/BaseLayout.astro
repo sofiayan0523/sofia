@@ -6,6 +6,7 @@ import type { Localized } from "@/data/site";
 interface Props {
   title?: string;
   metadata?: { title: Localized; description: Localized };
+  social?: { title: Localized; description: Localized; url?: string | null };
   description?: string;
   image?: string;
   type?: "website" | "article";
@@ -18,7 +19,7 @@ interface Props {
   faq?: Array<{ question: string; answer: string }>;
 }
 
-const { title, description, image, type, article, faq, metadata } = Astro.props;
+const { title, description, image, type, article, faq, metadata, social } = Astro.props;
 const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 
@@ -69,6 +70,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     <SEO
       title={title}
       metadata={metadata}
+      social={social}
       description={description}
       image={image}
       type={type}

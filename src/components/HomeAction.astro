@@ -1,0 +1,15 @@
+---
+import HomeCopy from "./HomeCopy.astro";
+import { homeField, type HomeCopyId } from "@/data/home-copy";
+
+interface Props {
+  id: HomeCopyId;
+  class?: string;
+}
+const { id, class: className = "button-secondary" } = Astro.props;
+const { invite, copy } = homeField(id);
+---
+<button type="button" class={className} data-home-action={id} data-invite={invite} data-home-clipboard={copy}
+  aria-haspopup={invite !== undefined ? "dialog" : undefined}>
+  <HomeCopy {id} />
+</button>

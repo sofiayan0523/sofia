@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import HomeCopy from "./HomeCopy.astro";
+import SiteLink from "./SiteLink.astro";
+import { homeHref, type HomeCopyId } from "@/data/home-copy";
+
+interface Props extends HTMLAttributes<"a"> {
+  id: HomeCopyId;
+}
+const { id, ...attributes } = Astro.props;
+---
+<SiteLink {...attributes} href={homeHref(id)} data-home-link={id}><slot><HomeCopy {id} /></slot></SiteLink>
