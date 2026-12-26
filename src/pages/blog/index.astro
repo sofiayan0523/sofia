@@ -25,9 +25,9 @@ const categories = ["all", ...categoryOrder.filter((cat) => publishedCategories.
 
 <BaseLayout metadata={pageMeta["/blog/"]}>
   <Header />
-  <main class="pt-32 pb-20 px-6">
-    <div class="container max-w-5xl mx-auto">
-      <div class="space-y-8 animate-fade-up">
+  <main class="pt-24 pb-20 px-6 md:pt-28">
+    <div class="w-full max-w-5xl mx-auto">
+      <div class="space-y-5 animate-fade-up">
         <div class="max-w-2xl">
           <h1 class="page-heading"><Localized {...blogIntro.title} /></h1>
           <p class="mt-4 text-lg text-muted-foreground"><Localized {...blogIntro.copy} sentenceLines /></p>
@@ -35,7 +35,7 @@ const categories = ["all", ...categoryOrder.filter((cat) => publishedCategories.
         <a href={sitePath("/ai-coworker-methodology/")} class="text-link inline-block"><LockedCopy id="method.name" /></a>
 
         <!-- Search (Pagefind UI mounts here) — prominent placement for easy finding -->
-        <div class="max-w-md pt-4 pb-2">
+        <div class="max-w-md">
           <p class="text-sm text-muted-foreground mb-2">
             <span data-l="zh">想找特定主題？</span><span data-l="en">Looking for a specific topic?</span>
           </p>

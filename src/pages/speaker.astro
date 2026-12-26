@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import HomeCopy from "@/components/HomeCopy.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import SiteLink from "@/components/SiteLink.astro";
@@ -105,6 +106,19 @@ const metadata = { title: v3Copy["nav.speaking"], description: bio };
         <PublicRecordList items={[speakingItems[2]]} />
       </div>
     </section>
+    <section id="formats" class="space-y-5 border-t border-border pt-8">
+      <h2 class="font-display text-xl font-medium md:text-2xl"><Localized zh="演講與培訓形式" en="Talks and training formats" /></h2>
+      <dl class="grid gap-x-10 sm:grid-cols-2">
+        {(["keynote", "workshop", "program", "executive"] as const).map(format => (
+          <div class="flex flex-wrap justify-between gap-x-4 border-b border-border py-4">
+            <dt><HomeCopy id={`speaking.format.${format}.title`} /></dt>
+            <dd class="text-muted-foreground"><HomeCopy id={`speaking.format.${format}.duration`} /></dd>
+          </div>
+        ))}
+      </dl>
+      <a href={sitePath("/#training")} class="text-link"><HomeCopy id="collab.training.invite" /> →</a>
+    </section>
+
     <section id="past-talks" class="space-y-5 border-t border-border pt-8">
       <h2 class="font-display text-xl font-medium md:text-2xl"><LockedCopy id="speaking.s3" /></h2>
       <div class="grid gap-4 md:grid-cols-3">

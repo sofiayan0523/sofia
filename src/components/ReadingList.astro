@@ -7,7 +7,7 @@ const { currentSlug } = Astro.props;
 const items = await getWritingSelection(seriesSlugs);
 ---
 <section class="my-8 space-y-4 border-y border-border py-5" data-pagefind-ignore>
-  <h2 class="font-display text-xl font-medium"><Localized zh="第一次來，從這裡開始" en="Start here" /></h2>
+  <h2 class="font-display text-xl font-medium">{currentSlug ? <Localized zh="AI 工作現場系列" en="AI at work series" /> : <Localized zh="第一次來，從這裡開始" en="Start here" />}</h2>
   <ol class="list-decimal space-y-3 pl-6 marker:text-muted-foreground">
     {items.map((item) => (
       <li>

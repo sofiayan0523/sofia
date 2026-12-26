@@ -7,9 +7,15 @@ import Localized from "@/components/Localized.astro";
 import LocalizedPanel from "@/components/LocalizedPanel.astro";
 import LockedCopy from "@/components/LockedCopy.astro";
 import { pageMeta } from "@/data/page-meta";
-import { workIntro } from "@/data/work-copy";
+import { caseCopies, workIntro } from "@/data/work-copy";
 import { gallery, galleryFilters, logoPath } from "@/data/v3-portfolio";
 import { sitePath } from "@/data/site";
+
+const groups = [
+  { zh: "代表案例", en: "Case studies", items: gallery.filter(item => item.destination === "case") },
+  { zh: "產品與服務", en: "Products and services", items: gallery.filter(item => item.category === "products") },
+  { zh: "方法、社群與創作", en: "Methods, communities and projects", items: gallery.filter(item => item.destination !== "case" && item.category !== "products") },
+];
 ---
 <BaseLayout metadata={pageMeta["/work/"]}>
   <Header />
@@ -26,38 +32,40 @@ import { sitePath } from "@/data/site";
         </button>
       ))}
     </div>
-    <ul id="work-gallery" class="grid items-stretch gap-4 sm:grid-cols-2 md:grid-cols-3">
-      {gallery.map((item) => (
-        <li id={"anchor" in item ? item.anchor : item.key} data-category={item.category} class="min-w-0">
-          {item.key === "capture" && <span id="launch" class="block"></span>}
-          <SiteLink href={item.href} class="site-card group flex h-full flex-col gap-3 hover:border-primary/50">
-            {"image" in item && item.image ? (
-              <div class="grid aspect-[5/2] place-items-center overflow-hidden rounded-md bg-secondary/60"><LocalizedPanel image={item.image} /></div>
-            ) : "photo" in item && item.photo ? (
-              <div class="aspect-[5/2] overflow-hidden rounded-md">
-                <img src={item.photo} alt="" loading="lazy" decoding="async" class="h-full w-full object-cover" />
-              </div>
-            ) : (
-              <div class="flex h-20 items-center justify-center rounded-md bg-secondary/60 p-4">
-                {"logo" in item && item.logo && <img src={logoPath(item.logo)} alt="" class="max-h-full max-w-[75%] object-contain dark:brightness-0 dark:invert" loading="lazy" />}
-              </div>
-            )}
-            <h2 class="font-display text-xl font-medium group-hover:text-primary"><LockedCopy id={`gallery.${item.key}`} /></h2>
-            <p class="font-mono text-xs text-muted-foreground"><LockedCopy id={`focus.${item.key}`} /></p>
-            <p class="text-sm leading-relaxed"><Localized {...item.copy} /></p>
-            <p class="mt-auto pt-1 text-sm font-medium text-primary">
-              <LockedCopy id={`destination.${item.destination}`} />
-              <span aria-hidden="true">{item.destination === "case" || item.destination === "method" ? " →" : " ↗"}</span>
-            </p>
-          </SiteLink>
-        </li>
+    <div id="work-gallery" class="space-y-10">
+      {groups.map(({ zh, en, items }) => (
+        <section>
+          <h2 class="mb-4 font-display text-2xl font-medium"><Localized {zh} {en} /></h2>
+          <ul class="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {items.map((item) => (
+              <li id={"anchor" in item ? item.anchor : item.key} data-category={item.category} class="min-w-0">
+                {item.key === "capture" && <span id="launch" class="block"></span>}
+                <SiteLink href={item.href} class="site-card group flex h-full flex-col gap-3 hover:border-primary/50">
+                  {item.destination === "case" ? (
+                    <p class="text-sm text-muted-foreground"><LockedCopy id={`gallery.${item.key}`} /> · <LockedCopy id={`focus.${item.key}`} /></p>
+                  ) : "image" in item ? (
+                    <div class="grid aspect-[5/2] place-items-center overflow-hidden rounded-md bg-secondary/60"><LocalizedPanel image={item.image} /></div>
+                  ) : (
+                    <div class="flex h-20 items-center justify-center rounded-md bg-secondary/60 p-4">
+                      <img src={logoPath(item.logo)} alt="" class="max-h-full max-w-[75%] object-contain dark:brightness-0 dark:invert" loading="lazy" />
+                    </div>
+                  )}
+                  <h3 class="font-display text-xl font-medium group-hover:text-primary">
+                    {item.destination === "case" ? <Localized {...caseCopies[item.key].title} /> : <LockedCopy id={`gallery.${item.key}`} />}
+                  </h3>
+                  {item.destination !== "case" && <p class="text-xs text-muted-foreground"><LockedCopy id={`focus.${item.key}`} /></p>}
+                  <p class="text-sm leading-relaxed"><Localized {...item.copy} /></p>
+                  <p class="mt-auto pt-1 text-sm font-medium text-primary">
+                    <LockedCopy id={`destination.${item.destination}`} />
+                    <span aria-hidden="true">{item.destination === "case" || item.destination === "method" ? " →" : " ↗"}</span>
+                  </p>
+                </SiteLink>
+              </li>
+            ))}
+          </ul>
+        </section>
       ))}
-    </ul>
-    <p>
-      <a href={sitePath("/work/ai-workflows/")} class="text-link">
-        <LockedCopy id="work.workflow" /><span aria-hidden="true"> →</span>
-      </a>
-    </p>
+    </div>
   </main>
   <Footer />
 </BaseLayout>
@@ -65,7 +73,7 @@ import { sitePath } from "@/data/site";
 <script>
   const filters = document.querySelector<HTMLElement>("#work-filters")!;
   const buttons = [...filters.querySelectorAll<HTMLButtonElement>("button")];
-  const items = [...document.querySelectorAll<HTMLLIElement>("#work-gallery > li")];
+  const items = [...document.querySelectorAll<HTMLLIElement>("#work-gallery li[data-category]")];
 
   function selectCategory(category: string) {
     for (const button of buttons) {
@@ -73,6 +81,9 @@ import { sitePath } from "@/data/site";
     }
     for (const item of items) {
       item.hidden = category !== "all" && item.dataset.category !== category;
+    }
+    for (const group of document.querySelectorAll<HTMLElement>("#work-gallery > section")) {
+      group.hidden = !group.querySelector("li:not([hidden])");
     }
   }
 
@@ -88,7 +99,7 @@ import { sitePath } from "@/data/site";
       return;
     }
     const linked = document.getElementById(hash);
-    const item = linked?.closest<HTMLLIElement>("#work-gallery > li");
+    const item = linked?.closest<HTMLLIElement>("#work-gallery li[data-category]");
     if (!item) return;
     if (hash === "launch" || item.hidden) selectCategory(item.dataset.category ?? "all");
     requestAnimationFrame(() => linked.scrollIntoView());

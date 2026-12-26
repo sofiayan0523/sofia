@@ -7,198 +7,136 @@ import HomeLink from "@/components/HomeLink.astro";
 import HomeAction from "@/components/HomeAction.astro";
 import HomeInquiry from "@/components/HomeInquiry.astro";
 import CaptureEye from "@/components/CaptureEye.astro";
-import LocalizedPanel from "@/components/LocalizedPanel.astro";
-import AppearancePhoto from "@/components/AppearancePhoto.astro";
-import MailLink from "@/components/MailLink.astro";
-import LockedCopy from "@/components/LockedCopy.astro";
-import { contactSubjects, sitePath } from "@/data/site";
-import { v3Copy } from "@/data/v3-copy";
-import { eventFeatures, selectedWork } from "@/data/v3-portfolio";
-import { homeHref, homeLocalized, homeText, inquiryTopics } from "@/data/home-copy";
+import Localized from "@/components/Localized.astro";
+import { profile, sitePath } from "@/data/site";
+import { speakerPhotos } from "@/data/speaker-photos";
+import { homeLocalized, homeText, inquiryTopics } from "@/data/home-copy";
 
-const posts = ["aiNative", "humanities", "anxiety", "venice"] as const;
-const appearances = ["startup", "rightscon", "digitimes"] as const;
-const formats = ["keynote", "workshop", "program", "executive"] as const;
-const companyIds = ["hero.omni", "hero.numbers"] as const;
-const companySentence = (["zh", "en"] as const).map((lang) => {
-  const sentence = homeText("hero.companies", lang)!;
-  const parts = sentence.split(new RegExp(`(${companyIds.map((id) => homeText(id, lang)).join("|")})`));
-  return { lang, parts: parts.map((text) => ({
-    text,
-    company: companyIds.find((id) => homeText(id, lang) === text),
-  })) };
-});
-
+const photo = speakerPhotos[0];
 const social = {
   title: homeLocalized("meta.og:title"),
   description: homeLocalized("meta.og:description"),
   url: homeText("meta.og:url", "zh"),
 };
-const anchor = (id: "nav.brand" | "nav.work" | "nav.collab" | "nav.speaking" | "nav.writing" | "nav.about") => homeHref(id)?.slice(1);
+const sections = [
+  { id: "work", rows: [
+    { label: "work.omni.title", text: "work.omni.summary", link: "work.omni.link" },
+    { label: "work.numbers.title", text: "work.numbers.summary", link: "work.numbers.link" },
+  ] },
+  { id: "writing", rows: [
+    { label: "writing.aiNative.category", text: "writing.aiNative.title", link: "writing.aiNative.link" },
+    { label: "writing.venice.category", text: "writing.venice.title", link: "writing.venice.link" },
+  ] },
+] as const;
 ---
 <BaseLayout metadata={{ title: homeLocalized("meta.title"), description: homeLocalized("meta.description") }}
-  image={homeText("meta.og:image", "zh") ?? undefined} type={homeText("meta.og:type", "zh") as "website"} {social}>
+  image={homeText("meta.og:image", "zh") ?? undefined} type="website" {social}>
   <Header />
-  <main id={anchor("nav.brand")} class="site-container">
-    <section aria-labelledby="home-hero" class="grid items-center gap-8 pb-12 pt-24 md:grid-cols-[minmax(0,1fr)_15rem] md:gap-12 md:pb-16 md:pt-32">
-      <div class="space-y-4">
-        <h1 id="home-hero" class="page-heading text-4xl md:text-5xl"><HomeCopy id="hero.title" /></h1>
-        <p class="font-display text-lg font-medium text-muted-foreground md:text-xl"><HomeCopy id="hero.role" /></p>
-        <div class="max-w-2xl space-y-3 leading-relaxed">
-          <p><HomeCopy id="hero.body1" /></p>
-          <p><HomeCopy id="hero.body2" /></p>
-        </div>
-        {companySentence.map(({ lang, parts }) => (
-          <p data-home-copy="hero.companies" data-l={lang} lang={lang === "en" ? "en" : "zh-TW"} class="text-sm whitespace-pre-wrap">{parts.map(({ text, company }) => company ? <HomeLink id={company} class="text-link" /> : text)}</p>
-        ))}
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <HomeLink id="hero.work" class="button-primary" />
-          <HomeLink id="hero.about" class="button-secondary" />
-        </div>
-      </div>
-      <figure class="w-40 overflow-hidden rounded-xl md:w-full" data-home-alt="hero.alt">
+  <main id="top" class="site-container pt-16">
+    <section id="about" aria-labelledby="home-hero" class="grid grid-cols-[1fr_24%] items-center gap-x-2 gap-y-5 py-8 md:grid-cols-[1fr_14rem] md:gap-x-14 md:py-16">
+      <h1 id="home-hero" class="page-heading !text-[clamp(1.65rem,8vw,2.25rem)] md:!text-5xl">
+        <HomeCopy id="hero.title" />
+        <span data-l="zh" class="block text-xl md:inline md:text-4xl">{profile.nameZh}</span>
+      </h1>
+      <div class="overflow-hidden rounded-xl md:col-start-2 md:row-span-3 md:row-start-1">
         <CaptureEye nid="bafybeigro6ao7gyxcjzfyvgicmmdl56iyuj2vbfdswbu4aicytv4efreo4" src={sitePath("/images/profile/sofia.png")}
-          alt={homeLocalized("hero.alt").zh} altEn={homeLocalized("hero.alt").en} imgClass="aspect-square w-full rounded-xl object-cover object-top" />
-        <figcaption class="mt-2 text-sm text-muted-foreground"><HomeCopy id="hero.caption" /></figcaption>
-      </figure>
+          alt="Sofia 與 Zaza、Piepie 的插畫" altEn="Illustration of Sofia with Zaza and Piepie" imgClass="aspect-square w-full object-cover" />
+      </div>
+      <p class="col-span-full max-w-2xl text-pretty leading-relaxed md:col-span-1 md:text-balance md:text-lg"><HomeCopy id="hero.body1" /></p>
+      <div class="col-span-full flex flex-wrap items-center gap-x-5 gap-y-2 md:col-span-1">
+        <HomeLink id="nav.collab" class="button-primary" />
+        <HomeLink id="hero.work" class="text-link"><HomeCopy id="hero.work" /> ↓</HomeLink>
+      </div>
     </section>
 
-    <section id={anchor("nav.work")} aria-labelledby="home-work" class="space-y-5 border-t border-border/60 py-12">
-      <h2 id="home-work" class="font-display text-2xl font-medium md:text-3xl"><HomeCopy id="work.title" /></h2>
-      <div class="grid gap-4 md:grid-cols-2">
-        {selectedWork.filter(({ key }) => key !== "launch").map(({ key, image }) => (
-          <HomeLink id={`work.${key}.link`} class="site-card group flex flex-col gap-4 hover:border-primary/50">
-            <div class="relative grid aspect-[5/2] place-items-center overflow-hidden rounded-md bg-secondary/60">
-              {"photo" in image ? (
-                <img src={image.photo} alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover" />
-              ) : (
-                <LocalizedPanel {image} />
-              )}
-            </div>
-            <div class="space-y-1">
-              <h3 class="font-display text-xl font-medium group-hover:text-primary"><HomeCopy id={`work.${key}.title`} /></h3>
-              <p><HomeCopy id={`work.${key}.summary`} /></p>
-            </div>
-            <p class="mt-auto font-mono text-xs text-muted-foreground"><HomeCopy id={`work.${key}.tag`} /></p>
+    <section id="collab" aria-labelledby="home-collab" class="band relative">
+      <span id="contact" class="absolute top-0"></span>
+      <div class="heading">
+        <h2 id="home-collab"><HomeCopy id="collab.title" /></h2>
+        <HomeLink id="referral.link" class="text-link text-sm"><HomeCopy id="referral.link" /> →</HomeLink>
+      </div>
+      <div class="grid items-start gap-6 md:grid-cols-[1.65fr_1fr] md:gap-14">
+        <div>
+          {inquiryTopics.map((topic) => (
+            <details id={topic} class="border-t border-border">
+              <summary class="flex cursor-pointer items-center justify-between gap-3 py-4 text-[1.0625rem] font-semibold hover:text-primary">
+                <HomeCopy id={`collab.${topic}.title`} />
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" class="shrink-0 text-primary">
+                  <path d="m4 7 6 6 6-6" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+              </summary>
+              <p class="leading-relaxed"><HomeCopy id={`collab.${topic}.body`} /></p>
+              <div class="my-4 flex flex-wrap items-center gap-4">
+                <HomeAction id={`collab.${topic}.invite`} class="button-primary" />
+                {topic !== "other" && <HomeLink id={`collab.${topic}.related`} class="text-link" />}
+                {topic === "training" && <HomeLink id="work.method.link" class="text-link"><Localized zh="AI 同事方法論" en="AI Coworker Methodology" /></HomeLink>}
+              </div>
+            </details>
+          ))}
+        </div>
+        <figure>
+          <CaptureEye nid={photo.nid} src={photo.src} alt={photo.altZh} altEn={photo.alt}
+            mediaClass="block aspect-[2.25/1] overflow-hidden rounded-lg md:aspect-[1.6/1]" imgClass="h-full w-full object-cover object-[50%_35%]" />
+          <figcaption class="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
+            <span class="text-muted-foreground">Startup@Taipei · Code with Vibe</span>
+            <HomeLink id="speaking.more" class="text-link" />
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    {sections.map(({ id, rows }) => (
+      <section {id} aria-labelledby={`home-${id}`} class="band">
+        <div class="heading">
+          <h2 id={`home-${id}`}><HomeCopy id={`${id}.title`} /></h2>
+          <HomeLink id={`${id}.more`} class="text-link text-sm"><HomeCopy id={`${id}.more`} /> →</HomeLink>
+        </div>
+        {id === "writing" && <p class="mb-3 text-sm text-muted-foreground" data-l="en"><HomeCopy id="writing.languageNote" /></p>}
+        {rows.map(row => (
+          <HomeLink id={row.link} class="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 border-t border-border py-4 hover:text-primary md:grid-cols-[11rem_1fr_auto]">
+            <span class="text-sm text-muted-foreground"><HomeCopy id={row.label} /></span>
+            <span class="col-start-1 text-balance font-medium md:col-start-2 md:text-lg"><HomeCopy id={row.text} /></span>
+            <span aria-hidden="true" class="col-start-2 row-span-2 row-start-1 text-primary md:col-start-3 md:row-span-1">→</span>
           </HomeLink>
         ))}
-      </div>
-      <p><HomeLink id="work.more" class="text-link" /></p>
-    </section>
+      </section>
+    ))}
 
-    <section id={anchor("nav.collab")} aria-labelledby="home-collab" class="space-y-5 border-t border-border/60 py-12">
-      <div class="space-y-2">
-        <h2 id="home-collab" class="font-display text-2xl font-medium md:text-3xl"><HomeCopy id="collab.title" /></h2>
-        <p class="text-muted-foreground"><HomeCopy id="collab.intro" /></p>
-      </div>
-      <HomeAction id="collab.start" class="button-primary" />
-      <div class="space-y-3">
-        {inquiryTopics.map((topic, index) => (
-          <details class="site-card" open={index === 0}>
-            <summary class="cursor-pointer font-medium">
-              <span class="mr-2 font-mono text-xs text-muted-foreground"><HomeCopy id={`collab.${topic}.number`} /></span>
-              <HomeCopy id={`collab.${topic}.title`} />
-            </summary>
-            <p class="mt-3 max-w-2xl leading-relaxed"><HomeCopy id={`collab.${topic}.body`} /></p>
-            <div class="mt-4 flex flex-wrap items-center gap-4">
-              <HomeAction id={`collab.${topic}.invite`} />
-              {topic !== "other" && <HomeLink id={`collab.${topic}.related`} class="text-link" />}
-            </div>
-          </details>
-        ))}
-      </div>
-    </section>
-
-    <section id={anchor("nav.speaking")} aria-labelledby="home-stage" class="space-y-5 border-t border-border/60 py-12">
-      <h2 id="home-stage" class="font-display text-2xl font-medium md:text-3xl"><HomeCopy id="speaking.title" /></h2>
-      <div class="grid gap-4 md:grid-cols-3">
-        {appearances.map((event, index) => (
-          <article class="site-card space-y-3 !p-3">
-            <div class="overflow-hidden rounded-md" data-home-alt={`speaking.${event}.alt`}>
-              <AppearancePhoto photo={{ ...eventFeatures[index].photo,
-                altZh: homeLocalized(`speaking.${event}.alt`).zh,
-                alt: homeLocalized(`speaking.${event}.alt`).en }} />
-            </div>
-            <div class="space-y-1 px-2 pb-2">
-              <h3 class="font-display text-lg font-medium">
-                <HomeLink id={`speaking.${event}.link`} class="text-link"><HomeCopy id={`speaking.${event}.title`} /></HomeLink>
-              </h3>
-              <p class="text-sm text-muted-foreground"><HomeCopy id={`speaking.${event}.summary`} /></p>
-            </div>
-          </article>
-        ))}
-      </div>
-      <ul class="divide-y divide-border/60 border-y border-border/60">
-        {formats.map((format) => (
-          <li class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
-            <span class="font-medium"><HomeCopy id={`speaking.format.${format}.title`} /></span>
-            <span class="text-sm text-muted-foreground"><HomeCopy id={`speaking.format.${format}.duration`} /></span>
-          </li>
-        ))}
-      </ul>
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
-        <HomeAction id="speaking.invite" class="button-primary" />
-        <HomeLink id="speaking.more" class="text-link" />
-        <HomeLink id="speaking.kitZh" class="text-link" download />
-        <HomeLink id="speaking.kitEn" class="text-link" download />
-      </div>
-    </section>
-
-    <section id={anchor("nav.writing")} aria-labelledby="home-writing" class="space-y-5 border-t border-border/60 py-12">
-      <h2 id="home-writing" class="font-display text-2xl font-medium md:text-3xl"><HomeCopy id="writing.title" /></h2>
-      <div data-l="en" class="text-sm text-muted-foreground"><HomeCopy id="writing.languageNote" /></div>
-      <ul class="divide-y divide-border/60 border-y border-border/60">
-        {posts.map((post) => (
-          <li>
-            <HomeLink id={`writing.${post}.link`} class="group block space-y-1 py-4">
-              <h3 class="font-display text-lg font-medium group-hover:text-primary"><HomeCopy id={`writing.${post}.title`} /></h3>
-              <p class="text-sm text-muted-foreground"><HomeCopy id={`writing.${post}.category`} /></p>
-            </HomeLink>
-          </li>
-        ))}
-      </ul>
-      <HomeLink id="writing.more" class="text-link" />
-    </section>
-
-    <section id={anchor("nav.about")} aria-labelledby="home-about" class="space-y-5 border-t border-border/60 py-12">
-      <h2 id="home-about" class="font-display text-2xl font-medium md:text-3xl"><HomeCopy id="about.title" /></h2>
-      <div class="space-y-1 text-sm italic text-muted-foreground">
-        <p lang="zh-TW"><HomeCopy id="about.mottoZh" /></p>
-        <p lang="en"><HomeCopy id="about.mottoEn" /></p>
-      </div>
-      <div class="max-w-2xl space-y-3 leading-relaxed">
-        <p><HomeCopy id="about.story" /></p>
-        <p><HomeCopy id="about.roles" /></p>
-        <p><HomeCopy id="about.personal" /></p>
-      </div>
-      <div class="flex flex-wrap gap-x-5 gap-y-2">
-        <HomeLink id="about.more" class="text-link" />
-        <HomeLink id="about.travel" class="text-link" />
-      </div>
-    </section>
-
-    <section id="contact" aria-labelledby="home-contact" class="space-y-5 border-t border-border/60 pt-12">
-      <h2 id="home-contact" class="font-display text-2xl font-medium md:text-3xl"><HomeCopy id="contact.title" /></h2>
-      <p class="max-w-2xl leading-relaxed text-muted-foreground"><HomeCopy id="contact.intro" /></p>
+    <section id="intro" class="band space-y-4" aria-labelledby="referral-title">
+      <h2 id="referral-title"><HomeCopy id="referral.title" /></h2>
+      <p class="max-w-2xl"><HomeCopy id="referral.body" /></p>
       <div class="flex flex-wrap gap-3">
-        <HomeAction id="contact.invite" class="button-primary" />
-        <HomeLink id="contact.linkedin" class="button-secondary" />
-        <MailLink class="button-secondary" subject={contactSubjects.partnership} label={v3Copy["contact.email"]}>
-          <LockedCopy id="contact.email" />
-        </MailLink>
+        <HomeAction id="referral.copyZh" />
+        <HomeAction id="referral.copyEn" />
+        <HomeAction id="referral.copyUrl" />
       </div>
-      <div class="space-y-3">
-        <h3 class="font-display text-xl font-medium"><HomeCopy id="referral.title" /></h3>
-        <p class="max-w-2xl leading-relaxed"><HomeCopy id="referral.body" /></p>
-        <div class="flex flex-wrap gap-3">
-          <HomeAction id="referral.copyZh" />
-          <HomeAction id="referral.copyEn" />
-          <HomeAction id="referral.copyUrl" />
-        </div>
-        <p id="referral-copied" role="status" class="text-sm text-muted-foreground" hidden><HomeCopy id="feedback.copied" /></p>
+      <p id="referral-copied" role="status" class="text-sm text-muted-foreground" hidden><HomeCopy id="feedback.copied" /></p>
+      <div class="flex flex-wrap gap-x-5 gap-y-2 pt-2 text-sm">
+        <a class="text-link" href={`mailto:${profile.email}`}>{profile.email}</a>
+        <HomeLink id="contact.linkedin" class="text-link" />
       </div>
     </section>
   </main>
   <Footer />
   <HomeInquiry />
 </BaseLayout>
+
+<style>
+  .band { @apply border-t border-border py-8 md:py-10; }
+  .heading { @apply mb-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-2; }
+  h2 { @apply font-display text-2xl font-medium md:text-3xl; }
+  summary::-webkit-details-marker { display: none; }
+  details[open] summary { @apply text-primary; }
+  details[open] svg { transform: rotate(180deg); }
+</style>
+<script>
+  function revealTopic() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement && target.closest("#collab")) {
+      target.open = true;
+      target.scrollIntoView();
+    }
+  }
+  revealTopic();
+  window.addEventListener("hashchange", revealTopic);
+</script>

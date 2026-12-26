@@ -53,5 +53,5 @@ export const navItems: readonly { path: string; id: CopyId }[] = [
   { path: "/blog/", id: "nav.writing" },
   { path: "/speaker/", id: "nav.speaking" },
   { path: "/about/", id: "nav.about" },
-  { path: "/#contact", id: "nav.contact" },
+  { path: "/#collab", id: "nav.contact" },
 ];
