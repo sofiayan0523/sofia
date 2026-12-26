@@ -101,7 +101,7 @@ export const v3Copy = {
   "numbers.photo.article": {"zh": "查看原始遊記", "en": "Read the original travel notes"},
   "numbers.photo.verify": {"zh": "查看照片登錄紀錄", "en": "Open the photo’s registration record"},
   "numbers.evidence.heading": {"zh": "從 Capture 上市到新聞影像溯源", "en": "From the Capture launch to provenance for news images"},
-  "numbers.evidence.body": {"zh": "Capture 的上市公告從創作者如何拍攝、登錄與分享作品談起。到了 2024 台灣大選紀錄專案，Numbers 團隊和媒體夥伴把重點放在讀者收到影像後能查到什麼。專案網站展示帶有來源資訊的新聞與公民影像。", "en": "The Capture launch introduced how creators could take, register, and share their work. In the Taiwan 2024 election project, the Numbers team and its media partners focused on what readers could check after receiving an image. The project site shows news and citizen images with provenance records."},
+  "numbers.evidence.body": {"zh": "Capture 的上市公告從創作者如何拍攝、登錄與分享作品談起。\n到了 2024 台灣大選紀錄專案，Numbers 團隊和媒體夥伴把新聞與公民影像的來源資訊放在專案網站上，讓讀者自己查。", "en": "The Capture launch introduced how creators could take, register, and share their work. In the Taiwan 2024 election project, the Numbers team and its media partners focused on what readers could check after receiving an image. The project site shows news and citizen images with provenance records."},
   "numbers.evidence.launch": {"zh": "查看 Capture 上市公告", "en": "Read the Capture launch announcement"},
   "numbers.evidence.project": {"zh": "查看 Taiwan 2024 專案", "en": "Explore the Taiwan 2024 project"},
   "omni.evidence.link": {"zh": "查看 Omni Care 的公開服務流程", "en": "See how Omni Care works"},

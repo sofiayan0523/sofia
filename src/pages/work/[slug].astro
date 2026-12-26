@@ -98,7 +98,7 @@ const links = {
       </section>
       <section class="space-y-3 border-t border-border pt-5">
         <h2 class="font-display text-xl font-medium"><LockedCopy id="case.s2" /></h2>
-        <p><Localized {...item.body[1].copy} /></p>
+        <p class="whitespace-pre-line"><Localized {...item.body[1].copy} /></p>
       </section>
       <section class="space-y-4 border-t border-border pt-5">
         <h2 class="font-display text-xl font-medium"><LockedCopy id="case.s3" /></h2>
@@ -107,7 +107,7 @@ const links = {
             {([1, 2, 3, 4] as const).map(n => <li><LockedCopy id={`contribution.${n}`} /></li>)}
           </ul>
         )}
-        <p><Localized {...item.body[2].copy} /></p>
+        <p class="whitespace-pre-line"><Localized {...item.body[2].copy} /></p>
         <p><Localized {...item.body[3].copy} /></p>
         {item.id === "omni" && (
           <div id="service-design" class="site-card space-y-3">
@@ -147,7 +147,7 @@ const links = {
         {item.id === "numbers" && (
           <div class="site-card space-y-3">
             <h3 class="font-display text-lg font-medium"><LockedCopy id="numbers.evidence.heading" /></h3>
-            <p><LockedCopy id="numbers.evidence.body" /></p>
+            <p class="whitespace-pre-line"><LockedCopy id="numbers.evidence.body" /></p>
             <ul class="space-y-2">
               <li><SiteLink href={captureLaunch} class="text-link">
                 <LockedCopy id="numbers.evidence.launch" /><span aria-hidden="true"> ↗</span>

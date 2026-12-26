@@ -37,7 +37,7 @@ const isActive = (path: string) => {
           <a href={linkHref(item)} aria-current={active ? "page" : undefined}
             class:list={[
               "rounded-md px-1 py-2.5 text-center transition-colors sm:px-3 md:py-2",
-              item.id === "nav.contact" ? "font-semibold text-primary hover:underline md:bg-primary md:text-primary-foreground"
+              item.id === "nav.contact" ? "font-medium text-primary hover:underline"
                 : active ? "font-medium text-foreground underline underline-offset-4" : "text-foreground/80 hover:text-primary",
             ]}>
             <LockedCopy id={item.id} />

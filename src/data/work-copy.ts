@@ -42,7 +42,7 @@ export const caseCopies = {
           en: "The challenge"
         },
         copy: {
-          zh: "一家公司每天都要在試算表和通訊軟體之間核對資料。它知道這件事很花時間，卻還不知道要改流程、串接系統，還是導入 AI。這時候，一張完整系統的報價單很難幫它做決定。",
+          zh: "假設一個團隊每天都要對照試算表和通訊軟體裡的訊息，大家都知道很花時間，該改流程、把系統串起來，還是試試 AI？\n這時候，光看一張完整系統的報價單，很難做決定。",
           en: "Imagine a team checking spreadsheets against messages every day. They know it takes too long. Should they change the process, connect their systems, or bring in AI? A quote for a complete system leaves that question unanswered."
         }
       },
@@ -52,7 +52,7 @@ export const caseCopies = {
           en: "My decision"
         },
         copy: {
-          zh: "我和團隊把第一步設計成可以單獨進行的需求診斷。先釐清資料從哪裡來、誰負責判斷、出錯怎麼處理。客戶可以在投入開發費用前，先決定這件事值不值得做。",
+          zh: "我和團隊把需求診斷獨立出來，先和客戶弄清楚資料從哪裡來、誰負責判斷、出錯時怎麼處理，再由客戶決定值不值得花錢開發。",
           en: "We made an initial assessment available on its own. I worked with the team to clarify where the data comes from, who makes decisions, and how errors are handled. That gives the client a way to decide whether the work is worth funding."
         }
       },
@@ -128,7 +128,7 @@ export const caseCopies = {
           en: "My decision"
         },
         copy: {
-          zh: "我把合作信拆成起草、審核和寄送。Jordan 可以起草第一封信和後續追蹤信。我逐封檢查收件人、內容和承諾，再決定是否寄出。",
+          zh: "第一封合作信和後續的追蹤信都可以交給 Jordan 起草。\n我會逐封確認信要寄給誰、寫了什麼、答應了對方哪些事，再決定要不要寄出。",
           en: "I split outreach into drafting, review, and sending. Jordan could prepare the first email and follow-ups. I checked the recipient, the wording, and any commitments before deciding whether to send each message."
         }
       },
@@ -194,7 +194,7 @@ export const caseCopies = {
           en: "The challenge"
         },
         copy: {
-          zh: "「內容溯源」很難只靠一個名詞說明。對拍攝者來說，問題是如何保留自己的創作紀錄。對編輯來說，問題是收到照片以後能查到什麼。",
+          zh: "同樣一張照片，拍攝的人想知道怎麼留下自己的創作紀錄，編輯在意的則是收到照片之後，還能查到哪些資訊。",
           en: "The term “content provenance” means little on its own. A photographer wants a record of their work. An editor wants to know what they can check when a photo arrives."
         }
       },

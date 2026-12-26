@@ -1,21 +1,23 @@
 {
   "fields": {
     "meta.title": {
-      "zh": "Sofia Yan 嚴世紀｜創業、商業策略與企業培訓",
-      "en": "Sofia Yan | Startup Co-founder & Business Strategist"
+      "zh": "Sofia Yan 嚴世紀｜創業、AI 與旅行筆記",
+      "en": "Sofia Yan | Notes on startups, AI and travel"
     },
     "meta.description": {
-      "zh": "我是 Sofia Yan 嚴世紀。從華語教學走進科技新創，現在與團隊一起經營 Omni AI 和 Numbers Protocol。看看我做過的事，或聊聊企業內訓、策略顧問與演講合作。",
-      "en": "I’m Sofia Yan, a former Mandarin teacher and co-founder of Omni AI and Numbers Protocol. Explore my work or get in touch about workshops, advisory projects and talks."
+      "zh": "我是嚴世紀，以前教中文，現在和團隊一起經營 Omni AI 與 Numbers Protocol，這裡寫工作，也寫旅行。",
+      "en": "I’m Sofia Yan, a former Mandarin teacher and co-founder of Omni AI and Numbers Protocol. I write about my work and my travels."
     },
     "meta.og:type": {
       "both": "website"
     },
     "meta.og:title": {
-      "both": "Sofia Yan 嚴世紀 ｜ Business Strategy, Technology & Education"
+      "zh": "Sofia Yan 嚴世紀｜創業、AI 與旅行筆記",
+      "en": "Sofia Yan | Notes on startups, AI and travel"
     },
     "meta.og:description": {
-      "both": "把複雜的事講得讓人聽懂，讓有趣的點子真的發生。作品、文章、企業內訓與合作邀約。"
+      "zh": "我喜歡把複雜的事講得讓人聽懂，也喜歡讓有趣的點子成真。",
+      "en": "I like making complicated things easier to understand and finding ways to turn interesting ideas into something real."
     },
     "meta.og:image": {
       "both": "https://sofiayan.cc/images/profile/sofia.png"
@@ -23,22 +25,26 @@
     "meta.og:url": {
       "both": "https://sofiayan.cc/"
     },
-    "nav.collab": {
-      "zh": "找我合作",
-      "en": "Work with me",
-      "href": "#collab"
-    },
     "hero.title": {
       "both": "Hi, I’m Sofia."
     },
     "hero.body1": {
-      "zh": "我以前教中文，現在是 Omni AI 和 Numbers Protocol 的共同創辦人。團隊說「我們想用 AI」時，我會先請他們帶我走一遍平常的工作流程。",
-      "en": "I used to teach Mandarin. Today I’m a co-founder of Omni AI and Numbers Protocol. When a team says, “We want to use AI,” I ask them to walk me through a typical day at work."
+      "zh": "我以前教中文，現在是 Omni AI 和 Numbers Protocol 的共同創辦人。",
+      "en": "I used to teach Mandarin and now I’m a co-founder of Omni AI and Numbers Protocol."
+    },
+    "hero.body2": {
+      "zh": "我喜歡把複雜的事講得讓人聽懂，也喜歡讓有趣的點子成真。",
+      "en": "I like making complicated things easier to understand and finding ways to turn interesting ideas into something real."
     },
     "hero.work": {
       "zh": "看我做過的事",
       "en": "Explore my work",
       "href": "#work"
+    },
+    "hero.writing": {
+      "zh": "讀我的文章",
+      "en": "Read my writing",
+      "href": "#writing"
     },
     "work.title": {
       "zh": "我做過的事",
@@ -81,8 +87,8 @@
       "en": "Workshops & training"
     },
     "collab.training.body": {
-      "zh": "帶一件團隊每天都在做的工作來上課。我們一起試做 AI 助理，練習交代任務、辨認錯誤，最後留下一份同事也能接手的操作流程。",
-      "en": "Bring a recurring task. We’ll build a small AI assistant, test what happens when it makes a mistake and document the process so another teammate can take over."
+      "zh": "帶一件團隊每天都在做的事來，我們一起試著交給 AI，看看哪裡容易出錯、怎麼檢查，再把做法整理給同事。",
+      "en": "Bring an everyday task and we’ll try it with AI, check where things go wrong and write up the process for your teammates."
     },
     "collab.training.invite": {
       "zh": "討論培訓需求",
@@ -99,8 +105,8 @@
       "en": "Business & AI advisory"
     },
     "collab.advisory.body": {
-      "zh": "有了技術，第一批客戶在哪裡？想導入 AI，該從哪一個部門開始？透過一次主管討論或短期顧問合作，釐清要驗證的假設、試做範圍和決策標準。",
-      "en": "Who might buy your first product? Which team should try AI first? In a focused session or a short engagement, we’ll define the assumptions, scope and criteria for your next decision."
+      "zh": "有了技術，第一批客戶在哪裡？想試試 AI，從哪件工作開始？\n我們可以和主管一起聊聊，把最想弄清楚的問題挑出來，想想怎麼小規模試一次。",
+      "en": "Who might be your first customers? Where could your team try AI?\nWe can sit down with your team leads, pick one question and find a small way to test an idea."
     },
     "collab.advisory.invite": {
       "zh": "討論顧問合作",
@@ -117,8 +123,8 @@
       "en": "Speaking & media"
     },
     "collab.speaking.body": {
-      "zh": "我喜歡和不同背景的聽眾聊科技創業、跨國市場、AI 協作和數位信任。可以用中文或英文分享，也歡迎座談主持和 Podcast 邀約。",
-      "en": "I speak in Mandarin and English about startups, international growth, working with AI and digital trust. I also enjoy moderating panels and joining podcasts."
+      "zh": "我喜歡和不同背景的人聊科技創業、跨國市場、AI 協作和數位信任，也會主持座談、上 Podcast，中文或英文都可以。",
+      "en": "I give talks, moderate panels and join podcasts in Mandarin or English to discuss startups, international growth, working with AI and digital trust."
     },
     "collab.speaking.invite": {
       "zh": "邀請演講",
@@ -135,8 +141,8 @@
       "en": "Something else?"
     },
     "collab.other.body": {
-      "zh": "我也對旅行、教育、動物和生活空間充滿好奇。如果你正打算做一件有趣的事，覺得我們也許可以一起玩玩看，歡迎告訴我。",
-      "en": "Travel, learning, animals and the spaces we live in all make me curious. If you have a project you think we’d enjoy working on together, I’d love to hear about it."
+      "zh": "旅行、教育、動物，還有我們住的地方，都是我好奇的事。\n如果你有個點子，覺得我們也許可以一起玩玩看，歡迎寫信給我。",
+      "en": "I’m curious about travel, education, animals and the places we live.\nIf you have an idea we might enjoy exploring together, I’d love to hear about it."
     },
     "collab.other.invite": {
       "zh": "分享你的點子",
@@ -224,8 +230,8 @@
       "en": "Introducing Sofia"
     },
     "referral.body": {
-      "zh": "Sofia Yan 嚴世紀是 Omni AI 與 Numbers Protocol 共同創辦人。她擅長把技術講得讓人聽懂，陪團隊從日常工作中找出值得嘗試的 AI 應用。歡迎找她聊企業內訓、商業策略和演講合作。",
-      "en": "Sofia Yan co-founded Omni AI and Numbers Protocol. She helps teams understand new technology and find practical ways to use AI in their everyday work. She welcomes invitations for workshops, business advisory projects and talks."
+      "zh": "嚴世紀（Sofia Yan）以前教中文，現在是 Omni AI 和 Numbers Protocol 的共同創辦人。\n她喜歡把複雜的事講得讓人聽懂，平常寫創業、團隊怎麼用 AI，也寫一個人旅行的見聞。",
+      "en": "Sofia Yan taught Mandarin before co-founding Omni AI and Numbers Protocol.\nShe enjoys making complicated ideas easier to understand and writes about startups, working with AI and travelling solo."
     },
     "referral.copyZh": {
       "zh": "複製中文介紹",
@@ -243,10 +249,10 @@
       "copy": "url"
     },
     "referral.clipboard.zh": {
-      "both": "Sofia Yan 嚴世紀是 Omni AI 與 Numbers Protocol 共同創辦人。她擅長把技術講得讓人聽懂，陪團隊從日常工作中找出值得嘗試的 AI 應用。歡迎找她聊企業內訓、商業策略和演講合作。\nhttps://sofiayan.cc/"
+      "both": "嚴世紀（Sofia Yan）以前教中文，現在是 Omni AI 和 Numbers Protocol 的共同創辦人。\n她喜歡把複雜的事講得讓人聽懂，平常寫創業、團隊怎麼用 AI，也寫一個人旅行的見聞。\nhttps://sofiayan.cc/"
     },
     "referral.clipboard.en": {
-      "both": "Sofia Yan co-founded Omni AI and Numbers Protocol. She helps teams understand new technology and find practical ways to use AI in their everyday work. She welcomes invitations for workshops, business advisory projects and talks.\nhttps://sofiayan.cc/"
+      "both": "Sofia Yan taught Mandarin before co-founding Omni AI and Numbers Protocol.\nShe enjoys making complicated ideas easier to understand and writes about startups, working with AI and travelling solo.\nhttps://sofiayan.cc/"
     },
     "referral.clipboard.url": {
       "both": "https://sofiayan.cc/"
@@ -292,7 +298,7 @@
       "href": "https://tw.linkedin.com/in/sofia-yan-b6318a31"
     },
     "inquiry.note": {
-      "zh": "這個頁面不會儲存或寄出邀約。若郵件程式沒有開啟，請複製邀約寄到下方信箱。",
+      "zh": "這個頁面不會儲存或寄出邀約。\n若郵件程式沒有開啟，可以複製邀約寄到下方信箱。",
       "en": "This page won’t save or send your invitation. If your mail app doesn’t open, copy your message and email it to the address below."
     },
     "inquiry.close.aria": {

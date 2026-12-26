@@ -2,6 +2,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+import LockedCopy from "@/components/LockedCopy.astro";
 import HomeCopy from "@/components/HomeCopy.astro";
 import HomeLink from "@/components/HomeLink.astro";
 import HomeAction from "@/components/HomeAction.astro";
@@ -42,12 +43,36 @@ const sections = [
         <CaptureEye nid="bafybeigro6ao7gyxcjzfyvgicmmdl56iyuj2vbfdswbu4aicytv4efreo4" src={sitePath("/images/profile/sofia.png")}
           alt="Sofia 與 Zaza、Piepie 的插畫" altEn="Illustration of Sofia with Zaza and Piepie" imgClass="aspect-square w-full object-cover" />
       </div>
-      <p class="col-span-full max-w-2xl text-pretty leading-relaxed md:col-span-1 md:text-balance md:text-lg"><HomeCopy id="hero.body1" /></p>
-      <div class="col-span-full flex flex-wrap items-center gap-x-5 gap-y-2 md:col-span-1">
-        <HomeLink id="nav.collab" class="button-primary" />
-        <HomeLink id="hero.work" class="text-link"><HomeCopy id="hero.work" /> ↓</HomeLink>
+      <div class="col-span-full space-y-3 md:col-span-1">
+        <p class="font-display text-xl font-medium text-primary md:text-2xl"><LockedCopy id="hero.tag" /></p>
+        <div class="max-w-2xl space-y-1 text-pretty leading-relaxed md:text-lg">
+          <p class="text-balance"><HomeCopy id="hero.body1" /></p>
+          <p><HomeCopy id="hero.body2" wrapPhrases /></p>
+        </div>
+      </div>
+      <div class="col-span-full flex flex-wrap items-center gap-x-6 gap-y-2 md:col-span-1">
+        {(["hero.work", "hero.writing"] as const).map(id => (
+          <HomeLink {id} class="text-link py-2"><HomeCopy {id} /> <span aria-hidden="true">↓</span></HomeLink>
+        ))}
       </div>
     </section>
+
+    {sections.map(({ id, rows }) => (
+      <section {id} aria-labelledby={`home-${id}`} class="band">
+        <div class="heading">
+          <h2 id={`home-${id}`}><HomeCopy id={`${id}.title`} /></h2>
+          <HomeLink id={`${id}.more`} class="text-link text-sm"><HomeCopy id={`${id}.more`} /> →</HomeLink>
+        </div>
+        {id === "writing" && <p class="mb-3 text-sm text-muted-foreground" data-l="en"><HomeCopy id="writing.languageNote" /></p>}
+        {rows.map(row => (
+          <HomeLink id={row.link} class="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 border-t border-border py-4 hover:text-primary md:grid-cols-[11rem_1fr_auto]">
+            <span class="text-sm text-muted-foreground"><HomeCopy id={row.label} /></span>
+            <span class="col-start-1 text-balance font-medium md:col-start-2 md:text-lg"><HomeCopy id={row.text} wrapPhrases /></span>
+            <span aria-hidden="true" class="col-start-2 row-span-2 row-start-1 text-primary md:col-start-3 md:row-span-1">→</span>
+          </HomeLink>
+        ))}
+      </section>
+    ))}
 
     <section id="collab" aria-labelledby="home-collab" class="band relative">
       <span id="contact" class="absolute top-0"></span>
@@ -65,7 +90,7 @@ const sections = [
                   <path d="m4 7 6 6 6-6" stroke="currentColor" stroke-width="1.5" />
                 </svg>
               </summary>
-              <p class="leading-relaxed"><HomeCopy id={`collab.${topic}.body`} /></p>
+              <p class="text-pretty leading-relaxed"><HomeCopy id={`collab.${topic}.body`} /></p>
               <div class="my-4 flex flex-wrap items-center gap-4">
                 <HomeAction id={`collab.${topic}.invite`} class="button-primary" />
                 {topic !== "other" && <HomeLink id={`collab.${topic}.related`} class="text-link" />}
@@ -85,26 +110,9 @@ const sections = [
       </div>
     </section>
 
-    {sections.map(({ id, rows }) => (
-      <section {id} aria-labelledby={`home-${id}`} class="band">
-        <div class="heading">
-          <h2 id={`home-${id}`}><HomeCopy id={`${id}.title`} /></h2>
-          <HomeLink id={`${id}.more`} class="text-link text-sm"><HomeCopy id={`${id}.more`} /> →</HomeLink>
-        </div>
-        {id === "writing" && <p class="mb-3 text-sm text-muted-foreground" data-l="en"><HomeCopy id="writing.languageNote" /></p>}
-        {rows.map(row => (
-          <HomeLink id={row.link} class="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 border-t border-border py-4 hover:text-primary md:grid-cols-[11rem_1fr_auto]">
-            <span class="text-sm text-muted-foreground"><HomeCopy id={row.label} /></span>
-            <span class="col-start-1 text-balance font-medium md:col-start-2 md:text-lg"><HomeCopy id={row.text} /></span>
-            <span aria-hidden="true" class="col-start-2 row-span-2 row-start-1 text-primary md:col-start-3 md:row-span-1">→</span>
-          </HomeLink>
-        ))}
-      </section>
-    ))}
-
     <section id="intro" class="band space-y-4" aria-labelledby="referral-title">
       <h2 id="referral-title"><HomeCopy id="referral.title" /></h2>
-      <p class="max-w-2xl"><HomeCopy id="referral.body" /></p>
+      <p class="max-w-2xl text-pretty leading-relaxed"><HomeCopy id="referral.body" /></p>
       <div class="flex flex-wrap gap-3">
         <HomeAction id="referral.copyZh" />
         <HomeAction id="referral.copyEn" />
