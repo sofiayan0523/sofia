@@ -52,10 +52,14 @@ import { homeText, inquiryTopics } from "@/data/home-copy";
 
 <style>
   dialog {
+    color: hsl(var(--card-foreground));
     width: min(calc(100% - 2rem), 36rem);
     max-height: calc(100dvh - 2rem);
     margin: auto;
     overflow-y: auto;
+  }
+  :global(.dark) dialog {
+    color-scheme: dark;
   }
   dialog:modal {
     overscroll-behavior: contain;
