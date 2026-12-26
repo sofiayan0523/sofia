@@ -9,7 +9,11 @@ function readInitialLang(): Lang {
   return document.documentElement.lang === "en" ? "en" : "zh";
 }
 
-export default function LanguageSwitcher() {
+interface Props {
+  labels?: { zh: string; en: string; zhName: string; enName: string; separator: string };
+}
+
+export default function LanguageSwitcher({ labels }: Props) {
   const [lang, setLang] = useState<Lang>("zh");
   const [open, setOpen] = useState(false);
   const [hydrated, setHydrated] = useState(false);
@@ -61,6 +65,8 @@ export default function LanguageSwitcher() {
         aria-label={lang === "en" ? "Change language" : "切換語言"}
         aria-haspopup="menu"
         aria-expanded={open}
+        title={labels && [labels.zh, labels.en].join(labels.separator)}
+        data-home-separator={labels?.separator}
         onClick={() => setOpen((v) => !v)}
         className="inline-flex items-center justify-center h-9 w-9 rounded-md hover:bg-secondary transition-colors text-muted-foreground hover:text-foreground"
       >
@@ -89,22 +95,26 @@ export default function LanguageSwitcher() {
           <button
             type="button"
             role="menuitem"
+            aria-label={labels?.zhName}
+            data-home-copy={labels ? "nav.zh" : undefined}
             onClick={() => choose("zh")}
             className={`w-full text-left px-4 py-2 text-sm transition-colors hover:bg-secondary ${
               lang === "zh" ? "bg-secondary font-medium" : ""
             }`}
           >
-            繁體中文
+            {labels?.zh ?? "繁體中文"}
           </button>
           <button
             type="button"
             role="menuitem"
+            aria-label={labels?.enName}
+            data-home-copy={labels ? "nav.en" : undefined}
             onClick={() => choose("en")}
             className={`w-full text-left px-4 py-2 text-sm transition-colors hover:bg-secondary ${
               lang === "en" ? "bg-secondary font-medium" : ""
             }`}
           >
-            English
+            {labels?.en ?? "English"}
           </button>
         </div>
       )}

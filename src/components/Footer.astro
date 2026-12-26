@@ -2,6 +2,8 @@
 import T from "@/components/T.astro";
 import LockedCopy from "./LockedCopy.astro";
 import SiteLink from "./SiteLink.astro";
+import HomeCopy from "./HomeCopy.astro";
+import HomeLink from "./HomeLink.astro";
 import { navItems, profile, sitePath } from "@/data/site";
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
@@ -66,10 +68,13 @@ const externalLinks = [
       </div>
     </div>
 
-    <div
-      class="mt-12 pt-6 border-t border-border/50 text-center text-muted-foreground text-xs"
-    >
-      <T k="footer.copyright" vars={{ year }} />
+    <div class="mt-12 pt-6 border-t border-border/50 text-center text-muted-foreground text-xs">
+      {isHome ? (
+        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+          <HomeCopy id="footer.credit" />
+          <HomeLink id="footer.top" class="text-link" />
+        </div>
+      ) : <T k="footer.copyright" vars={{ year }} />}
     </div>
   </div>
 </footer>

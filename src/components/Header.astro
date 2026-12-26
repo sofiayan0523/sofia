@@ -1,8 +1,10 @@
 ---
 import LockedCopy from "@/components/LockedCopy.astro";
+import HomeCopy from "@/components/HomeCopy.astro";
 import ThemeToggle from "@/components/ThemeToggle.tsx";
 import LanguageSwitcher from "@/components/LanguageSwitcher.tsx";
 import { navItems, sitePath } from "@/data/site";
+import { homeHref, homeText } from "@/data/home-copy";
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 
@@ -12,6 +14,22 @@ const basePrefix = baseUrl.replace(/\/$/, "");
 const stripBase = (p: string) =>
   basePrefix && p.startsWith(basePrefix) ? p.slice(basePrefix.length) || "/" : p;
 const here = stripBase(currentPath);
+const isHome = here === "/";
+const collab = { id: "nav.collab", path: `/${homeHref("nav.collab")}` } as const;
+const links = [...navItems.slice(0, -1), collab, ...navItems.slice(-1)];
+const homeNavLabels = {
+  "nav.work": "nav.work", "nav.writing": "nav.writing",
+  "nav.speaking": "nav.speaking", "nav.about": "nav.about",
+} as const;
+const homeLabel = (id: typeof links[number]["id"]) => id === collab.id
+  ? id : isHome ? homeNavLabels[id as keyof typeof homeNavLabels] : undefined;
+const linkHref = (item: typeof links[number]) => isHome && item.id === collab.id ? homeHref("nav.collab") : sitePath(item.path);
+const homeLanguageLabels = isHome ? {
+  zh: homeText("nav.zh", "zh")!, en: homeText("nav.en", "en")!,
+  zhName: homeText("nav.zh.aria", "zh")!, enName: homeText("nav.en.aria", "en")!,
+  separator: homeText("nav.separator", "zh")!,
+} : undefined;
+const menuLabel = isHome ? homeText("nav.menu.aria", "zh") : undefined;
 
 const isActive = (path: string) => {
   if (path.includes("#")) return false;
@@ -25,22 +43,25 @@ const isActive = (path: string) => {
   class="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50"
 >
   <div class="container max-w-6xl mx-auto px-6 h-16 gap-3 flex items-center justify-between">
-        <a
-      href={baseUrl}
+    <a
+      href={isHome ? homeHref("nav.brand") : baseUrl}
+      data-home-link={isHome ? "nav.brand" : undefined}
       class="font-display text-xl font-medium tracking-tight hover:opacity-70 transition-opacity"
     >
-      <LockedCopy id="nav.brand" />
+      {isHome ? <HomeCopy id="nav.brand" /> : <LockedCopy id="nav.brand" />}
     </a>
 
     <!-- Desktop nav -->
     <div class="hidden lg:flex items-center gap-3 text-sm">
       <nav class="flex items-center gap-1">
         {
-          navItems.map((item) => {
+          links.map((item) => {
             const active = isActive(item.path);
+            const label = homeLabel(item.id);
             return (
               <a
-                href={sitePath(item.path)}
+                href={linkHref(item)}
+                data-home-link={isHome && item.id === collab.id ? collab.id : undefined}
                 aria-current={active ? "page" : undefined}
                 class:list={[
                   "px-2 py-1.5 rounded-md transition-colors whitespace-nowrap",
@@ -48,24 +69,25 @@ const isActive = (path: string) => {
                   item.id === "nav.contact" ? "text-primary font-semibold" : active ? "text-foreground font-medium" : "text-muted-foreground",
                 ]}
               >
-                <LockedCopy id={item.id} />
+                {label ? <HomeCopy id={label} /> : item.id !== collab.id && <LockedCopy id={item.id} />}
               </a>
             );
           })
         }
       </nav>
-      <LanguageSwitcher client:load />
+      <LanguageSwitcher labels={homeLanguageLabels} client:load />
       <ThemeToggle client:load />
     </div>
 
     <!-- Mobile controls -->
     <div class="flex items-center gap-1 lg:hidden">
-      <LanguageSwitcher client:load />
+      <LanguageSwitcher labels={homeLanguageLabels} client:load />
       <ThemeToggle client:load />
       <button
         type="button"
         id="mobile-menu-btn"
-        aria-label="開啟選單"
+        aria-label={menuLabel ?? "開啟選單"}
+        data-home-menu-label={menuLabel}
         aria-controls="mobile-menu"
         aria-expanded="false"
         class="inline-flex items-center justify-center h-9 w-9 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
@@ -84,19 +106,21 @@ const isActive = (path: string) => {
   >
     <ul class="container max-w-5xl mx-auto px-6 py-2 divide-y divide-border/50">
       {
-        navItems.map((item) => {
+        links.map((item) => {
           const active = isActive(item.path);
+          const label = homeLabel(item.id);
           return (
             <li>
               <a
-                href={sitePath(item.path)}
+                href={linkHref(item)}
+                data-home-link={isHome && item.id === collab.id ? collab.id : undefined}
                 aria-current={active ? "page" : undefined}
                 class:list={[
                   item.id === "nav.contact" ? "button-primary my-2" : "flex items-center justify-between py-3.5 text-base transition-colors hover:text-foreground",
                   item.id !== "nav.contact" && (active ? "text-foreground font-medium" : "text-muted-foreground"),
                 ]}
               >
-                <LockedCopy id={item.id} />
+                {label ? <HomeCopy id={label} /> : item.id !== collab.id && <LockedCopy id={item.id} />}
                 {active && <span class="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />}
               </a>
             </li>
@@ -118,7 +142,7 @@ const isActive = (path: string) => {
     function updateLabels() {
       const en = document.documentElement.lang === "en";
       const open = btn.getAttribute("aria-expanded") === "true";
-      btn.setAttribute("aria-label", en ? (open ? "Close menu" : "Open menu") : (open ? "關閉選單" : "開啟選單"));
+      btn.setAttribute("aria-label", btn.dataset.homeMenuLabel ?? (en ? (open ? "Close menu" : "Open menu") : (open ? "關閉選單" : "開啟選單")));
       menu.setAttribute("aria-label", en ? "Mobile navigation" : "行動裝置選單");
     }
 

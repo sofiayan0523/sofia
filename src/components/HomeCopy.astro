@@ -1,0 +1,16 @@
+---
+import { homeField, type HomeCopyId } from "@/data/home-copy";
+
+interface Props {
+  id: HomeCopyId;
+}
+const { id } = Astro.props;
+const { both, zh, en } = homeField(id);
+---
+{both !== undefined ? (
+  <span data-home-copy={id} class="whitespace-pre-wrap">{both}</span>
+) : (
+  <>
+    {zh != null && <span data-home-copy={id} data-l="zh" lang="zh-TW" class="whitespace-pre-wrap">{zh}</span>}{en != null && <span data-home-copy={id} data-l="en" lang="en" class="whitespace-pre-wrap">{en}</span>}
+  </>
+)}

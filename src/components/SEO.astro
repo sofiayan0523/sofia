@@ -5,6 +5,7 @@ import { pageMeta } from "@/data/page-meta";
 interface Props {
   title?: string;
   metadata?: { title: Localized; description: Localized };
+  social?: { title: Localized; description: Localized; url?: string | null };
   description?: string;
   image?: string;
   type?: "website" | "article";
@@ -32,6 +33,7 @@ const homeUrl = `${siteOrigin}${baseUrl}`;
 const {
   title,
   metadata,
+  social,
   description: articleDescription,
   image = `${siteOrigin}${baseUrl}images/profile/sofia.png`,
   type = "website",
@@ -42,6 +44,10 @@ const {
 const page = metadata ?? (!title ? pageMeta["/"] : undefined);
 const fullTitle = page?.title.zh ?? `${title} | ${SITE_NAME}`;
 const description = page?.description.zh ?? articleDescription ?? DEFAULT_DESCRIPTION;
+const socialTitle = social?.title.zh ?? fullTitle;
+const socialTitleEn = social?.title.en ?? page?.title.en;
+const socialDescription = social?.description.zh ?? description;
+const socialDescriptionEn = social?.description.en ?? page?.description.en;
 
 // Social crawlers (Facebook / LinkedIn) require absolute og:image URLs;
 // post pages pass relative coverImage paths, so normalize here.
@@ -205,18 +211,18 @@ const faqSchema = faq && faq.length > 0
 <link rel="canonical" href={canonicalUrl} />
 {isNotFound && <meta name="robots" content="noindex" />}
 
-<meta property="og:title" content={fullTitle} data-zh={fullTitle} data-en={page?.title.en} />
-<meta property="og:description" content={description} data-zh={description} data-en={page?.description.en} />
+<meta property="og:title" content={socialTitle} data-zh={socialTitle} data-en={socialTitleEn} />
+<meta property="og:description" content={socialDescription} data-zh={socialDescription} data-en={socialDescriptionEn} />
 <meta property="og:image" content={ogImage} />
-<meta property="og:url" content={canonicalUrl} />
+<meta property="og:url" content={social?.url ?? canonicalUrl} />
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={SITE_NAME} />
 <meta property="og:locale" content="zh_TW" data-zh="zh_TW" data-en={page ? "en_US" : undefined} />
 <meta property="og:locale:alternate" content="en_US" data-zh="en_US" data-en={page ? "zh_TW" : undefined} />
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={fullTitle} data-zh={fullTitle} data-en={page?.title.en} />
-<meta name="twitter:description" content={description} data-zh={description} data-en={page?.description.en} />
+<meta name="twitter:title" content={socialTitle} data-zh={socialTitle} data-en={socialTitleEn} />
+<meta name="twitter:description" content={socialDescription} data-zh={socialDescription} data-en={socialDescriptionEn} />
 <meta name="twitter:image" content={ogImage} />
 <meta name="twitter:creator" content={TWITTER_HANDLE} />
 
