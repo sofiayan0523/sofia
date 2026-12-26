@@ -1,10 +1,8 @@
 ---
 import LockedCopy from "@/components/LockedCopy.astro";
-import HomeCopy from "@/components/HomeCopy.astro";
 import ThemeToggle from "@/components/ThemeToggle.tsx";
 import LanguageSwitcher from "@/components/LanguageSwitcher.tsx";
 import { navItems, sitePath } from "@/data/site";
-import { homeHref, homeText } from "@/data/home-copy";
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 
@@ -15,161 +13,41 @@ const stripBase = (p: string) =>
   basePrefix && p.startsWith(basePrefix) ? p.slice(basePrefix.length) || "/" : p;
 const here = stripBase(currentPath);
 const isHome = here === "/";
-const collab = { id: "nav.collab", path: `/${homeHref("nav.collab")}` } as const;
-const links = [...navItems.slice(0, -1), collab, ...navItems.slice(-1)];
-const homeNavLabels = {
-  "nav.work": "nav.work", "nav.writing": "nav.writing",
-  "nav.speaking": "nav.speaking", "nav.about": "nav.about",
-} as const;
-const homeLabel = (id: typeof links[number]["id"]) => id === collab.id
-  ? id : isHome ? homeNavLabels[id as keyof typeof homeNavLabels] : undefined;
-const linkHref = (item: typeof links[number]) => isHome && item.id === collab.id ? homeHref("nav.collab") : sitePath(item.path);
-const homeLanguageLabels = isHome ? {
-  zh: homeText("nav.zh", "zh")!, en: homeText("nav.en", "en")!,
-  zhName: homeText("nav.zh.aria", "zh")!, enName: homeText("nav.en.aria", "en")!,
-  separator: homeText("nav.separator", "zh")!,
-} : undefined;
-const menuLabel = isHome ? homeText("nav.menu.aria", "zh") : undefined;
+const links = navItems.filter(item => item.id !== "nav.speaking");
+const linkHref = (item: typeof links[number]) =>
+  isHome && item.path.startsWith("/#") ? item.path.slice(1) : sitePath(item.path);
 
 const isActive = (path: string) => {
   if (path.includes("#")) return false;
   const section = path.replace(/\/$/, "");
   return path === "/" ? here === "/" : here === section || here.startsWith(path);
 };
-
 ---
 
-<header
-  class="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50"
->
-  <div class="container max-w-6xl mx-auto px-6 h-16 gap-3 flex items-center justify-between">
-    <a
-      href={isHome ? homeHref("nav.brand") : baseUrl}
-      data-home-link={isHome ? "nav.brand" : undefined}
-      class="font-display text-xl font-medium tracking-tight hover:opacity-70 transition-opacity"
-    >
-      {isHome ? <HomeCopy id="nav.brand" /> : <LockedCopy id="nav.brand" />}
+<header class="sticky top-0 z-50 -mb-16 border-b border-border/50 bg-background/95 backdrop-blur-md">
+  <div class="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center px-4 sm:px-6 md:h-16 md:grid-cols-[1fr_auto_auto] md:gap-4">
+    <a href={isHome ? "#top" : baseUrl}
+      class="w-fit py-2 font-display text-xl font-medium tracking-tight transition-opacity hover:opacity-70">
+      <LockedCopy id="nav.brand" />
     </a>
-
-    <!-- Desktop nav -->
-    <div class="hidden lg:flex items-center gap-3 text-sm">
-      <nav class="flex items-center gap-1">
-        {
-          links.map((item) => {
-            const active = isActive(item.path);
-            const label = homeLabel(item.id);
-            return (
-              <a
-                href={linkHref(item)}
-                data-home-link={isHome && item.id === collab.id ? collab.id : undefined}
-                aria-current={active ? "page" : undefined}
-                class:list={[
-                  "px-2 py-1.5 rounded-md transition-colors whitespace-nowrap",
-                  item.id === "nav.contact" && "bg-primary !text-primary-foreground",
-                  item.id === "nav.contact" ? "text-primary font-semibold" : active ? "text-foreground font-medium" : "text-muted-foreground",
-                ]}
-              >
-                {label ? <HomeCopy id={label} /> : item.id !== collab.id && <LockedCopy id={item.id} />}
-              </a>
-            );
-          })
-        }
-      </nav>
-      <LanguageSwitcher labels={homeLanguageLabels} client:load />
+    <nav class="col-span-full row-start-2 flex items-center justify-between gap-1 pb-1 text-sm max-[360px]:text-[13px] md:col-span-1 md:col-start-2 md:row-start-1 md:pb-0">
+      {links.map(item => {
+        const active = isActive(item.path);
+        return (
+          <a href={linkHref(item)} aria-current={active ? "page" : undefined}
+            class:list={[
+              "rounded-md px-1 py-2.5 text-center transition-colors sm:px-3 md:py-2",
+              item.id === "nav.contact" ? "font-medium text-primary hover:underline"
+                : active ? "font-medium text-foreground underline underline-offset-4" : "text-foreground/80 hover:text-primary",
+            ]}>
+            <LockedCopy id={item.id} />
+          </a>
+        );
+      })}
+    </nav>
+    <div class="col-start-2 row-start-1 flex items-center gap-1 md:col-start-3">
+      <LanguageSwitcher client:load />
       <ThemeToggle client:load />
-    </div>
-
-    <!-- Mobile controls -->
-    <div class="flex items-center gap-1 lg:hidden">
-      <LanguageSwitcher labels={homeLanguageLabels} client:load />
-      <ThemeToggle client:load />
-      <button
-        type="button"
-        id="mobile-menu-btn"
-        aria-label={menuLabel ?? "開啟選單"}
-        data-home-menu-label={menuLabel}
-        aria-controls="mobile-menu"
-        aria-expanded="false"
-        class="inline-flex items-center justify-center h-9 w-9 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
-      >
-        <svg data-icon="open" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-        <svg data-icon="close" class="hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-      </button>
     </div>
   </div>
-
-  <!-- Mobile dropdown panel -->
-  <nav
-    id="mobile-menu"
-    class="hidden lg:hidden max-h-[calc(100dvh-4rem)] overflow-auto border-t border-border/50 bg-background/95 backdrop-blur-md"
-    aria-label="行動裝置選單"
-  >
-    <ul class="container max-w-5xl mx-auto px-6 py-2 divide-y divide-border/50">
-      {
-        links.map((item) => {
-          const active = isActive(item.path);
-          const label = homeLabel(item.id);
-          return (
-            <li>
-              <a
-                href={linkHref(item)}
-                data-home-link={isHome && item.id === collab.id ? collab.id : undefined}
-                aria-current={active ? "page" : undefined}
-                class:list={[
-                  item.id === "nav.contact" ? "button-primary my-2" : "flex items-center justify-between py-3.5 text-base transition-colors hover:text-foreground",
-                  item.id !== "nav.contact" && (active ? "text-foreground font-medium" : "text-muted-foreground"),
-                ]}
-              >
-                {label ? <HomeCopy id={label} /> : item.id !== collab.id && <LockedCopy id={item.id} />}
-                {active && <span class="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />}
-              </a>
-            </li>
-          );
-        })
-      }
-    </ul>
-  </nav>
 </header>
-
-<script is:inline>
-  (function () {
-    const btn = document.getElementById("mobile-menu-btn");
-    const menu = document.getElementById("mobile-menu");
-    if (!btn || !menu) return;
-    const openIcon = btn.querySelector('[data-icon="open"]');
-    const closeIcon = btn.querySelector('[data-icon="close"]');
-
-    function updateLabels() {
-      const en = document.documentElement.lang === "en";
-      const open = btn.getAttribute("aria-expanded") === "true";
-      btn.setAttribute("aria-label", btn.dataset.homeMenuLabel ?? (en ? (open ? "Close menu" : "Open menu") : (open ? "關閉選單" : "開啟選單")));
-      menu.setAttribute("aria-label", en ? "Mobile navigation" : "行動裝置選單");
-    }
-
-    updateLabels();
-    document.addEventListener("sofia:language-change", updateLabels);
-    menu.addEventListener("click", (event) => {
-      if (event.target.closest("a")) setOpen(false);
-    });
-
-    function setOpen(open) {
-      menu.classList.toggle("hidden", !open);
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-      updateLabels();
-      if (openIcon) openIcon.classList.toggle("hidden", open);
-      if (closeIcon) closeIcon.classList.toggle("hidden", !open);
-    }
-
-    btn.addEventListener("click", () => {
-      setOpen(menu.classList.contains("hidden"));
-    });
-
-    // Close on Escape
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
-        setOpen(false);
-        btn.focus();
-      }
-    });
-  })();
-</script>

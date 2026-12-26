@@ -109,7 +109,8 @@
 }
 
 @layer base {
-  html { scroll-padding-top: 5rem; }
+  html { scroll-padding-top: 6.5rem; }
+  @media (min-width: 768px) { html { scroll-padding-top: 5rem; } }
   :focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 4px; }
 }
 

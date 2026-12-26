@@ -1,22 +1,23 @@
 {
-  "source": "Sofia-Yan.html",
-  "sha256": "59dfd4bdff522259d3724ef18af49ab23ccc09b83a8c500ce70ad58229fed670",
   "fields": {
     "meta.title": {
-      "zh": "Sofia Yan 嚴世紀｜創業、商業策略與企業培訓",
-      "en": "Sofia Yan | Startup Co-founder & Business Strategist"
+      "zh": "Sofia Yan 嚴世紀｜創業、AI 與旅行筆記",
+      "en": "Sofia Yan | Notes on startups, AI and travel"
     },
     "meta.description": {
-      "both": "我是 Sofia Yan 嚴世紀。從華語教學走進科技新創，現在與團隊一起經營 Omni AI 和 Numbers Protocol。看看我做過的事，或聊聊企業內訓、策略顧問與演講合作。"
+      "zh": "我是嚴世紀，以前教中文，現在和團隊一起經營 Omni AI 與 Numbers Protocol，這裡寫工作，也寫旅行。",
+      "en": "I’m Sofia Yan, a former Mandarin teacher and co-founder of Omni AI and Numbers Protocol. I write about my work and my travels."
     },
     "meta.og:type": {
       "both": "website"
     },
     "meta.og:title": {
-      "both": "Sofia Yan 嚴世紀 ｜ Business Strategy, Technology & Education"
+      "zh": "Sofia Yan 嚴世紀｜創業、AI 與旅行筆記",
+      "en": "Sofia Yan | Notes on startups, AI and travel"
     },
     "meta.og:description": {
-      "both": "把複雜的事講得讓人聽懂，讓有趣的點子真的發生。作品、文章、企業內訓與合作邀約。"
+      "zh": "我喜歡把複雜的事講得讓人聽懂，也喜歡讓有趣的點子成真。",
+      "en": "I like making complicated things easier to understand and finding ways to turn interesting ideas into something real."
     },
     "meta.og:image": {
       "both": "https://sofiayan.cc/images/profile/sofia.png"
@@ -24,92 +25,30 @@
     "meta.og:url": {
       "both": "https://sofiayan.cc/"
     },
-    "nav.brand": {
-      "both": "Sofia Yan",
-      "href": "#top"
-    },
-    "nav.work": {
-      "both": "Work",
-      "href": "#work"
-    },
-    "nav.writing": {
-      "both": "Writing",
-      "href": "#writing"
-    },
-    "nav.speaking": {
-      "both": "Speaking",
-      "href": "#speaking"
-    },
-    "nav.about": {
-      "both": "About",
-      "href": "#about"
-    },
-    "nav.zh": {
-      "both": "中"
-    },
-    "nav.separator": {
-      "both": "/"
-    },
-    "nav.en": {
-      "both": "EN"
-    },
-    "nav.collab": {
-      "both": "Work with me",
-      "href": "#collab"
-    },
-    "nav.menu.aria": {
-      "both": "Menu"
-    },
-    "nav.zh.aria": {
-      "both": "繁體中文"
-    },
-    "nav.en.aria": {
-      "both": "English"
-    },
     "hero.title": {
       "both": "Hi, I’m Sofia."
     },
-    "hero.role": {
-      "both": "Startup Co-founder \u00a0·\u00a0 Business Strategist"
-    },
     "hero.body1": {
-      "zh": "我在科技新創工作了十多年，做過產品上市、國際市場開發，也花了不少時間研究人類和 AI 可以怎麼一起工作。",
-      "en": "I’ve spent over a decade in tech startups, launching products, exploring new markets and figuring out how people and AI can work together."
+      "zh": "我以前教中文，現在是 Omni AI 和 Numbers Protocol 的共同創辦人。",
+      "en": "I used to teach Mandarin and now I’m a co-founder of Omni AI and Numbers Protocol."
     },
     "hero.body2": {
       "zh": "我喜歡把複雜的事講得讓人聽懂，也喜歡讓有趣的點子成真。",
       "en": "I like making complicated things easier to understand and finding ways to turn interesting ideas into something real."
     },
-    "hero.companies": {
-      "zh": "目前共同經營 Omni AI 與 Numbers Protocol。",
-      "en": "Currently building Omni AI and Numbers Protocol."
-    },
-    "hero.omni": {
-      "both": "Omni AI",
-      "href": "https://omniai.one/"
-    },
-    "hero.numbers": {
-      "both": "Numbers Protocol",
-      "href": "https://numbersprotocol.io/"
-    },
     "hero.work": {
-      "zh": "看看我的作品",
+      "zh": "看我做過的事",
       "en": "Explore my work",
       "href": "#work"
     },
-    "hero.about": {
-      "zh": "關於我",
-      "en": "About me",
-      "href": "#about"
-    },
-    "hero.caption": {
-      "both": "Sofia, Zaza & Piepie"
-    },
-    "hero.alt": {
-      "both": "Sofia, Zaza & Piepie"
+    "hero.writing": {
+      "zh": "讀我的文章",
+      "en": "Read my writing",
+      "href": "#writing"
     },
     "work.title": {
-      "both": "Selected Work"
+      "zh": "我做過的事",
+      "en": "Selected work"
     },
     "work.more": {
       "zh": "全部作品",
@@ -123,11 +62,8 @@
       "both": "Omni AI"
     },
     "work.omni.summary": {
-      "zh": "當客戶說「我們想用 AI」，我會先請他帶我走一遍平常的工作流程，再一起決定值得做的第一件事。",
-      "en": "When a client asks about AI, I start with a walk through their workday. Together we pick one problem worth solving."
-    },
-    "work.omni.tag": {
-      "both": "Business Strategy · Service Design"
+      "zh": "每天都在核對同一份表格，值得用 AI 嗎？",
+      "en": "Should a team use AI to check the same spreadsheet every day?"
     },
     "work.numbers.link": {
       "href": "https://sofiayan.cc/work/numbers-protocol/"
@@ -136,47 +72,23 @@
       "both": "Numbers Protocol"
     },
     "work.numbers.summary": {
-      "zh": "一張照片從哪裡來？從產品上市、社群經營到媒體合作，我和團隊把這個問題帶進新聞現場。",
-      "en": "Where did this photo come from? I worked with our team to bring that question to newsrooms through launches, community work and partnerships."
-    },
-    "work.numbers.tag": {
-      "both": "Digital Trust · Global Growth"
+      "zh": "一張照片從哪裡來？把這個問題帶進新聞現場",
+      "en": "Where did this photo come from? Taking that question into the newsroom"
     },
     "work.method.link": {
       "href": "https://sofiayan.cc/ai-coworker-methodology/"
     },
-    "work.method.title": {
-      "both": "AI Coworker Methodology"
-    },
-    "work.method.summary": {
-      "zh": "如果明天多了一位 AI 同事，你會怎麼帶新人？我把團隊的實驗整理成五個步驟，從交代任務到驗收。",
-      "en": "How would you onboard an AI teammate? I turned our experiments into five steps for assigning, reviewing and handing off work."
-    },
-    "work.method.tag": {
-      "both": "AI Adoption · Workflow Design"
-    },
     "collab.title": {
-      "both": "Let’s work\ntogether."
-    },
-    "collab.intro": {
-      "zh": "如果你有一個還說不太清楚的點子，或是工作上一直卡住的地方，可以先從那裡聊起。",
-      "en": "Tell me about an idea you can’t quite put into words, or a part of your work that keeps getting stuck."
-    },
-    "collab.start": {
-      "zh": "和我聊聊",
-      "en": "Get in touch",
-      "invite": 0
-    },
-    "collab.training.number": {
-      "both": "01"
+      "zh": "可以找我聊什麼？",
+      "en": "How can we work together?"
     },
     "collab.training.title": {
       "zh": "企業內訓與工作坊",
       "en": "Workshops & training"
     },
     "collab.training.body": {
-      "zh": "帶一件團隊每天都在做的工作來上課。我們一起試做 AI 助理，練習交代任務、辨認錯誤，最後留下一份同事也能接手的操作流程。",
-      "en": "Bring a recurring task. We’ll build a small AI assistant, test what happens when it makes a mistake and document the process so another teammate can take over."
+      "zh": "帶一件團隊每天都在做的事來，我們一起試著交給 AI，看看哪裡容易出錯、怎麼檢查，再把做法整理給同事。",
+      "en": "Bring an everyday task and we’ll try it with AI, check where things go wrong and write up the process for your teammates."
     },
     "collab.training.invite": {
       "zh": "討論培訓需求",
@@ -184,20 +96,17 @@
       "invite": 0
     },
     "collab.training.related": {
-      "zh": "課程形式",
-      "en": "Session formats",
-      "href": "#speaking"
-    },
-    "collab.advisory.number": {
-      "both": "02"
+      "zh": "課程形式與時長",
+      "en": "Formats and duration",
+      "href": "/speaker/#formats"
     },
     "collab.advisory.title": {
       "zh": "商業策略與 AI 應用顧問",
       "en": "Business & AI advisory"
     },
     "collab.advisory.body": {
-      "zh": "有了技術，第一批客戶在哪裡？想導入 AI，該從哪一個部門開始？透過一次主管討論或短期顧問合作，釐清要驗證的假設、試做範圍和決策標準。",
-      "en": "Who might buy your first product? Which team should try AI first? In a focused session or a short engagement, we’ll define the assumptions, scope and criteria for your next decision."
+      "zh": "有了技術，第一批客戶在哪裡？想試試 AI，從哪件工作開始？\n我們可以和主管一起聊聊，把最想弄清楚的問題挑出來，想想怎麼小規模試一次。",
+      "en": "Who might be your first customers? Where could your team try AI?\nWe can sit down with your team leads, pick one question and find a small way to test an idea."
     },
     "collab.advisory.invite": {
       "zh": "討論顧問合作",
@@ -209,16 +118,13 @@
       "en": "Read the case",
       "href": "https://sofiayan.cc/work/omni-ai/"
     },
-    "collab.speaking.number": {
-      "both": "03"
-    },
     "collab.speaking.title": {
       "zh": "演講、座談與訪談",
       "en": "Speaking & media"
     },
     "collab.speaking.body": {
-      "zh": "我喜歡和不同背景的聽眾聊科技創業、跨國市場、AI 協作和數位信任。可以用中文或英文分享，也歡迎座談主持和 Podcast 邀約。",
-      "en": "I speak in Mandarin and English about startups, international growth, working with AI and digital trust. I also enjoy moderating panels and joining podcasts."
+      "zh": "我喜歡和不同背景的人聊科技創業、跨國市場、AI 協作和數位信任，也會主持座談、上 Podcast，中文或英文都可以。",
+      "en": "I give talks, moderate panels and join podcasts in Mandarin or English to discuss startups, international growth, working with AI and digital trust."
     },
     "collab.speaking.invite": {
       "zh": "邀請演講",
@@ -226,77 +132,43 @@
       "invite": 2
     },
     "collab.speaking.related": {
-      "zh": "講者資料",
-      "en": "Speaker kit",
-      "href": "#speaking"
-    },
-    "collab.other.number": {
-      "both": "04"
+      "zh": "講題與講者資料",
+      "en": "Topics and speaker bio",
+      "href": "/speaker/"
     },
     "collab.other.title": {
       "zh": "其他有趣的合作",
       "en": "Something else?"
     },
     "collab.other.body": {
-      "zh": "我也對旅行、教育、動物和生活空間充滿好奇。如果你正打算做一件有趣的事，覺得我們也許可以一起玩玩看，歡迎告訴我。",
-      "en": "Travel, learning, animals and the spaces we live in all make me curious. If you have a project you think we’d enjoy working on together, I’d love to hear about it."
+      "zh": "旅行、教育、動物，還有我們住的地方，都是我好奇的事。\n如果你有個點子，覺得我們也許可以一起玩玩看，歡迎寫信給我。",
+      "en": "I’m curious about travel, education, animals and the places we live.\nIf you have an idea we might enjoy exploring together, I’d love to hear about it."
     },
     "collab.other.invite": {
       "zh": "分享你的點子",
       "en": "Share an idea",
       "invite": 3
     },
-    "speaking.title": {
-      "both": "Speaking & Workshops"
-    },
     "speaking.more": {
       "zh": "演講與媒體紀錄",
-      "en": "Appearances",
-      "href": "https://sofiayan.cc/speaker/"
-    },
-    "speaking.startup.link": {
-      "href": "https://www.startup.taipei/index.php?action=news_detail&id=1566&typeid=1"
-    },
-    "speaking.startup.title": {
-      "both": "Startup@Taipei"
-    },
-    "speaking.startup.summary": {
-      "zh": "Code with Vibe，聊新創團隊怎麼判斷 AI 開發的風險。",
-      "en": "A practical look at the risks of building software with AI in a startup."
-    },
-    "speaking.rightscon.link": {
-      "href": "https://www.accupass.com/event/2502100606231974621450"
-    },
-    "speaking.rightscon.title": {
-      "both": "RightsCon 2025"
-    },
-    "speaking.rightscon.summary": {
-      "zh": "擔任周邊活動主持人與講者，一起討論如何查證數位內容的來源。",
-      "en": "Hosting and speaking at a side event on tracing the origins of digital content."
-    },
-    "speaking.digitimes.link": {
-      "href": "https://www.digitimes.com.tw/seminar/DForum_20200709/"
-    },
-    "speaking.digitimes.title": {
-      "both": "DIGITIMES"
-    },
-    "speaking.digitimes.summary": {
-      "zh": "把新興技術講給企業聽，從使用情境談到團隊的決策。",
-      "en": "Talking through emerging technology with business teams, from real applications to decisions."
+      "en": "Talks and interviews",
+      "href": "/speaker/"
     },
     "speaking.format.keynote.title": {
       "zh": "主題演講",
       "en": "Keynote"
     },
     "speaking.format.keynote.duration": {
-      "both": "45–90 min"
+      "zh": "45–90 分鐘",
+      "en": "45–90 min"
     },
     "speaking.format.workshop.title": {
       "zh": "實作工作坊",
       "en": "Hands-on workshop"
     },
     "speaking.format.workshop.duration": {
-      "both": "3–6 hrs"
+      "zh": "3–6 小時",
+      "en": "3–6 hrs"
     },
     "speaking.format.program.title": {
       "zh": "系列培訓",
@@ -311,32 +183,12 @@
       "en": "Executive session"
     },
     "speaking.format.executive.duration": {
-      "both": "90–120 min"
-    },
-    "speaking.invite": {
-      "zh": "演講邀約",
-      "en": "Invite me to speak",
-      "invite": 2
-    },
-    "speaking.kitZh": {
-      "both": "中文講者簡介",
-      "href": "https://sofiayan.cc/speaker/kit-zh.txt"
-    },
-    "speaking.kitEn": {
-      "both": "Speaker kit",
-      "href": "https://sofiayan.cc/speaker/kit-en.txt"
-    },
-    "speaking.startup.alt": {
-      "both": "Startup@Taipei"
-    },
-    "speaking.rightscon.alt": {
-      "both": "RightsCon 2025"
-    },
-    "speaking.digitimes.alt": {
-      "both": "DIGITIMES D Forum"
+      "zh": "90–120 分鐘",
+      "en": "90–120 min"
     },
     "writing.title": {
-      "both": "Writing"
+      "zh": "寫工作，也寫旅行",
+      "en": "Work and travel notes"
     },
     "writing.more": {
       "zh": "所有文章",
@@ -347,37 +199,19 @@
       "href": "https://sofiayan.cc/blog/zero-to-ai-native/"
     },
     "writing.aiNative.category": {
-      "both": "AI & Organization"
+      "zh": "團隊與 AI",
+      "en": "Teams and AI"
     },
     "writing.aiNative.title": {
       "zh": "我們花了兩年，才知道自己在做的事叫 AI-Native",
       "en": "Two years into using AI, we finally had a name for what we were doing"
     },
-    "writing.humanities.link": {
-      "href": "https://sofiayan.cc/blog/humanities-ai-expert/"
-    },
-    "writing.humanities.category": {
-      "both": "Education & AI"
-    },
-    "writing.humanities.title": {
-      "zh": "企業導入 AI 時，常被忽略的文組人",
-      "en": "The humanities graduates missing from the AI conversation"
-    },
-    "writing.anxiety.link": {
-      "href": "https://sofiayan.cc/blog/ai-anxiety-survival-guide/"
-    },
-    "writing.anxiety.category": {
-      "both": "Reflections"
-    },
-    "writing.anxiety.title": {
-      "zh": "關於 AI 焦慮，我後來把它當成一個提醒",
-      "en": "What my anxiety about AI keeps reminding me"
-    },
     "writing.venice.link": {
       "href": "https://sofiayan.cc/blog/2024-venice/"
     },
     "writing.venice.category": {
-      "both": "Travel Notes"
+      "zh": "旅行筆記",
+      "en": "Travel notes"
     },
     "writing.venice.title": {
       "zh": "威尼斯印象，一個人的散步筆記",
@@ -386,49 +220,6 @@
     "writing.languageNote": {
       "zh": null,
       "en": "These essays are in Traditional Chinese."
-    },
-    "about.title": {
-      "both": "A little about me."
-    },
-    "about.mottoZh": {
-      "both": "以好奇仰望，以認真落地。"
-    },
-    "about.mottoEn": {
-      "both": "Curious about technology.\nSerious about making it work."
-    },
-    "about.story": {
-      "zh": "我是嚴世紀，原本念的是教育和華語文教學。教中文的時候，學生一臉問號，我就得換個例子再講一次。後來進了科技新創，發現這個習慣意外地好用。",
-      "en": "I’m Sofia Yan. I studied education and teaching Chinese as a second language. When a student looked puzzled, I’d try another example. That habit turned out to be surprisingly useful in tech startups."
-    },
-    "about.roles": {
-      "zh": "我現在是 Omni AI 共同創辦人暨商務長，也是 Numbers Protocol 共同創辦人暨成長策略長。工作裡最喜歡的部分，是在工程師和使用者之間來回翻譯。",
-      "en": "I’m co-founder and Chief Business Officer at Omni AI, and co-founder and Chief Growth Officer at Numbers Protocol. My favorite part is translating between engineers and the people who use what we build."
-    },
-    "about.personal": {
-      "zh": "平常住在台北，喜歡抱石、獨旅和在陌生城市亂走。家裡兩位室友 Zaza 和 Piepie 對我的工作沒什麼意見，前提是我有準時回家開罐頭。",
-      "en": "I live in Taipei and love bouldering, solo trips and getting lost in unfamiliar cities. My housemates Zaza and Piepie approve of my job as long as I’m home in time to open their dinner."
-    },
-    "about.more": {
-      "zh": "完整經歷",
-      "en": "My background",
-      "href": "https://sofiayan.cc/about/"
-    },
-    "about.travel": {
-      "zh": "旅行足跡",
-      "en": "Travel notes",
-      "href": "https://sofiayan.cc/blog/?category=travel"
-    },
-    "contact.title": {
-      "both": "Let’s build something interesting."
-    },
-    "contact.intro": {
-      "zh": "跟我說說你想做的事。我會依合作內容，評估適合由我參與，或和 Omni AI、Numbers Protocol 的夥伴一起合作。",
-      "en": "Tell me about your project. Depending on what you need, we can discuss working with me directly or bringing in the team at Omni AI or Numbers Protocol."
-    },
-    "contact.invite": {
-      "zh": "準備合作邀約",
-      "en": "Prepare an inquiry",
-      "invite": 3
     },
     "contact.linkedin": {
       "both": "LinkedIn",
@@ -439,33 +230,35 @@
       "en": "Introducing Sofia"
     },
     "referral.body": {
-      "zh": "Sofia Yan 嚴世紀是 Omni AI 與 Numbers Protocol 共同創辦人。她擅長把技術講得讓人聽懂，陪團隊從日常工作中找出值得嘗試的 AI 應用。歡迎找她聊企業內訓、商業策略和演講合作。",
-      "en": "Sofia Yan co-founded Omni AI and Numbers Protocol. She helps teams understand new technology and find practical ways to use AI in their everyday work. She welcomes invitations for workshops, business advisory projects and talks."
+      "zh": "嚴世紀（Sofia Yan）以前教中文，現在是 Omni AI 和 Numbers Protocol 的共同創辦人。\n她喜歡把複雜的事講得讓人聽懂，平常寫創業、團隊怎麼用 AI，也寫一個人旅行的見聞。",
+      "en": "Sofia Yan taught Mandarin before co-founding Omni AI and Numbers Protocol.\nShe enjoys making complicated ideas easier to understand and writes about startups, working with AI and travelling solo."
     },
     "referral.copyZh": {
-      "both": "複製中文介紹",
+      "zh": "複製中文介紹",
+      "en": "Copy Chinese bio",
       "copy": "zh"
     },
     "referral.copyEn": {
-      "both": "Copy English bio",
+      "zh": "複製英文介紹",
+      "en": "Copy English bio",
       "copy": "en"
     },
     "referral.copyUrl": {
-      "zh": "網址",
-      "en": "Link",
+      "zh": "複製網址",
+      "en": "Copy site link",
       "copy": "url"
     },
     "referral.clipboard.zh": {
-      "both": "Sofia Yan 嚴世紀是 Omni AI 與 Numbers Protocol 共同創辦人。她擅長把技術講得讓人聽懂，陪團隊從日常工作中找出值得嘗試的 AI 應用。歡迎找她聊企業內訓、商業策略和演講合作。\nhttps://sofiayan.cc/"
+      "both": "嚴世紀（Sofia Yan）以前教中文，現在是 Omni AI 和 Numbers Protocol 的共同創辦人。\n她喜歡把複雜的事講得讓人聽懂，平常寫創業、團隊怎麼用 AI，也寫一個人旅行的見聞。\nhttps://sofiayan.cc/"
     },
     "referral.clipboard.en": {
-      "both": "Sofia Yan co-founded Omni AI and Numbers Protocol. She helps teams understand new technology and find practical ways to use AI in their everyday work. She welcomes invitations for workshops, business advisory projects and talks.\nhttps://sofiayan.cc/"
+      "both": "Sofia Yan taught Mandarin before co-founding Omni AI and Numbers Protocol.\nShe enjoys making complicated ideas easier to understand and writes about startups, working with AI and travelling solo.\nhttps://sofiayan.cc/"
     },
     "referral.clipboard.url": {
       "both": "https://sofiayan.cc/"
     },
     "footer.credit": {
-      "both": "© 2026 Sofia Yan \u00a0 · \u00a0 Taipei, Taiwan"
+      "both": "© 2026 Sofia Yan   ·   Taipei, Taiwan"
     },
     "footer.top": {
       "zh": "回到頂端",
@@ -476,11 +269,12 @@
       "both": "×"
     },
     "inquiry.title": {
-      "both": "Get in touch."
+      "zh": "準備合作邀約",
+      "en": "Draft an invitation"
     },
     "inquiry.body": {
-      "zh": "挑一個主題，改成你的內容後複製，透過 LinkedIn 或原站的聯絡信箱傳給我。",
-      "en": "Choose a topic and edit the note. Copy it into a LinkedIn message or email me via my contact page."
+      "zh": "編輯後可開啟郵件草稿，或複製文字傳到 LinkedIn。",
+      "en": "Edit your message, then open it in your email app or copy it to LinkedIn."
     },
     "inquiry.topic": {
       "zh": "想聊什麼？",
@@ -496,27 +290,27 @@
       "copy": "draft"
     },
     "inquiry.email": {
-      "zh": "聯絡信箱",
-      "en": "Email contact",
-      "href": "https://sofiayan.cc/speaker/#booking"
+      "zh": "開啟郵件草稿",
+      "en": "Open email draft"
     },
     "inquiry.linkedin": {
       "both": "LinkedIn",
       "href": "https://tw.linkedin.com/in/sofia-yan-b6318a31"
     },
     "inquiry.note": {
-      "zh": "內容只留在此頁，不會自動寄出或上傳。",
-      "en": "Your draft stays on this page. It isn’t sent or uploaded."
+      "zh": "這個頁面不會儲存或寄出邀約。\n若郵件程式沒有開啟，可以複製邀約寄到下方信箱。",
+      "en": "This page won’t save or send your invitation. If your mail app doesn’t open, copy your message and email it to the address below."
     },
     "inquiry.close.aria": {
-      "both": "Close"
+      "zh": "關閉",
+      "en": "Close"
     },
     "inquiry.training.option": {
       "zh": "企業內訓與工作坊",
       "en": "Workshop or training"
     },
     "inquiry.training.template": {
-      "zh": "Hi Sofia,\n\n想和你聊聊「企業內訓與工作坊」。\n\n我們的團隊和人數\u3000\n希望練習的一件工作\u3000\n預計時間與地點\u3000\n預算範圍（選填）\u3000\n我的聯絡方式\u3000",
+      "zh": "Hi Sofia,\n\n想和你聊聊「企業內訓與工作坊」。\n\n我們的團隊和人數　\n希望練習的一件工作　\n預計時間與地點　\n預算範圍（選填）　\n我的聯絡方式　",
       "en": "Hi Sofia,\n\nI’d like to discuss workshop or training.\n\nTeam and group size  \nOne task we want to practice  \nTiming and location  \nBudget (optional)  \nMy contact details  "
     },
     "inquiry.advisory.option": {
@@ -524,7 +318,7 @@
       "en": "Business or AI advisory"
     },
     "inquiry.advisory.template": {
-      "zh": "Hi Sofia,\n\n想和你聊聊「商業策略與 AI 應用顧問」。\n\n希望討論的商業問題\u3000\n已經試過的做法\u3000\n預計時間與地點\u3000\n預算範圍（選填）\u3000\n我的聯絡方式\u3000",
+      "zh": "Hi Sofia,\n\n想和你聊聊「商業策略與 AI 應用顧問」。\n\n希望討論的商業問題　\n已經試過的做法　\n預計時間與地點　\n預算範圍（選填）　\n我的聯絡方式　",
       "en": "Hi Sofia,\n\nI’d like to discuss business or ai advisory.\n\nThe business question  \nWhat we’ve tried  \nTiming and location  \nBudget (optional)  \nMy contact details  "
     },
     "inquiry.speaking.option": {
@@ -532,7 +326,7 @@
       "en": "Talk, panel or interview"
     },
     "inquiry.speaking.template": {
-      "zh": "Hi Sofia,\n\n想和你聊聊「演講、座談與訪談」。\n\n活動主題與聽眾\u3000\n希望聽眾帶走的收穫\u3000\n預計時間與地點\u3000\n預算範圍（選填）\u3000\n我的聯絡方式\u3000",
+      "zh": "Hi Sofia,\n\n想和你聊聊「演講、座談與訪談」。\n\n活動主題與聽眾　\n希望聽眾帶走的收穫　\n預計時間與地點　\n預算範圍（選填）　\n我的聯絡方式　",
       "en": "Hi Sofia,\n\nI’d like to discuss talk, panel or interview.\n\nEvent and audience  \nWhat people should take away  \nTiming and location  \nBudget (optional)  \nMy contact details  "
     },
     "inquiry.other.option": {
@@ -540,7 +334,7 @@
       "en": "Other collaboration"
     },
     "inquiry.other.template": {
-      "zh": "Hi Sofia,\n\n想和你聊聊「其他合作」。\n\n我正在做的事\u3000\n想邀請你參與的部分\u3000\n預計時間與地點\u3000\n預算範圍（選填）\u3000\n我的聯絡方式\u3000",
+      "zh": "Hi Sofia,\n\n想和你聊聊「其他合作」。\n\n我正在做的事　\n想邀請你參與的部分　\n預計時間與地點　\n預算範圍（選填）　\n我的聯絡方式　",
       "en": "Hi Sofia,\n\nI’d like to discuss other collaboration.\n\nWhat I’m working on  \nHow I’d like you to help  \nTiming and location  \nBudget (optional)  \nMy contact details  "
     },
     "manual.close": {
@@ -551,11 +345,17 @@
       "en": "Select and copy the text below"
     },
     "manual.close.aria": {
-      "both": "Close"
+      "zh": "關閉",
+      "en": "Close"
     },
     "feedback.copied": {
       "zh": "已複製到剪貼簿",
       "en": "Copied to clipboard"
+    },
+    "referral.link": {
+      "zh": "介紹我給朋友",
+      "en": "Introduce me",
+      "href": "#intro"
     }
   }
 }

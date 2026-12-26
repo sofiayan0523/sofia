@@ -24,12 +24,13 @@ export const selectedWork = [
   { key: "launch", href: sitePath("/work/#launch"), image: logoPath("aikea-logo.png"), teamResult: false },
 ] as const;
 
-type GalleryKey = "omni" | "numbers" | "capture" | "aikea" | "alliance" | "method" | "care" | "shorts";
+type GalleryKey = "workflow" | "omni" | "numbers" | "capture" | "aikea" | "alliance" | "method" | "care" | "shorts";
 type GalleryCategory = "companies" | "products" | "ai";
 
 export const gallery = [
   { key: "omni", category: "companies", href: sitePath("/work/omni-ai/"), destination: "case", image: selectedWork[0].image, copy: caseCopies.omni.summary },
   { key: "numbers", category: "companies", href: sitePath("/work/numbers-protocol/"), destination: "case", photo: numbersPhoto.src, copy: caseCopies.numbers.summary },
+  { key: "workflow", category: "ai", href: sitePath("/work/ai-workflows/"), destination: "case", copy: caseCopies.workflow.summary },
   { key: "method", category: "ai", href: sitePath("/ai-coworker-methodology/"), destination: "method", image: selectedWork[2].image, copy: projects[4].copy, anchor: "methodology" },
   { key: "care", category: "products", href: workItems[2].link, destination: "website", logo: workItems[2].logo, copy: projects[5].copy, anchor: "omni-care" },
   { key: "capture", category: "products", href: workItems[0].link, destination: "product", logo: workItems[0].logo, copy: projects[0].copy },

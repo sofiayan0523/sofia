@@ -1,4 +1,5 @@
 ---
+import { profile } from "@/data/site";
 import HomeCopy from "./HomeCopy.astro";
 import HomeLink from "./HomeLink.astro";
 import HomeAction from "./HomeAction.astro";
@@ -7,7 +8,7 @@ import { homeText, inquiryTopics } from "@/data/home-copy";
 <dialog id="home-inquiry" class="site-card" aria-labelledby="inquiry-title" aria-describedby="inquiry-intro">
   <div class="space-y-4">
     <div class="flex items-start justify-between gap-3">
-      <h1 id="inquiry-title" class="font-display text-2xl font-medium md:text-3xl"><HomeCopy id="inquiry.title" /></h1>
+      <h2 id="inquiry-title" class="font-display text-2xl font-medium md:text-3xl"><HomeCopy id="inquiry.title" /></h2>
       <form method="dialog">
         <button class="button-secondary" aria-label={homeText("inquiry.close.aria", "zh")} data-home-aria="inquiry.close.aria"><HomeCopy id="inquiry.close" /></button>
       </form>
@@ -29,12 +30,12 @@ import { homeText, inquiryTopics } from "@/data/home-copy";
         autocomplete="off" spellcheck="false"></textarea>
     </label>
     <div class="flex flex-wrap items-center gap-3">
-      <HomeAction id="inquiry.copy" class="button-primary" />
-      <HomeLink id="inquiry.email" class="button-secondary" />
+      <button type="button" id="open-mail" data-email={profile.email} class="button-primary"><HomeCopy id="inquiry.email" /></button>
+      <HomeAction id="inquiry.copy" />
       <HomeLink id="inquiry.linkedin" class="button-secondary" />
     </div>
     <p id="inquiry-copied" role="status" class="text-sm text-muted-foreground" hidden><HomeCopy id="feedback.copied" /></p>
-    <p class="text-sm text-muted-foreground"><HomeCopy id="inquiry.note" /></p>
+    <p class="text-sm text-muted-foreground"><HomeCopy id="inquiry.note" /><br /><span class="select-all text-foreground">{profile.email}</span></p>
   </div>
 </dialog>
 
@@ -51,10 +52,14 @@ import { homeText, inquiryTopics } from "@/data/home-copy";
 
 <style>
   dialog {
+    color: hsl(var(--card-foreground));
     width: min(calc(100% - 2rem), 36rem);
     max-height: calc(100dvh - 2rem);
     margin: auto;
     overflow-y: auto;
+  }
+  :global(.dark) dialog {
+    color-scheme: dark;
   }
   dialog:modal {
     overscroll-behavior: contain;
@@ -97,7 +102,18 @@ import { homeText, inquiryTopics } from "@/data/home-copy";
     referralCopied.hidden = true;
   }
 
+  // Only hand off the edited text on an explicit click. Keep it out of page URLs and analytics.
+  const mail = document.querySelector<HTMLButtonElement>("#open-mail")!;
+  mail.addEventListener("click", () => {
+    const subject = encodeURIComponent(topic.selectedOptions[0].textContent ?? "");
+    const body = encodeURIComponent(draft.value.replace(/\n/g, "\r\n"));
+    window.location.href = `mailto:${mail.dataset.email}?subject=${subject}&body=${body}`;
+  });
+
   function syncLanguage() {
+    for (const close of document.querySelectorAll("dialog [data-home-aria]")) {
+      close.setAttribute("aria-label", homeText("inquiry.close.aria", getLanguage())!);
+    }
     language = getLanguage();
     for (const option of topic.options) {
       option.textContent = homeText(`inquiry.${option.value as Topic}.option`, language)!;

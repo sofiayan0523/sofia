@@ -12,7 +12,7 @@ export const seriesSlugs = [b, d, c, a];
 export const readingLinks = {
   [a]: { url: sitePath("/work/ai-workflows/"), zh: "看完整案例", en: "Read the case study" },
   [b]: { url: sitePath("/ai-coworker-methodology/"), zh: "看 AI 同事方法論", en: "Explore the AI Coworker Methodology" },
-  [c]: { url: sitePath("/#contact"), zh: "討論企業導入", en: "Discuss AI adoption" },
+  [c]: { url: sitePath("/#advisory"), zh: "討論企業導入", en: "Discuss AI adoption" },
   [d]: { url: sitePath("/about/"), zh: "多認識我一點", en: "More about me" },
 };
 

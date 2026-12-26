@@ -66,7 +66,7 @@ const contextualCta =
           primaryHref: `${baseUrl}about`,
           primaryZh: "了解 Sofia 的主線",
           primaryEn: "Read Sofia's through-line",
-          secondaryHref: `${baseUrl}blog`,
+          secondaryHref: `${baseUrl}blog/`,
           secondaryZh: "回到所有文章",
           secondaryEn: "Back to all essays",
           marker: "blog-context-travel",
@@ -87,46 +87,44 @@ const contextualCta =
   }}
 >
   <Header />
-  <main class="pt-32 pb-20 px-6">
-    <article class="container max-w-3xl mx-auto" data-pagefind-body>
+  <main class="pt-24 md:pt-28 pb-20 px-6">
+    <article class="w-full max-w-3xl mx-auto" data-pagefind-body>
       <a
-        href={`${baseUrl}blog`}
-        class="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
+        href={`${baseUrl}blog/`}
+        class="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-4"
       >
         <span aria-hidden="true">←</span> <T k="blog.back" />
       </a>
 
-      <div data-l="en" lang="en" class="p-4 mb-8 rounded-lg bg-secondary/50 border border-border text-sm text-muted-foreground leading-relaxed" data-pagefind-ignore>
-        <strong>{articleLanguage.en}</strong>{intro && <p class="mt-1 whitespace-pre-line">{breakAfterFullStops(intro.summary.en, "en")}</p>}
-      </div>
-
-      <header class="space-y-4 mb-8">
-        <div class="flex items-center gap-4 text-sm flex-wrap">
+      <header class="space-y-3 mb-5">
+        <h1 lang="zh-TW" class="font-display text-2xl md:text-3xl font-medium leading-tight">
+          {post.data.title}
+        </h1>
+        <div class="flex items-center gap-x-3 gap-y-1 text-sm flex-wrap">
           <span class="px-3 py-1 bg-secondary rounded-full text-secondary-foreground font-medium">
             <T k={categoryKey} />
           </span>
+          <a href={`${baseUrl}about/`} class="text-link" data-pagefind-ignore>Sofia Yan</a>
           <time class="text-muted-foreground" datetime={post.data.publishedAt.toISOString()}><Localized {...publishedDate(post.data.publishedAt)} /></time>
           {post.data.readTime && (
             <span data-l="zh" lang="zh-TW" class="text-muted-foreground">· {post.data.readTime}</span>
           )}
         </div>
 
-        <h1 lang="zh-TW" class="font-display text-2xl md:text-3xl font-medium leading-tight">
-          {post.data.title}
-        </h1>
-
         {
           post.data.excerpt && (
-            <p data-l="zh" lang="zh-TW" class="whitespace-pre-line text-lg text-muted-foreground">{breakAfterFullStops(post.data.excerpt, "zh")}</p>
+            <p data-l="zh" lang="zh-TW" class="whitespace-pre-line text-base text-muted-foreground">{breakAfterFullStops(intro?.summary.zh ?? post.data.excerpt, "zh")}</p>
           )
         }
       </header>
 
-      {inSeries && <ReadingList {currentSlug} />}
+      <div data-l="en" lang="en" class="p-4 mb-5 rounded-lg bg-secondary/50 border border-border text-sm text-muted-foreground leading-relaxed" data-pagefind-ignore>
+        <strong>{articleLanguage.en}</strong>{intro && <p class="mt-1 whitespace-pre-line">{breakAfterFullStops(intro.summary.en, "en")}</p>}
+      </div>
 
       {
         post.data.coverImage && (
-          <div class="aspect-[16/9] rounded-xl overflow-hidden mb-12">
+          <div class="aspect-[16/9] rounded-xl overflow-hidden mb-6">
             {post.data.coverNid ? (
               <CaptureEye
                 nid={post.data.coverNid}
@@ -177,6 +175,8 @@ const contextualCta =
           </footer>
         )
       }
+
+      {inSeries && <ReadingList {currentSlug} />}
 
       <section class="site-card mt-10 space-y-3" data-pagefind-ignore>
         <h2 class="font-display text-xl font-medium"><Localized zh="關於作者" en="About the author" /></h2>
