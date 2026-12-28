@@ -113,3 +113,28 @@ export function trackPostReaction(params: {
     persistence_mode: params.persistenceMode,
   });
 }
+
+// Homepage collaboration and referral actions. Never pass draft text, addresses or clipboard content.
+export function trackInviteOpen(params: { topic: string; lang: "zh" | "en" }) {
+  return trackGa4("sofia_invite_open", { topic: params.topic, language: params.lang });
+}
+
+export function trackInviteMail(params: { topic: string; lang: "zh" | "en" }) {
+  return trackGa4("sofia_invite_mail_open", { topic: params.topic, language: params.lang });
+}
+
+export function trackReferralCopy(params: {
+  content: "zh" | "en" | "url";
+  lang: "zh" | "en";
+  outcome: "success" | "clipboard_error";
+}) {
+  return trackGa4("sofia_referral_copy", {
+    copy_content: params.content,
+    language: params.lang,
+    outcome: params.outcome,
+  });
+}
+
+export function trackEmailClick(params: { location: string; lang: "zh" | "en" }) {
+  return trackGa4("sofia_email_click", { link_location: params.location, language: params.lang });
+}

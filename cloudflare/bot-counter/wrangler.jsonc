@@ -1,0 +1,27 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "sofia-blog-bot-counter",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-06",
+  "workers_dev": false,
+  "preview_urls": false,
+
+  // PRODUCTION: full-site route. Staging smoke test on /llms.txt passed
+  // (bots counted, human visitors not), Sofia approved /* on 2026-06-08.
+  // Worker is a safe pass-through with try/catch around writeDataPoint.
+  "route": {
+    "pattern": "sofiayan.cc/*",
+    "zone_name": "sofiayan.cc"
+  },
+
+  "analytics_engine_datasets": [
+    {
+      "binding": "SOFIA_BOT_TRAFFIC",
+      "dataset": "sofia_bot_traffic"
+    }
+  ],
+
+  "observability": {
+    "enabled": true
+  }
+}

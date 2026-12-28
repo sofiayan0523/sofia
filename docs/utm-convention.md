@@ -104,6 +104,17 @@ https://numbersprotocol.io/?utm_source=sofia-blog&utm_medium=blog-internal&utm_c
 
 `BaseLayout.astro` 會捕捉所有帶 `data-analytics-event` 的 click，並在可用時送出 GA4 `gtag`、Cloudflare Zaraz `track`，同時發出 `sofia:cta-click` browser event。
 
+首頁合作與轉介事件（`src/lib/analytics.ts`，尊重 DNT/GPC，不記錄草稿、信箱或剪貼簿內容）：
+
+| Event name | 觸發位置 | Parameters |
+|---|---|---|
+| `sofia_invite_open` | 首頁邀約視窗開啟 | `topic`, `language` |
+| `sofia_invite_mail_open` | 邀約視窗內「開啟郵件」 | `topic`, `language` |
+| `sofia_referral_copy` | 首頁轉介的三個複製按鈕 | `copy_content`, `language`, `outcome` |
+| `sofia_email_click` | 首頁的 Email 連結 | `link_location`, `language` |
+
+要在 GA4 報表依參數分組，需先把 `topic`、`copy_content`、`outcome`、`link_location`、`language` 註冊為事件範圍自訂維度（不回溯）。
+
 本地檢查：
 
 ```bash
