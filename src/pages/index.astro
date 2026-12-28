@@ -138,6 +138,17 @@ const sections = [
   details[open] svg { transform: rotate(180deg); }
 </style>
 <script>
+  import { trackEmailClick } from "@/lib/analytics";
+
+  document.addEventListener("click", (event) => {
+    const link = (event.target as Element).closest?.('a[href^="mailto:"]');
+    if (!link) return;
+    trackEmailClick({
+      location: link.closest("footer") ? "footer" : link.closest("section")?.id || "home",
+      lang: document.documentElement.lang === "en" ? "en" : "zh",
+    });
+  });
+
   function revealTopic() {
     const target = document.getElementById(location.hash.slice(1));
     if (target instanceof HTMLDetailsElement && target.closest("#collab")) {

@@ -51,6 +51,22 @@ async function run() {
   );
   assert.equal(ignoredDataset.points.length, 0);
 
+  const count = async (path, userAgent = "GPTBot/1.0") => {
+    const stub = new AnalyticsDatasetStub();
+    await worker.fetch(
+      new Request(`https://sofiayan.cc${path}`, { headers: { "user-agent": userAgent } }),
+      { SOFIA_BOT_TRAFFIC: stub, __TEST_RESPONSE: Promise.resolve(new Response("ok")) },
+    );
+    return stub.points.length;
+  };
+  for (const path of ["/work/", "/work/omni-ai/", "/speaker/", "/about/", "/ai-coworker-methodology/"]) {
+    assert.equal(await count(path), 1, path);
+    assert.equal(await count(path, "Mozilla/5.0"), 0, `human ${path}`);
+  }
+  for (const path of ["/career/", "/workshop", "/aboutus/", "/_assets/app.js"]) {
+    assert.equal(await count(path), 0, path);
+  }
+
   console.log("Cloudflare bot counter smoke test passed");
 }
 

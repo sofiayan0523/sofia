@@ -34,7 +34,11 @@ function shouldSamplePath(pathname) {
     pathname === "/llms.txt" ||
     pathname === "/agent.json" ||
     pathname === "/.well-known/agent.json" ||
-    pathname.startsWith("/blog/")
+    pathname.startsWith("/blog/") ||
+    pathname.startsWith("/work/") ||
+    pathname.startsWith("/speaker/") ||
+    pathname.startsWith("/about/") ||
+    pathname.startsWith("/ai-coworker-methodology/")
   );
 }
 

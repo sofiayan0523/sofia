@@ -1,7 +1,7 @@
 # Cloudflare AI Bot Counter
 
-> Status: implementation skeleton ready; deployment blocked until Cloudflare credentials and route approval are available.
-> Updated: 2026-06-06
+> Status: Worker was deployed to `sofiayan.cc/*` on 2026-06-08. The extended path list below is **not deployed**; merging to `main` does not deploy the Worker.
+> Updated: 2026-12-28
 
 ## Decision
 
@@ -59,6 +59,7 @@ The Worker only records high-signal paths:
 - `/agent.json`
 - `/.well-known/agent.json`
 - `/blog/*`
+- `/work/*`, `/speaker/*`, `/about/*`, `/ai-coworker-methodology/*` (added 2026-12-28, pending deployment)
 
 It intentionally skips static image and asset paths to avoid noisy bot traffic and unnecessary cardinality.
 

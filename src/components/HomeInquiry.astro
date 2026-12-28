@@ -73,6 +73,7 @@ import { homeText, inquiryTopics } from "@/data/home-copy";
 
 <script>
   import { homeText, inquiryTopics, type HomeLanguage } from "@/data/home-copy";
+  import { trackInviteMail, trackInviteOpen, trackReferralCopy } from "@/lib/analytics";
 
   const inquiry = document.querySelector<HTMLDialogElement>("#home-inquiry")!;
   const manual = document.querySelector<HTMLDialogElement>("#home-manual-copy")!;
@@ -105,6 +106,7 @@ import { homeText, inquiryTopics } from "@/data/home-copy";
   // Only hand off the edited text on an explicit click. Keep it out of page URLs and analytics.
   const mail = document.querySelector<HTMLButtonElement>("#open-mail")!;
   mail.addEventListener("click", () => {
+    trackInviteMail({ topic: topic.value, lang: language });
     const subject = encodeURIComponent(topic.selectedOptions[0].textContent ?? "");
     const body = encodeURIComponent(draft.value.replace(/\n/g, "\r\n"));
     window.location.href = `mailto:${mail.dataset.email}?subject=${subject}&body=${body}`;
@@ -137,6 +139,7 @@ import { homeText, inquiryTopics } from "@/data/home-copy";
       loadDraft();
       button.focus();
       inquiry.showModal();
+      trackInviteOpen({ topic: topic.value, lang: language });
     });
   });
 
@@ -150,10 +153,12 @@ import { homeText, inquiryTopics } from "@/data/home-copy";
       const request = copyRequest;
       try {
         await navigator.clipboard.writeText(value);
+        if (action !== "draft") trackReferralCopy({ content: action, lang: language, outcome: "success" });
         if (request !== copyRequest) return;
         feedback.hidden = false;
         copyTimer = setTimeout(() => { feedback.hidden = true; }, 2000);
       } catch {
+        if (action !== "draft") trackReferralCopy({ content: action, lang: language, outcome: "clipboard_error" });
         if (request !== copyRequest) return;
         manualText.value = value;
         button.focus();
