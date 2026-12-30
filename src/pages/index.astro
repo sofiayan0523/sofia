@@ -10,10 +10,12 @@ import HomeInquiry from "@/components/HomeInquiry.astro";
 import CaptureEye from "@/components/CaptureEye.astro";
 import Localized from "@/components/Localized.astro";
 import { profile, sitePath } from "@/data/site";
-import { speakerPhotos } from "@/data/speaker-photos";
 import { homeLocalized, homeText, inquiryTopics } from "@/data/home-copy";
 
-const photo = speakerPhotos[0];
+const collaborationPhotoAlt = {
+  zh: "嚴世紀手持麥克風，笑著看向對談者",
+  en: "Sofia Yan smiling at her fellow speaker with a microphone in hand",
+};
 const social = {
   title: homeLocalized("meta.og:title"),
   description: homeLocalized("meta.og:description"),
@@ -100,10 +102,15 @@ const sections = [
           ))}
         </div>
         <figure>
-          <CaptureEye nid={photo.nid} src={photo.src} alt={photo.altZh} altEn={photo.alt}
-            mediaClass="block aspect-[2.25/1] overflow-hidden rounded-lg md:aspect-[1.6/1]" imgClass="h-full w-full object-cover object-[50%_35%]" />
+          <img src={sitePath("/images/speaker/ai-wave-trustworthy-ai.webp")}
+            alt={collaborationPhotoAlt.zh} data-alt-zh={collaborationPhotoAlt.zh} data-alt-en={collaborationPhotoAlt.en}
+            width="1280" height="853" loading="lazy"
+            class="block aspect-[2.25/1] w-full rounded-lg object-cover object-[50%_35%] md:aspect-[1.6/1]" />
           <figcaption class="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
-            <span class="text-muted-foreground">Startup@Taipei · Code with Vibe</span>
+            <div class="text-muted-foreground">
+              <Localized zh="AI Wave 微醺夜：Trustworthy AI 星空沙龍" en="AI Wave: Trustworthy AI Evening Salon" />
+              <div><Localized zh="主持人與主談人" en="Moderator & lead speaker" /></div>
+            </div>
             <HomeLink id="speaking.more" class="text-link" />
           </figcaption>
         </figure>
