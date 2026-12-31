@@ -1,114 +1,59 @@
 ---
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import Header from "@/components/Header.astro";
-import Footer from "@/components/Footer.astro";
+import Page from "@/layouts/Editorial.astro";
+import L from "@/components/Localized.astro";
 import SiteLink from "@/components/SiteLink.astro";
-import Localized from "@/components/Localized.astro";
-import LocalizedPanel from "@/components/LocalizedPanel.astro";
-import LockedCopy from "@/components/LockedCopy.astro";
-import { pageMeta } from "@/data/page-meta";
-import { caseCopies, workIntro } from "@/data/work-copy";
-import { gallery, galleryFilters, logoPath } from "@/data/v3-portfolio";
-import { sitePath } from "@/data/site";
-
-const groups = [
-  { zh: "代表案例", en: "Case studies", items: gallery.filter(item => item.destination === "case") },
-  { zh: "產品與服務", en: "Products and services", items: gallery.filter(item => item.category === "products") },
-  { zh: "方法、社群與創作", en: "Methods, communities and projects", items: gallery.filter(item => item.destination !== "case" && item.category !== "products") },
-];
+import copy, { metadata } from "@/data/editorial";
+import { workItems } from "@/data/career";
+const c = copy.work;
 ---
-<BaseLayout metadata={pageMeta["/work/"]}>
-  <Header />
-  <main class="site-container space-y-8 pt-28" data-about-path={sitePath("/about/")}>
-    <h1 class="page-heading"><Localized {...workIntro.heading} /></h1>
-    <div id="dt42" class="hidden target:block">
-      <a href={sitePath("/about/#dt42")} class="text-link"><LockedCopy id="job.6.org" /></a>
+
+<Page metadata={metadata({ zh: "做過的事", en: "Work" }, c.intro)}>
+  <div class="intro flow">
+    <h1>
+      <L zh="做過的事" en="Work" />
+    </h1>
+    <p class="whitespace-pre-line">
+      <L {...c.intro} />
+    </p>
+  </div>
+  <section id="work-gallery" class="chapter">
+    <h2 id="work-filters">
+      <L {...c.title} />
+    </h2>
+    {copy.projects.map((p) => (
+      <a id={p.key} class="pair" href={"/work/" + p.slug + "/"}>
+        <span>
+          <L {...p.name} />
+        </span>
+        <strong>
+          <L {...p.question} />
+        </strong>
+      </a>
+    ))}
+  </section>
+  <section class="chapter">
+    <h2>
+      <L {...c.more} />
+    </h2>
+    <div class="pair" id="creative-origin">
+      <span>Creative Origin Alliance</span>
+      <p>
+        <L {...c.alliance} />{" "}
+        <SiteLink href={workItems[3].link}>
+          <L zh="看聯盟紀錄" en="Explore the alliance" /> ↗
+        </SiteLink>
+      </p>
     </div>
-    <div id="work-filters" class="flex flex-wrap gap-2 [&[hidden]]:hidden" hidden>
-      {galleryFilters.map((category) => (
-        <button type="button" data-filter={category} aria-pressed={category === "all"} aria-controls="work-gallery"
-          class="min-h-11 rounded-full border border-border px-4 text-sm font-medium hover:bg-secondary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground">
-          <LockedCopy id={`filter.${category}`} />
-        </button>
-      ))}
+    <div class="pair" id="keke-ai-shorts">
+      <span>
+        <L zh="科科 AI Shorts" en="Keke AI Shorts" />
+      </span>
+      <p>
+        <L {...c.shorts} />{" "}
+        <SiteLink href={workItems[6].link}>
+          <L zh="看短片" en="Watch" /> ↗
+        </SiteLink>
+      </p>
     </div>
-    <div id="work-gallery" class="space-y-10">
-      {groups.map(({ zh, en, items }) => (
-        <section>
-          <h2 class="mb-4 font-display text-2xl font-medium"><Localized {zh} {en} /></h2>
-          <ul class="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((item) => (
-              <li id={"anchor" in item ? item.anchor : item.key} data-category={item.category} class="min-w-0">
-                {item.key === "capture" && <span id="launch" class="block"></span>}
-                <SiteLink href={item.href} class="site-card group flex h-full flex-col gap-3 hover:border-primary/50">
-                  {item.destination === "case" ? (
-                    <p class="text-sm text-muted-foreground"><LockedCopy id={`gallery.${item.key}`} /> · <LockedCopy id={`focus.${item.key}`} /></p>
-                  ) : "image" in item ? (
-                    <div class="grid aspect-[5/2] place-items-center overflow-hidden rounded-md bg-secondary/60"><LocalizedPanel image={item.image} /></div>
-                  ) : (
-                    <div class="flex h-20 items-center justify-center rounded-md bg-secondary/60 p-4">
-                      <img src={logoPath(item.logo)} alt="" class="max-h-full max-w-[75%] object-contain dark:brightness-0 dark:invert" loading="lazy" />
-                    </div>
-                  )}
-                  <h3 class="font-display text-xl font-medium group-hover:text-primary">
-                    {item.destination === "case" ? <Localized {...caseCopies[item.key].title} /> : <LockedCopy id={`gallery.${item.key}`} />}
-                  </h3>
-                  {item.destination !== "case" && <p class="text-xs text-muted-foreground"><LockedCopy id={`focus.${item.key}`} /></p>}
-                  <p class="text-sm leading-relaxed"><Localized {...item.copy} /></p>
-                  <p class="mt-auto pt-1 text-sm font-medium text-primary">
-                    <LockedCopy id={`destination.${item.destination}`} />
-                    <span aria-hidden="true">{item.destination === "case" || item.destination === "method" ? " →" : " ↗"}</span>
-                  </p>
-                </SiteLink>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
-  </main>
-  <Footer />
-</BaseLayout>
-
-<script>
-  const filters = document.querySelector<HTMLElement>("#work-filters")!;
-  const buttons = [...filters.querySelectorAll<HTMLButtonElement>("button")];
-  const items = [...document.querySelectorAll<HTMLLIElement>("#work-gallery li[data-category]")];
-
-  function selectCategory(category: string) {
-    for (const button of buttons) {
-      button.setAttribute("aria-pressed", String(button.dataset.filter === category));
-    }
-    for (const item of items) {
-      item.hidden = category !== "all" && item.dataset.category !== category;
-    }
-    for (const group of document.querySelectorAll<HTMLElement>("#work-gallery > section")) {
-      group.hidden = !group.querySelector("li:not([hidden])");
-    }
-  }
-
-  function revealFragment() {
-    const hash = location.hash.slice(1);
-    if (hash === "dt42") {
-      const aboutPath = filters.closest("main")?.dataset.aboutPath;
-      if (!aboutPath) return;
-      const next = new URL(aboutPath, location.origin);
-      next.search = location.search;
-      next.hash = "dt42";
-      location.replace(next);
-      return;
-    }
-    const linked = document.getElementById(hash);
-    const item = linked?.closest<HTMLLIElement>("#work-gallery li[data-category]");
-    if (!item) return;
-    if (hash === "launch" || item.hidden) selectCategory(item.dataset.category ?? "all");
-    requestAnimationFrame(() => linked.scrollIntoView());
-  }
-
-  filters.hidden = false;
-  buttons.forEach(button => {
-    button.addEventListener("click", () => selectCategory(button.dataset.filter ?? "all"));
-  });
-  revealFragment();
-  window.addEventListener("hashchange", revealFragment);
-</script>
+  </section>
+</Page>

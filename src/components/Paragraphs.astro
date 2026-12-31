@@ -1,0 +1,13 @@
+---
+import L from "./Localized.astro";
+import type { Localized } from "@/data/site";
+interface Props {
+  body: Localized[];
+}
+---
+
+{Astro.props.body.map((p) => (
+  <p class="whitespace-pre-line">
+    <L {...p} />
+  </p>
+))}

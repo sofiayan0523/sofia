@@ -6,15 +6,17 @@ import Footer from "@/components/Footer.astro";
 import SiteLink from "@/components/SiteLink.astro";
 import Comments from "@/components/Comments.astro";
 import CaptureEye from "@/components/CaptureEye.astro";
-import T from "@/components/T.astro";
+
 import ShareButtons from "@/components/ShareButtons.astro";
 import Reactions from "@/components/Reactions";
-import type { TranslationKey } from "@/i18n";
+import copy, { metadata } from "@/data/editorial";
+import {coverAlt} from "@/data/cover-alt";
+import { profile } from "@/data/site";
+import { story, stories } from "@/data/writing";
 import Localized from "@/components/Localized.astro";
 import ReadingList from "@/components/ReadingList.astro";
-import { breakAfterFullStops } from "@/lib/sentence-lines";
-import { articleContext, articleLanguage, findWriting, publishedDate, readingLinks, seriesSlugs } from "@/data/writing";
-import { authorBio } from "@/data/writing-copy";
+
+import { articleContext, readingLinks, seriesSlugs } from "@/data/writing";
 
 export async function getStaticPaths() {
   const posts = await getCollection("posts", ({ data }) => !data.draft);
@@ -29,22 +31,24 @@ const { Content } = await render(post);
 const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const currentSlug = post.id.replace(/\.mdx?$/, "");
 
-const intro = findWriting(currentSlug);
+const current = story(post);
+const alt = coverAlt[current.slug] ?? current.title;
+const items = await stories();
+const following = items.slice(items.findIndex((p) => p.slug === currentSlug) + 1).concat(items);
+const next =
+  following.find((p) => p.slug !== currentSlug && p.topics.some((t) => current.topics.includes(t))) ??
+  following[0];
+const minutes = parseInt(post.data.readTime, 10);
+const meta = metadata(current.title, {
+  zh: current.summary.zh,
+  en: current.summary.en || current.summary.zh,
+});
 const related = readingLinks[currentSlug as keyof typeof readingLinks];
 const inSeries = (seriesSlugs as readonly string[]).includes(currentSlug);
 
-const categoryKey = (`category.${post.data.category}` as unknown) as TranslationKey;
 const contextualCta =
   post.data.category === "ai-insights"
     ? {
-        eyebrowZh: "Next",
-        eyebrowEn: "Next",
-        titleZh: "如果你想把這篇帶回團隊討論",
-        titleEn: "If you want to bring this essay back to your team",
-        descriptionZh:
-          "這組 AI 文章整理的是企業導入現場的問題與方法。下一步可以先看完整方法論，或討論適合團隊的演講 / workshop。",
-        descriptionEn:
-          "These AI essays collect questions and methods from enterprise adoption work. Continue with the methodology, or discuss a talk / workshop for your team.",
         primaryHref: `${baseUrl}ai-coworker-methodology`,
         primaryZh: "看 AI 同事方法論",
         primaryEn: "Read the AI coworker methodology",
@@ -55,14 +59,6 @@ const contextualCta =
       }
     : post.data.category === "travel"
       ? {
-          eyebrowZh: "Next",
-          eyebrowEn: "Next",
-          titleZh: "如果你是從旅行文字認識我",
-          titleEn: "If you found me through the travel notes",
-          descriptionZh:
-            "旅行對我來說一直不是攻略，比較像練習觀察陌生系統。你可以接著看 About 裡的那條主線，或回到 Blog 繼續讀其他城市。",
-          descriptionEn:
-            "Travel, for me, is less itinerary and more practice in noticing unfamiliar systems. Continue with About, or return to the Blog for more city notes.",
           primaryHref: `${baseUrl}about`,
           primaryZh: "了解 Sofia 的主線",
           primaryEn: "Read Sofia's through-line",
@@ -76,7 +72,7 @@ const contextualCta =
 
 <BaseLayout
   title={post.data.title}
-  description={post.data.excerpt}
+  metadata={meta}
   image={post.data.coverImage}
   type="article"
   article={{
@@ -87,155 +83,114 @@ const contextualCta =
   }}
 >
   <Header />
-  <main class="pt-24 md:pt-28 pb-20 px-6">
-    <article class="w-full max-w-3xl mx-auto" data-pagefind-body>
-      <a
-        href={`${baseUrl}blog/`}
-        class="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-4"
-      >
-        <span aria-hidden="true">←</span> <T k="blog.back" />
+  <main class="wrap">
+    <article class="measure post" data-pagefind-body>
+      <a href="/blog/" data-pagefind-ignore>
+        ← <Localized zh="回到文章" en="All writing" />
       </a>
-
-      <header class="space-y-3 mb-5">
-        <h1 lang="zh-TW" class="font-display text-2xl md:text-3xl font-medium leading-tight">
-          {post.data.title}
+      <header class="flow">
+        <h1>
+          <Localized {...current.title} />
         </h1>
-        <div class="flex items-center gap-x-3 gap-y-1 text-sm flex-wrap">
-          <span class="px-3 py-1 bg-secondary rounded-full text-secondary-foreground font-medium">
-            <T k={categoryKey} />
-          </span>
-          <a href={`${baseUrl}about/`} class="text-link" data-pagefind-ignore>Sofia Yan</a>
-          <time class="text-muted-foreground" datetime={post.data.publishedAt.toISOString()}><Localized {...publishedDate(post.data.publishedAt)} /></time>
-          {post.data.readTime && (
-            <span data-l="zh" lang="zh-TW" class="text-muted-foreground">· {post.data.readTime}</span>
+        <div class="row fine">
+          <a href="/about/">Sofia Yan</a>
+          <time datetime={current.date}>{current.date.replaceAll("-", ".")}</time>
+          <Localized zh={`約需 ${minutes} 分鐘`} en={`${minutes} min read`} />
+          <Localized zh="本文為中文" en="Written in Chinese" />
+        </div>
+        <p>
+          <Localized {...current.summary} />
+        </p>
+      </header>
+      {post.data.coverImage && (
+        <div class="aspect-[16/9] rounded-xl overflow-hidden mb-6">
+          {post.data.coverNid ? (
+            <CaptureEye
+              nid={post.data.coverNid}
+              src={post.data.coverImage}
+              alt={alt.zh} altEn={alt.en}
+              class="h-full"
+              mediaClass="block aspect-[16/9] overflow-hidden"
+              imgClass="w-full h-full object-cover"
+              imgStyle="width: 100%; height: 100%; object-fit: cover;"
+            />
+          ) : (
+            <img src={post.data.coverImage} alt={alt.zh} data-alt-zh={alt.zh} data-alt-en={alt.en} class="w-full h-full object-cover" />
           )}
         </div>
+      )}
 
-        {
-          post.data.excerpt && (
-            <p data-l="zh" lang="zh-TW" class="whitespace-pre-line text-base text-muted-foreground">{breakAfterFullStops(intro?.summary.zh ?? post.data.excerpt, "zh")}</p>
-          )
-        }
-      </header>
-
-      <div data-l="en" lang="en" class="p-4 mb-5 rounded-lg bg-secondary/50 border border-border text-sm text-muted-foreground leading-relaxed" data-pagefind-ignore>
-        <strong>{articleLanguage.en}</strong>{intro && <p class="mt-1 whitespace-pre-line">{breakAfterFullStops(intro.summary.en, "en")}</p>}
+      <div lang="zh-Hant" class="prose original">
+        {/* Reprinted plain-text paragraphs retain literal punctuation and numbering. */}
+        {post.data.reposted ? (
+          post.body
+            .trim()
+            .split(/\n\s*\n/)
+            .map((text: string) => <p>{text}</p>)
+        ) : (
+          <Content components={{ a: SiteLink }} />
+        )}
       </div>
 
-      {
-        post.data.coverImage && (
-          <div class="aspect-[16/9] rounded-xl overflow-hidden mb-6">
-            {post.data.coverNid ? (
-              <CaptureEye
-                nid={post.data.coverNid}
-                src={post.data.coverImage}
-                alt={post.data.title}
-                class="h-full"
-                mediaClass="block aspect-[16/9] overflow-hidden"
-                imgClass="w-full h-full object-cover"
-                imgStyle="width: 100%; height: 100%; object-fit: cover;"
-              />
-            ) : (
-              <img
-                src={post.data.coverImage}
-                alt={post.data.title}
-                class="w-full h-full object-cover"
-              />
-            )}
-          </div>
-        )
-      }
+      {post.data.coverNid && (
+        <div
+          class="mt-8 p-4 rounded-lg bg-stone/20 border border-border/50 text-xs text-muted-foreground leading-relaxed"
+          data-pagefind-ignore
+        >
+          <p>
+            <span data-l="zh">
+              <strong>關於封面影像的來源紀錄：</strong>本篇封面影像已註冊至 Numbers Protocol。若影像上顯示
+              Capture Eye 圖示，可懸停或點擊查看影像的來源、創作者與註冊資訊。
+            </span>
+            <span data-l="en">
+              <strong>About the cover image provenance record:</strong> The cover image for this article is
+              registered with Numbers Protocol. If a Capture Eye icon appears on the image, hover over or
+              click it to view source, creator, and registration details.
+            </span>
+          </p>
+        </div>
+      )}
 
-      <div
-        lang="zh-TW"
-        class="prose prose-neutral dark:prose-invert max-w-none prose-img:rounded-lg prose-headings:font-display"
-      >
-        <Content components={{ a: SiteLink }} />
-      </div>
-
-      {
-        post.data.coverNid && (
-          <div class="mt-8 p-4 rounded-lg bg-stone/20 border border-border/50 text-xs text-muted-foreground leading-relaxed" data-pagefind-ignore>
-            <p>
-              <span data-l="zh"><strong>關於封面影像的來源紀錄：</strong>本篇封面影像已註冊至 Numbers Protocol。若影像上顯示 Capture Eye 圖示，可懸停或點擊查看影像的來源、創作者與註冊資訊。</span>
-              <span data-l="en"><strong>About the cover image provenance record:</strong> The cover image for this article is registered with Numbers Protocol. If a Capture Eye icon appears on the image, hover over or click it to view source, creator, and registration details.</span>
-            </p>
-          </div>
-        )
-      }
-
-      {
-        post.data.tags && post.data.tags.length > 0 && (
-          <footer class="flex flex-wrap gap-2 mt-12 pt-8 border-t border-border">
-            {post.data.tags.map((tag) => (
-              <span class="px-3 py-1 bg-secondary rounded-full text-sm text-secondary-foreground">
-                #{tag}
-              </span>
-            ))}
-          </footer>
-        )
-      }
-
-      {inSeries && <ReadingList {currentSlug} />}
-
-      <section class="site-card mt-10 space-y-3" data-pagefind-ignore>
-        <h2 class="font-display text-xl font-medium"><Localized zh="關於作者" en="About the author" /></h2>
-        <p class="leading-relaxed"><Localized {...authorBio} sentenceLines /></p>
+      {post.data.reposted && (
+        <p class="fine source">
+          <Localized {...copy.blog.source} />
+        </p>
+      )}
+      <section class="chapter flow" data-pagefind-ignore>
+        <a href={"mailto:" + profile.email + "?subject=" + encodeURIComponent("Re: " + post.data.title)}>
+          <Localized zh="回信聊這篇" en="Reply by email" />
+        </a>
+        <h2>
+          <Localized zh="接著讀" en="Read next" />
+        </h2>
+        <a href={next.href}>
+          <Localized {...next.title} />
+        </a>
         {related && (
-          <div class="space-y-2">
-            {currentSlug === "zero-to-ai-native" && <p class="text-sm text-muted-foreground"><Localized {...articleContext} /></p>}
-            <a href={related.url} class="text-link"><Localized zh={related.zh} en={related.en} /></a>
+          <a href={related.url} class="block">
+            <Localized zh={related.zh} en={related.en} />
+          </a>
+        )}
+        {currentSlug === "zero-to-ai-native" && (
+          <p class="fine">
+            <Localized {...articleContext} />
+          </p>
+        )}
+        {!related && contextualCta && (
+          <div class="row fine" data-contextual-cta={contextualCta.marker}>
+            <a href={contextualCta.primaryHref}>
+              <Localized zh={contextualCta.primaryZh} en={contextualCta.primaryEn} />
+            </a>
+            <a href={contextualCta.secondaryHref}>
+              <Localized zh={contextualCta.secondaryZh} en={contextualCta.secondaryEn} />
+            </a>
           </div>
         )}
       </section>
-
-      {
-        !related && contextualCta && (
-          <section
-            class="mt-12 border-y border-border py-8 space-y-5"
-            data-pagefind-ignore
-            data-contextual-cta={contextualCta.marker}
-          >
-            <div class="space-y-2">
-              <p class="text-muted-foreground uppercase tracking-widest text-xs font-medium">
-                <span data-l="zh">{contextualCta.eyebrowZh}</span>
-                <span data-l="en">{contextualCta.eyebrowEn}</span>
-              </p>
-              <h2 class="font-display text-xl font-medium">
-                <span data-l="zh">{contextualCta.titleZh}</span>
-                <span data-l="en">{contextualCta.titleEn}</span>
-              </h2>
-              <p class="text-sm text-muted-foreground leading-relaxed">
-                <Localized zh={contextualCta.descriptionZh} en={contextualCta.descriptionEn} sentenceLines />
-              </p>
-            </div>
-
-            <div class="flex flex-wrap gap-4">
-              <a
-                href={contextualCta.primaryHref}
-                class="inline-flex items-center gap-1 px-5 py-3 rounded-md bg-primary text-primary-foreground hover:opacity-90 transition-opacity font-medium"
-                data-cta-role={`${contextualCta.marker}-primary`}
-              >
-                <span data-l="zh">{contextualCta.primaryZh}</span>
-                <span data-l="en">{contextualCta.primaryEn}</span>
-                <span aria-hidden="true">→</span>
-              </a>
-              <a
-                href={contextualCta.secondaryHref}
-                class="inline-flex items-center gap-1 px-5 py-3 rounded-md border border-border hover:bg-secondary transition-colors font-medium"
-                data-cta-role={`${contextualCta.marker}-secondary`}
-              >
-                <span data-l="zh">{contextualCta.secondaryZh}</span>
-                <span data-l="en">{contextualCta.secondaryEn}</span>
-              </a>
-            </div>
-          </section>
-        )
-      }
-
-      <div class="my-12 py-8 border-t border-b border-border grid grid-cols-1 md:grid-cols-2 gap-8" data-pagefind-ignore>
+      {inSeries && <ReadingList {currentSlug} />}
+      <div class="my-8 py-8 border-t border-border grid gap-8" data-pagefind-ignore>
         <Reactions slug={currentSlug} client:only="react" />
-        <div class="md:border-l md:border-border md:pl-8">
+        <div class="">
           <ShareButtons title={post.data.title} slug={post.id.replace(/\.mdx?$/, "")} />
         </div>
       </div>

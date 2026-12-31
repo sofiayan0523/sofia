@@ -52,8 +52,10 @@ check("blog post template has category-aware contextual CTAs", () => {
     `${"${baseUrl}"}speaker`,
     `${"${baseUrl}"}about`,
     `${"${baseUrl}"}blog`,
-    "如果你想把這篇帶回團隊討論",
-    "如果你是從旅行文字認識我",
+    "related.url",
+    "contextualCta.primaryHref",
+    "contextualCta.secondaryHref",
+    "next.href",
   ]);
   return "AI and travel post paths are separated";
 });

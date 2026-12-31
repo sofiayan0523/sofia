@@ -1,80 +1,32 @@
 ---
-import T from "@/components/T.astro";
-import LockedCopy from "./LockedCopy.astro";
+import L from "./Localized.astro";
 import SiteLink from "./SiteLink.astro";
-import HomeCopy from "./HomeCopy.astro";
-import HomeLink from "./HomeLink.astro";
-import { navItems, profile, sitePath } from "@/data/site";
-
-const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const year = new Date().getFullYear();
-const isHome = Astro.url.pathname === baseUrl;
-
-const externalLinks = [
-  { url: "https://x.com/sofia_numbers", label: "Twitter" },
-  { url: profile.linkedin, label: "LinkedIn" },
-  { url: "https://github.com/sofiayan0523", label: "GitHub" },
-  { url: `mailto:${profile.email}`, label: "Email" },
-];
-
-
+import { profile } from "@/data/site";
 ---
 
-<footer class:list={["border-t border-border py-12", !isHome && "mt-24"]}>
-  <div class="container max-w-5xl mx-auto px-6">
-    <div class="flex flex-col md:flex-row justify-between items-start gap-8">
-      <div>
-        <a href={baseUrl} class="font-display text-lg font-medium"><LockedCopy id="nav.brand" /></a>
-        {!isHome && <p class="text-muted-foreground text-sm mt-2 max-w-xs"><LockedCopy id="hero.tag" /></p>}
-      </div>
-
-      <div class="flex flex-wrap gap-x-12 gap-y-6 text-sm">
-        <div class="space-y-3">
-          <p class="text-muted-foreground uppercase tracking-wider text-xs">
-            <T k="footer.navigate" />
-          </p>
-          <div class="flex flex-col gap-2">
-            {
-              navItems.map((item) => (
-                <a
-                  href={sitePath(item.path)}
-                  class={item.id === "nav.contact" ? "button-secondary self-start min-h-11" : "text-foreground/80 hover:text-foreground transition-colors"}
-                >
-                  <LockedCopy id={item.id} />
-                </a>
-              ))
-            }
-          </div>
-        </div>
-
-        <div class="space-y-3">
-          <p class="text-muted-foreground uppercase tracking-wider text-xs">
-            <T k="footer.connect" />
-          </p>
-          <div class="flex flex-col gap-2">
-            {
-              externalLinks.map((item) => (
-                <SiteLink
-                  href={item.url}
-                  rel="noopener noreferrer"
-                  class="text-foreground/80 hover:text-foreground transition-colors"
-                >
-                  {item.label}
-                </SiteLink>
-              ))
-            }
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="mt-12 pt-6 border-t border-border/50 text-center text-muted-foreground text-xs">
-      {isHome ? (
-        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-          <HomeCopy id="footer.credit" />
-          <HomeLink id="footer.top" class="text-link" />
-        </div>
-      ) : <T k="footer.copyright" vars={{ year }} />}
+<footer class="foot wrap">
+  <div class="row">
+    <img src="/images/profile/sofia.png" width="56" height="56" loading="lazy" alt="" />
+    <L zh="台北，台灣" en="Taipei, Taiwan" />
+  </div>
+  <div class="row">
+    <a href={"mailto:" + profile.email}>Email</a>
+    <SiteLink href={profile.linkedin}>LinkedIn</SiteLink>
+    <SiteLink href="https://github.com/sofiayan0523">GitHub</SiteLink>
+    <SiteLink href="https://x.com/sofia_numbers">X</SiteLink>
+  </div>
+  <div class="row">
+    <a href="#top">
+      <L zh="回到上方" en="Back to top" /> ↑
+    </a>
+    <div class="languages">
+      <button data-language="zh" lang="zh-Hant">
+        中文
+      </button>
+      <span aria-hidden="true">/</span>
+      <button data-language="en" lang="en">
+        EN
+      </button>
     </div>
   </div>
 </footer>

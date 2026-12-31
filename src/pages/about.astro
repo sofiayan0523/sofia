@@ -1,89 +1,75 @@
 ---
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import Header from "@/components/Header.astro";
-import Footer from "@/components/Footer.astro";
+import {coverAlt} from "@/data/cover-alt";
+import Page from "@/layouts/Editorial.astro";
+import L from "@/components/Localized.astro";
+import Paragraphs from "@/components/Paragraphs.astro";
 import SiteLink from "@/components/SiteLink.astro";
 import CaptureEye from "@/components/CaptureEye.astro";
-import Localized from "@/components/Localized.astro";
-import LockedCopy from "@/components/LockedCopy.astro";
-import { about, earlierRoles } from "@/data/site-copy";
-import { sitePath } from "@/data/site";
-import { pageMeta } from "@/data/page-meta";
+import copy, { metadata, cats, bookshelf } from "@/data/editorial";
 import { workItems } from "@/data/career";
-
-const outsideLinks = [
-  { label: { zh: "貓咪日常", en: "Cat notes" }, url: "https://www.instagram.com/shiji_zapie/reels/" },
-  { label: { zh: "我的書架", en: "Bookshelf" }, url: "https://wecollect.fun/home/pP5lSFvUzlHHo1oBkbF9" },
-  { label: { zh: "旅行足跡", en: "Travel notes" }, url: sitePath("/blog/?category=travel") },
-];
-const jobs = [
-  { id: 1, href: sitePath("/work/omni-ai/") },
-  { id: 2, href: sitePath("/work/numbers-protocol/") },
-  { id: 3, href: sitePath("/work/#creative-origin") },
-  { id: 4 },
-  { id: 5, href: sitePath("/work/#launch") },
-  { id: 6, href: workItems[4].link, anchor: "dt42", copy: earlierRoles[2].copy },
-] as const;
-const jobGroups = [
-  { heading: "experience.current", jobs: jobs.slice(0, 2) },
-  { heading: "experience.previous", jobs: jobs.slice(2) },
-] as const;
+const c = copy.about;
 ---
-<BaseLayout metadata={pageMeta["/about/"]}>
-  <Header />
-  <main class="site-container space-y-9 pt-28">
-    <h1 class="page-heading"><LockedCopy id="about.h1" /></h1>
-    <section class="grid items-start gap-7 md:grid-cols-[minmax(0,1fr)_14rem]">
-      <div class="space-y-4">
-        <h2 class="font-display text-xl font-medium md:text-2xl"><LockedCopy id="about.s1" /></h2>
-        <p><LockedCopy id="story.open" /></p>
-        {[about.body[0], about.body[1], about.body[3]].map(paragraph => (
-          <p class="whitespace-pre-line leading-relaxed"><Localized {...paragraph} /></p>
-        ))}
+
+<Page metadata={metadata(c.title, c.body[0])}>
+  <section class="lead">
+    <div class="flow">
+      <h1>
+        <L {...c.title} />
+      </h1>
+      <Paragraphs body={c.body} />
+    </div>
+    <a class="photo" href="/blog/2022-life-in-oslo/">
+      <CaptureEye
+        src="/images/posts/2022-life-in-oslo/cover.jpg"
+        nid="bafkreidyqpomt6j3gm5xlzau3qb4aqggttwjbwpvdvfbrhex63pdgum5ke"
+        alt={coverAlt["2022-life-in-oslo"].zh}
+        altEn={coverAlt["2022-life-in-oslo"].en}
+      />
+    </a>
+  </section>
+  {[c.gym, c.teaching, c.other].map((part, i) => (
+    <section class="chapter spread" id={["gym", "dt42", "elsewhere"][i]}>
+      <h2>
+        <L {...part.title} />
+      </h2>
+      <div class="flow">
+        <Paragraphs body={part.body} />
+        {i === 1 && <SiteLink href={workItems[4].link}>DT42 ↗</SiteLink>}
+        {i === 2 && (
+          <>
+            <a href="/blog/tour-leader/">
+              <L {...c.exam} /> ↗
+            </a>
+            <div>
+              <a href="/blog/at-38/">
+                <L zh="38 歲，過著 28 歲的自己想像中的人生" en="At 38, living the life I imagined at 28" />
+              </a>
+            </div>
+            <div class="row">
+              <SiteLink href={bookshelf}>
+                <L zh="我的書架" en="Bookshelf" />
+              </SiteLink>
+              <a href="/blog/?category=travel">
+                <L zh="旅行足跡" en="Travel map" />
+              </a>
+              <SiteLink href={cats}>Zaza &amp; Piepie</SiteLink>
+            </div>
+          </>
+        )}
       </div>
-      <div class="w-44 overflow-hidden rounded-xl md:w-full">
-        <CaptureEye nid="bafybeigro6ao7gyxcjzfyvgicmmdl56iyuj2vbfdswbu4aicytv4efreo4"
-          src={sitePath("/images/profile/sofia.png")} alt="嚴世紀（Sofia Yan）的肖像" altEn="Portrait of Sofia Yan"
-          imgClass="w-full rounded-xl" />
-      </div>
     </section>
-    <section id="experience" class="space-y-4 border-t border-border pt-8">
-      <h2 class="font-display text-xl font-medium md:text-2xl"><LockedCopy id="about.s2" /></h2>
-      {jobGroups.map(group => (
-        <div class="space-y-2">
-          <h3 class="font-medium"><LockedCopy id={group.heading} /></h3>
-          <ol class="divide-y divide-border/60 border-y border-border/60">
-            {group.jobs.map(job => (
-              <li id={"anchor" in job ? job.anchor : undefined} class="grid gap-1 py-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-4">
-                <p class="font-medium">
-                  {"href" in job ? <SiteLink href={job.href} class="text-link"><LockedCopy id={`job.${job.id}.org`} /></SiteLink>
-                    : <LockedCopy id={`job.${job.id}.org`} />}
-                </p>
-                <div>
-                  <p><LockedCopy id={`job.${job.id}.role`} /></p>
-                  {"copy" in job && <p class="text-sm text-muted-foreground"><Localized {...job.copy} /></p>}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      ))}
-    </section>
-    <section class="space-y-4 border-t border-border pt-8">
-      <h2 class="font-display text-xl font-medium md:text-2xl"><LockedCopy id="about.s3" /></h2>
-      <ul class="space-y-2">
-        <li><LockedCopy id="edu.1" /></li>
-        <li><LockedCopy id="edu.2" /></li>
-      </ul>
-    </section>
-    <section class="space-y-4 border-t border-border pt-8">
-      <h2 class="font-display text-xl font-medium md:text-2xl"><LockedCopy id="about.s4" /></h2>
-      <LockedCopy id="life.p1" as="p" class="whitespace-pre-line" />
-      <LockedCopy id="life.p2" as="p" class="whitespace-pre-line" />
-      <ul class="flex flex-wrap gap-x-6 gap-y-2">
-        {outsideLinks.map(({ label, url }) => <li><SiteLink href={url} class="text-link"><Localized {...label} /></SiteLink></li>)}
-      </ul>
-    </section>
-  </main>
-  <Footer />
-</BaseLayout>
+  ))}
+  <section id="experience" class="chapter spread">
+    <h2>
+      <L {...c.formal} />
+    </h2>
+    <div class="flow">
+      <p>
+        <L {...c.roles} />
+      </p>
+      <a href="/speaker/#bio">
+        <L {...c.bio} /> ↗
+      </a>
+    </div>
+  </section>
+</Page>

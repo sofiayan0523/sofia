@@ -45,6 +45,6 @@ const { label, value } = Astro.props;
         field.select();
       }
     });
-    document.addEventListener("sofia:language-change", () => { fallback.hidden = true; });
+    document.addEventListener("sofia:language-change", () => { fallback.hidden = true; success.hidden = true; });
   });
 </script>

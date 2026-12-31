@@ -10,8 +10,10 @@ const external = destination &&
   (destination.protocol === "https:" || destination.protocol === "http:") &&
   destination.hostname !== site.hostname;
 
+// An account's Drive search does not point readers at the published guide.
+const isPersonalSearch = destination?.hostname === "drive.google.com" && destination.pathname.endsWith("/search");
 const relTokens = new Set(rel?.match(/\S+/g));
 if (external) relTokens.add("noopener");
 ---
 
-<a {...attributes} {href} target={external ? "_blank" : target} rel={external ? [...relTokens].join(" ") : rel}><slot /></a>
+{isPersonalSearch ? <span><slot /></span> : <a {...attributes} {href} target={external ? "_blank" : target} rel={external ? [...relTokens].join(" ") : rel}><slot /></a>}

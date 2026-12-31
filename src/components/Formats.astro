@@ -1,0 +1,22 @@
+---
+import HomeCopy from "./HomeCopy.astro";
+import Localized from "./Localized.astro";
+---
+
+<section id="formats" class="space-y-5 border-t border-border pt-8">
+  <h2 class="font-display text-xl font-medium md:text-2xl">
+    <Localized zh="演講與培訓形式" en="Talks and training formats" />
+  </h2>
+  <dl class="grid gap-x-10 sm:grid-cols-2">
+    {(["keynote", "workshop", "program", "executive"] as const).map((format) => (
+      <div class="flex flex-wrap justify-between gap-x-4 border-b border-border py-4">
+        <dt>
+          <HomeCopy id={`speaking.format.${format}.title`} />
+        </dt>
+        <dd class="text-muted-foreground">
+          <HomeCopy id={`speaking.format.${format}.duration`} />
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>

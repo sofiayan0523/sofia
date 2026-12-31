@@ -1,0 +1,28 @@
+---
+import type { story } from "@/data/writing";
+import L from "./Localized.astro";
+interface Props {
+  items: ReturnType<typeof story>[];
+  featured?: boolean;
+}
+const { items, featured } = Astro.props;
+const Heading = featured ? "h3" : "h2";
+---
+
+<ol class:list={["stories", { featured }]}>
+  {items.map((item) => (
+    <li data-topics={item.topics.join(" ")}>
+      <a class="story" href={item.href}>
+        <time datetime={item.date}>{item.date.replaceAll("-", ".")}</time>
+        <div>
+          <Heading>
+            <L {...item.title} />
+          </Heading>
+          <p>
+            <L {...item.summary} />
+          </p>
+        </div>
+      </a>
+    </li>
+  ))}
+</ol>
