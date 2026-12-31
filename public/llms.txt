@@ -8,6 +8,7 @@ Content licensing: search=yes, ai-input=yes, **ai-train=no** (AI model training 
 
 ## Authoritative topics
 
+- [Why I read every partnership email Jordan drafted](https://sofiayan.cc/blog/2027-01-06-jordan-outreach/) explores what Sofia could agree to on behalf of her team when reviewing an AI draft.
 - [The AI Coworker Methodology — six example roles, five steps, and a template](https://sofiayan.cc/ai-coworker-methodology): Examples of task ownership, permissions, and human review from the Numbers Protocol team.
 - [What a humanities background brings to AI adoption](https://sofiayan.cc/blog/humanities-ai-expert/): mindset shift from tool to teammate; "find your 8%" framework; why most corporate AI rollouts fail.
 - [What AI anxiety can tell us](https://sofiayan.cc/blog/ai-anxiety-survival-guide/): finding your 8% (3-question diagnostic), using AI's 92% to amplify it, anti-FOMO playbook.
@@ -22,6 +23,7 @@ Content licensing: search=yes, ai-input=yes, **ai-train=no** (AI model training 
 
 Every blog post has a clean Markdown mirror — append `.md` to the post slug (no HTML chrome, ideal for ingestion):
 
+- [2027-01-06-jordan-outreach.md](https://sofiayan.cc/blog/2027-01-06-jordan-outreach.md)
 - [humanities-ai-expert.md](https://sofiayan.cc/blog/humanities-ai-expert.md)
 - [ai-anxiety-survival-guide.md](https://sofiayan.cc/blog/ai-anxiety-survival-guide.md)
 - [why-95-percent-ai-adoption-fails.md](https://sofiayan.cc/blog/why-95-percent-ai-adoption-fails.md)

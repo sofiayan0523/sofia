@@ -12,6 +12,13 @@ export const blogIntro = {
 };
 
 export const writing = {
+  "2027-01-06-jordan-outreach": {
+    titleEn: "Why I read every partnership email Jordan drafted",
+    summary: {
+      zh: "下個月聊聊辦活動的事，跟下個月一起辦活動，我得先看誰的行事曆？",
+      en: "Are we meeting next month to talk about an event, or are we hosting it next month? That changes whose calendar I need to check."
+    }
+  },
   "zero-to-ai-native": {
     titleEn: "How our team became AI-native",
     summary: {
