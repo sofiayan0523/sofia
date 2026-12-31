@@ -102,10 +102,12 @@ const sections = [
           ))}
         </div>
         <figure>
-          <img src={sitePath("/images/speaker/ai-wave-trustworthy-ai.webp")}
-            alt={collaborationPhotoAlt.zh} data-alt-zh={collaborationPhotoAlt.zh} data-alt-en={collaborationPhotoAlt.en}
-            width="1280" height="853" loading="lazy"
-            class="block aspect-[2.25/1] w-full rounded-lg object-cover object-[50%_35%] md:aspect-[1.6/1]" />
+          <div class="relative aspect-[3/2] overflow-hidden rounded-lg">
+            <img src={sitePath("/images/speaker/ai-wave-trustworthy-ai.webp")}
+              alt={collaborationPhotoAlt.zh} data-alt-zh={collaborationPhotoAlt.zh} data-alt-en={collaborationPhotoAlt.en}
+              width="1280" height="853" loading="lazy"
+              class="collaboration-photo absolute left-0 top-0 h-auto max-w-none" />
+          </div>
           <figcaption class="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
             <div class="text-muted-foreground">
               <Localized zh="AI Wave 微醺夜：Trustworthy AI 星空沙龍" en="AI Wave: Trustworthy AI Evening Salon" />
@@ -137,6 +139,12 @@ const sections = [
 </BaseLayout>
 
 <style>
+  .collaboration-photo {
+    /* Frame the two speakers and keep the audience outside the crop. */
+    width: 232.73%;
+    transform: translate(-16.48%, -20.5%);
+  }
+
   .band { @apply border-t border-border py-8 md:py-10; }
   .heading { @apply mb-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-2; }
   h2 { @apply font-display text-2xl font-medium md:text-3xl; }
