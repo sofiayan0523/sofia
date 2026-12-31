@@ -9,6 +9,7 @@ interface Props {
 }
 
 const { title, slug, lang = DEFAULT_LANG } = Astro.props;
+const canonical = encodeURIComponent(new URL(Astro.url.pathname, Astro.site).href);
 const t = getTranslations(DEFAULT_LANG);
 const en = getTranslations("en");
 ---
@@ -26,7 +27,7 @@ const en = getTranslations("en");
   >
     {/* X (Twitter) */}
     <a
-      href=""
+      href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${canonical}`}
       id="share-x"
       target="_blank"
       rel="noopener noreferrer"
@@ -46,7 +47,7 @@ const en = getTranslations("en");
 
     {/* Facebook */}
     <a
-      href=""
+      href={`https://www.facebook.com/sharer/sharer.php?u=${canonical}`}
       id="share-fb"
       target="_blank"
       rel="noopener noreferrer"
@@ -65,7 +66,7 @@ const en = getTranslations("en");
 
     {/* LinkedIn */}
     <a
-      href=""
+      href={`https://www.linkedin.com/sharing/share-offsite/?url=${canonical}`}
       id="share-linkedin"
       target="_blank"
       rel="noopener noreferrer"
@@ -84,7 +85,7 @@ const en = getTranslations("en");
 
     {/* LINE */}
     <a
-      href=""
+      href={`https://social-plugins.line.me/lineit/share?url=${canonical}`}
       id="share-line"
       target="_blank"
       rel="noopener noreferrer"
@@ -214,7 +215,17 @@ const en = getTranslations("en");
             lang: currentLang(),
             outcome: "clipboard_error",
           });
-          console.error("Failed to copy link:", err);
+          let field = container.querySelector<HTMLInputElement>("input");
+          if (!field) {
+            field = document.createElement("input");
+            field.readOnly = true;
+            field.className = "w-full";
+            field.setAttribute("aria-label", "URL");
+            container.append(field);
+          }
+          field.value = shareUrl;
+          field.focus();
+          field.select();
         }
       });
     }

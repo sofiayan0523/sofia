@@ -1,0 +1,784 @@
+{
+  "home": {
+    "meta": {
+      "title": {
+        "zh": "嚴世紀 Sofia Yan｜創業、旅行與以好奇仰望",
+        "en": "Sofia Yan | Startups, travel and a podcast"
+      },
+      "description": {
+        "zh": "念教育，做科技新創，繞了一圈又開始教書。這裡有我做過的事、旅行筆記，還有和 Mumu 一起選題的《以好奇仰望》。",
+        "en": "I studied education, co-founded tech startups and found my way back to teaching. Here are my projects, travel notes and a podcast I curate with Mumu."
+      }
+    },
+    "title": "Hi, I’m Sofia.",
+    "body": [
+      {
+        "zh": "討厭數學的純種文組人。念中文跟教育，偏偏又不甘於教書跟當編輯。陰錯陽差進了科技新創，在理工學霸環伺的環境裡居然生存了下來，又陰錯陽差成了 co-founder。",
+        "en": "I was the humanities kid who hated math. I studied Chinese and education, then decided teaching and editing weren’t for me. Somehow I ended up at a tech startup, survived being surrounded by engineers, and became a co-founder."
+      },
+      {
+        "zh": "一路做過硬體、群募、區塊鏈，還發過幣。最近又開始教書了，教大家怎麼跟 AI 一起工作。",
+        "en": "Hardware, crowdfunding, blockchain and a token launch later, I’m back to teaching. This time it’s about working with AI."
+      },
+      {
+        "zh": "我對很多事情都蠻好奇的，有時候好奇到會跑去打個工，然後一打就是三年。",
+        "en": "Sometimes I get curious enough about a place to take a part-time job there. In one case I stayed for three years."
+      }
+    ],
+    "gym": {
+      "zh": "那份打工是怎麼回事？",
+      "en": "Where did I work?"
+    },
+    "pick": {
+      "zh": "想先看哪一篇？",
+      "en": "Pick a story"
+    },
+    "all": {
+      "zh": "所有文章",
+      "en": "All writing"
+    },
+    "podcast": {
+      "zh": "以好奇仰望",
+      "en": "A podcast in Mandarin"
+    },
+    "listen": {
+      "zh": "聽的　最近多了一個一起選題的夥伴，Mumu - My Muse AI。第一個想聊的問題是，你敢讓一個很聰明的 Agent 代表你做多少事？",
+      "en": "Listen   I pick topics with Mumu, my Muse AI. How much would you let an agent do on your behalf?"
+    },
+    "play": {
+      "zh": "聽《以好奇仰望》",
+      "en": "Listen to the podcast"
+    },
+    "lately": {
+      "zh": "最近在忙什麼",
+      "en": "Lately"
+    },
+    "now": {
+      "zh": "跟夥伴在做 Omni AI，也跑去別人的辦公室上課。備課的時候發現，光是「這件事平常到底怎麼做」，就可以花掉半堂課，尤其是問到「那如果資料少一欄呢？」的時候。",
+      "en": "I’m building Omni AI with my co-founders and teaching teams how to use AI at work. We can spend half a class on how a task gets done today. Especially once someone asks, “What if a column is missing?”"
+    },
+    "workshop": {
+      "zh": "去教室看看",
+      "en": "Inside a workshop"
+    },
+    "work": {
+      "zh": "做過的一些事",
+      "en": "Things I’ve worked on"
+    },
+    "questions": [
+      {
+        "label": {
+          "zh": "Numbers Protocol",
+          "en": "Numbers Protocol"
+        },
+        "question": {
+          "zh": "照片轉傳了幾百次，還找得到原來是誰拍的嗎？",
+          "en": "Can you trace a photo back to the person who took it after hundreds of reposts?"
+        },
+        "slug": "numbers-protocol"
+      },
+      {
+        "label": {
+          "zh": "Omni AI",
+          "en": "Omni AI"
+        },
+        "question": {
+          "zh": "軟體一個下午就寫好了，但半年後誰負責？",
+          "en": "You built it in an afternoon. Who looks after it six months later?"
+        },
+        "slug": "omni-ai"
+      },
+      {
+        "label": {
+          "zh": "AI 同事實驗",
+          "en": "AI coworker"
+        },
+        "question": {
+          "zh": "信讀完了，AI 可以追後續嗎？",
+          "en": "Could AI follow up after reading the email?"
+        },
+        "slug": "ai-workflows"
+      }
+    ],
+    "more": {
+      "zh": "其他做過的事",
+      "en": "More projects"
+    },
+    "away": {
+      "zh": "下班以後",
+      "en": "Away from my desk"
+    },
+    "life": {
+      "zh": "一個人旅行了五十幾座城市，還是最喜歡沒排行程的那幾個小時。回台北以後，行程通常由 Zaza 和 Piepie 決定。",
+      "en": "After visiting more than fifty cities on my own, I still like the unscheduled hours best. Back in Taipei, Zaza and Piepie tend to set the agenda."
+    },
+    "links": [
+      {
+        "zh": "旅行筆記",
+        "en": "Travel notes"
+      },
+      {
+        "zh": "貓咪日常",
+        "en": "The cats"
+      },
+      {
+        "zh": "寫信給我",
+        "en": "Say hi"
+      }
+    ]
+  },
+  "about": {
+    "title": {
+      "zh": "我是 Sofia，嚴世紀。",
+      "en": "Hi, I’m Sofia Yan."
+    },
+    "body": [
+      {
+        "zh": "大學在臺北教育大學念教育，研究所到政大念華語文教學。\n\n如果當年有人告訴我，十幾年後我會在會議室裡跟大家討論怎麼交代工作給 AI，我大概會先問他 AI 是什麼。",
+        "en": "I studied education at National Taipei University of Education, then went to National Chengchi University to learn how to teach Chinese. Had someone told me I’d end up teaching people how to delegate work to AI, my first question would probably have been, “What’s AI?”"
+      },
+      {
+        "zh": "從來沒特別想過什麼是跨域，回頭一看，默默做了不少跨域的選擇。環境友善支持者，貓奴，不設限人生驚喜（嚇）包開箱中。",
+        "en": "I never set out to cross disciplines. Looking back, I seem to have done it quite a bit. I try to tread lightly, answer to two cats and occasionally get more of a surprise than I bargained for."
+      }
+    ],
+    "gym": {
+      "title": {
+        "zh": "關於那份打工",
+        "en": "About that part-time job"
+      },
+      "body": [
+        {
+          "zh": "抱石爬久了，開始好奇一間抱石館這麼大，平日大家都在上班的時候，裡面到底有多少人？靠晚上跟週末的人潮，現金流撐得起來嗎？",
+          "en": "After a while, I started wondering about the economics of the bouldering gym. How many people came in on a weekday afternoon? Could evenings and weekends cover the quiet hours?"
+        },
+        {
+          "zh": "剛好遠距工作太久了，在家裡待的時間實在有點長，想找個理由固定出門，順便看看人家怎麼經營，就去抱石館打工了。",
+          "en": "I was working remotely and spending a little too much time at home. A shift at the gym would get me out of the house and give me a chance to see how the place worked."
+        },
+        {
+          "zh": "然後，這個「順便」從 2023 年一路順便到 2026 年 10 月 XD",
+          "en": "That little side trip lasted about three years. I finished my last shift in October 2026."
+        }
+      ]
+    },
+    "teaching": {
+      "title": {
+        "zh": "繞了一圈",
+        "en": "Coming back to teaching"
+      },
+      "body": [
+        {
+          "zh": "加入新創團隊後，我跟夥伴一路做了不少事情。在 DT42 想辦法讓人理解什麼是 Edge AI；後來在 Numbers，光是解釋為什麼要替照片留下來源紀錄，就可以講很久。",
+          "en": "At DT42, I tried to explain what edge AI was. Later, at Numbers, I could spend just as long explaining why you might want to know where a photo came from."
+        },
+        {
+          "zh": "現在上企業內訓，我喜歡看大家交作業。尤其是有人拿回去試用，回來說「可是我們平常不會這樣做」的時候，因為通常接下來才會聽到這個流程中最麻煩的地方。",
+          "en": "These days my favorite part of teaching is seeing what people bring back. “We wouldn’t actually do it that way” is usually when I start learning what makes their job difficult."
+        }
+      ]
+    },
+    "other": {
+      "title": {
+        "zh": "其他時間",
+        "en": "The rest of the time"
+      },
+      "body": [
+        {
+          "zh": "有兩隻戶籍在台北的貓。喜歡抱石、瑜伽，偶爾爬山，喜歡嘗試新運動看看身體怎麼反應，最近的一個新嘗試是單板滑雪。個人瑜伽高度 PB 是海拔 5,895 公尺，手抓大腳趾單腳站立式，短期內應該不會想破這個紀錄。",
+          "en": "My two cats are registered in Taipei. I go bouldering, practice yoga and occasionally climb mountains. I like finding out how my body reacts to a new sport. Most recently, snowboarding. My altitude record for a standing hand-to-big-toe pose is 5,895 metres. I’m happy to leave it there."
+        },
+        {
+          "zh": "從 Kilimanjaro 下山以後一直想著，人如果多了點時間，可以拿來做什麼。非洲遊記拖到現在沒寫完，倒是跑去考了外語領隊，2026 年 11 月拿到執業證了。",
+          "en": "Coming down from Kilimanjaro, I kept wondering what we’d do with a little more time. I still haven’t finished the travelogue. I did get my tour leader’s license in November 2026."
+        }
+      ]
+    },
+    "exam": {
+      "zh": "後來怎麼跑去考領隊？",
+      "en": "How I ended up taking the exam"
+    },
+    "formal": {
+      "zh": "需要正式一點的版本嗎？",
+      "en": "Looking for the formal version?"
+    },
+    "roles": {
+      "zh": "Omni AI 共同創辦人暨商務長　·　Numbers Protocol 共同創辦人暨成長策略長。過去參與 DT42 商務開發、Capture 與 AIKEA 群募行銷、Creative Origin 行銷創意及 Creative Origin Alliance 創立。",
+      "en": "Co-founder & CBO at Omni AI and Co-founder & CGO at Numbers Protocol. Previously in business development at DT42, crowdfunding for Capture and AIKEA, and creative marketing at Creative Origin. Founding member of the Creative Origin Alliance."
+    },
+    "bio": {
+      "zh": "複製講者簡介",
+      "en": "Get my speaker bio"
+    }
+  },
+  "work": {
+    "intro": {
+      "zh": "有幾件事做了好幾年，好像永遠都還有下一個問題。\n\n也有一些做到一半，才發現一開始問錯了。",
+      "en": "Some projects keep giving me new questions years later. On others I got halfway through before realizing I’d asked the wrong question. Here are a few of each."
+    },
+    "title": {
+      "zh": "從一個問題開始",
+      "en": "Pick a question"
+    },
+    "more": {
+      "zh": "還有幾件小事",
+      "en": "A few more things"
+    },
+    "alliance": {
+      "zh": "作品可以追溯到作者，接著呢？我和創作者、平台、技術團隊一起討論 AI 訓練與授權。",
+      "en": "Once you can trace a work to its creator, who can use it for training? I helped start a conversation between creators, platforms and developers."
+    },
+    "shorts": {
+      "zh": "跟夥伴一起做的 YouTube 頻道，試試看一支短片能不能只講一件事，還把它講清楚。",
+      "en": "A YouTube channel I co-created to see how clearly we could explain one idea in a short video."
+    }
+  },
+  "projects": [
+    {
+      "slug": "omni-ai",
+      "title": {
+        "zh": "還沒弄清楚要做什麼，怎麼報價？",
+        "en": "What can you quote before you know what to build?"
+      },
+      "body": [
+        {
+          "zh": "假設你每天早上都得打開一張試算表，再把昨天通訊軟體裡的訊息翻一遍，有人臨時改了數量，有人只回了一個「好」。老闆說，這個可不可以用 AI 做？我想先知道那個「好」是回哪一句？",
+          "en": "Imagine opening a spreadsheet every morning and scrolling through yesterday’s messages. Someone changed a quantity. Someone else just wrote “OK.” Your boss asks if AI could do this."
+        },
+        {
+          "zh": "要是連同事都得打電話確認，換成 AI，也只是多了一個不知道的人。",
+          "en": "I’d want to know which message that “OK” referred to. If a colleague needs to call and check, adding AI gives us one more party who doesn’t know."
+        },
+        {
+          "zh": "我跟夥伴把這一段拆出來，讓企業可以先委託我們看一輪工作流程。哪些欄位用公式就能比對，哪些訊息需要判讀，碰到例外該停在哪裡。弄清楚以後，才知道開發費值得花在哪裡。",
+          "en": "We made that first investigation a service in its own right. We map the checks a formula can handle, the messages that need interpretation and the exceptions that should stop the process. Then we can price the work that’s worth doing."
+        },
+        {
+          "zh": "通常我還會多問一句，「下個月表格換了，誰會第一個發現它算錯？」這個人的工作也要算進去。",
+          "en": "One more question. When the spreadsheet changes next month, who’ll notice the first wrong result? Their work belongs in the plan too."
+        }
+      ],
+      "role": {
+        "zh": "Co-founder & CBO · 服務設計與商業開發",
+        "en": "Co-founder & CBO · Service design and business development"
+      },
+      "cta": {
+        "zh": "看看我們怎麼合作",
+        "en": "Explore Omni Care"
+      },
+      "key": "omni",
+      "name": {
+        "zh": "Omni AI",
+        "en": "Omni AI"
+      },
+      "question": {
+        "zh": "還沒弄清楚要做什麼，怎麼報價？",
+        "en": "What can you quote before you know what to build?"
+      }
+    },
+    {
+      "slug": "numbers-protocol",
+      "title": {
+        "zh": "照片轉傳過幾次，還找得回去嗎？",
+        "en": "Can you trace a reposted photo back to its source?"
+      },
+      "body": [
+        {
+          "zh": "如果我傳一張照片給你，說這是今天在台北拍的，你會怎麼確認？放大看路牌，找天氣紀錄，或是乾脆問我，原始檔還在嗎？",
+          "en": "If I sent you a photo and said I took it in Taipei today, how would you check? Zoom in on a street sign? Look up the weather? Ask me for the original?"
+        },
+        {
+          "zh": "我在 Numbers 負責把這個問題拿去跟不同的人聊。拍照的人在意作品被拿走以後還找不找得到自己。編輯多問了一步，從拍攝到刊出之間，還有誰動過這張照片？",
+          "en": "At Numbers I took that question to photographers and editors. Photographers wanted attribution to travel with their work. Editors also wanted to know what had changed before publication."
+        },
+        {
+          "zh": "從 Capture 上市、經營國際社群，到跟媒體合作做選舉影像紀錄，每次都得重新解釋一次，來源紀錄可以幫你找回線索，至於照片旁邊那句「今天在台北」，還是得有人查。",
+          "en": "From launching Capture and growing an international community to working with newsrooms on election coverage, I kept coming back to the same distinction. Provenance gives you a trail to follow. Someone still needs to check the caption."
+        }
+      ],
+      "role": {
+        "zh": "Co-founder & CGO · 市場、社群與媒體合作",
+        "en": "Co-founder & CGO · Growth, community and media partnerships"
+      },
+      "cta": {
+        "zh": "看 Numbers Protocol",
+        "en": "Visit Numbers Protocol"
+      },
+      "key": "numbers",
+      "name": {
+        "zh": "Numbers Protocol",
+        "en": "Numbers Protocol"
+      },
+      "question": {
+        "zh": "我看到的這張照片，跟現場那張有什麼關係？",
+        "en": "How does the photo on my screen relate to the original?"
+      }
+    },
+    {
+      "slug": "ai-workflows",
+      "title": {
+        "zh": "一封合作信，AI 可以做到哪一步？",
+        "en": "How far can AI take a partnership inquiry?"
+      },
+      "body": [
+        {
+          "zh": "把一封信摘要完，跟把一件合作案子追完，中間差了好幾封信。還有幾通沒人記得要寫下來的電話。",
+          "en": "There’s a whole thread between summarizing an email and seeing a partnership through. And a few phone calls nobody thought to write down."
+        },
+        {
+          "zh": "假設我星期一回覆「等你們確認人數再報價」。星期三，同事說對方剛打來了。這時候我會先看兩件事，電話裡確認了什麼？原本排好的追蹤提醒還會不會跳出來？",
+          "en": "Say I reply on Monday that I’ll quote once we know the headcount. On Wednesday a colleague takes a call. What did the client confirm? And is the old reminder still going to go off?"
+        },
+        {
+          "zh": "我希望留下來的紀錄很簡單。最後誰跟誰說了什麼、現在換誰動作、什麼時候需要再看一次。這樣明天換一個人打開，也不用從頭猜。",
+          "en": "I want the next person to see who said what, whose turn it is and when to check again. That saves them rereading the entire thread."
+        }
+      ],
+      "cta": {
+        "zh": "試寫一份 AI 職務說明",
+        "en": "Try writing a job description"
+      },
+      "key": "workflow",
+      "name": {
+        "zh": "AI 同事",
+        "en": "AI coworker"
+      },
+      "question": {
+        "zh": "如果要替 AI 寫一份職務說明，我會怎麼寫？",
+        "en": "What belongs in an AI coworker’s job description?"
+      }
+    },
+    {
+      "slug": "launch",
+      "title": {
+        "zh": "把相機帶回家以前",
+        "en": "Before you bring a camera home"
+      },
+      "body": [
+        {
+          "zh": "兩次做群募行銷，我都得想像一個人看到產品頁，手指停在贊助按鈕上，還有哪件事讓他按不下去。",
+          "en": "For both launches I tried to picture someone hovering over the pledge button. What would make them hesitate?"
+        },
+        {
+          "zh": "AIKEA 是一台要擺在家裡的相機。介紹它有多聰明之前，得先回答家裡的畫面會去哪裡。到了 Capture，方向剛好反過來，照片離開手機以後，我希望哪些資訊還跟著它？",
+          "en": "With AIKEA, a camera for the home, privacy came before clever features. Where would the footage go? Capture turned that question around. What information should stay with a photo once it leaves my phone?"
+        },
+        {
+          "zh": "我負責產品定位、上市和群募溝通。兩份產品頁如果把第一段對調，大概就知道有沒有寫對了。",
+          "en": "I led positioning and launch communications. My quick test for the copy is to swap the opening paragraphs. They should sound hopelessly out of place."
+        }
+      ],
+      "role": {
+        "zh": "Crowdfunding Marketing Director",
+        "en": "Crowdfunding Marketing Director"
+      },
+      "key": "launch",
+      "name": {
+        "zh": "Capture × AIKEA",
+        "en": "Capture × AIKEA"
+      },
+      "question": {
+        "zh": "兩次賣 “拍照”，得回答兩個完全不同的問題。",
+        "en": "Two cameras, two very different pitches."
+      }
+    },
+    {
+      "slug": "teaching",
+      "title": {
+        "zh": "為什麼第二堂都在看作業？",
+        "en": "Why spend a class on homework?"
+      },
+      "body": [
+        {
+          "zh": "第一堂課大家一起做出一個可以跑的東西，但更令我感到好奇的是，回去上班那天，有沒有人再把它打開來用第二次。",
+          "en": "We build something that works in the first class. What I’m curious about is who opens it a second time back at work."
+        },
+        {
+          "zh": "所以第二堂留了很多時間看大家的作業。做到哪裡停下來？哪一步還要問隔壁同事？如果每次都得重新整理一小時的資料，那省下來的十分鐘還蠻貴的。",
+          "en": "So we spend much of the next class looking at what happened. Where did you stop? What did you have to ask a colleague? Saving ten minutes gets expensive if it takes an hour to prepare the data."
+        },
+        {
+          "zh": "再往下才會討論，這件事請 AI 幫一次就好、寫成固定的小工具，或是值得交給一個會持續追蹤的 Agent。帶一件下週還會再做的事來，就有材料可以上課了。",
+          "en": "Then we can choose between one-off AI help, a small tool and an agent that follows up over time. Bring something you’ll have to do again next week. That’s enough to start."
+        }
+      ],
+      "cta": {
+        "zh": "聊聊你們的課",
+        "en": "Plan a workshop"
+      },
+      "key": "teaching",
+      "name": {
+        "zh": "教學現場",
+        "en": "Teaching"
+      },
+      "question": {
+        "zh": "為什麼第二堂課花那麼多時間看作業？",
+        "en": "Why spend so much of the second class on homework?"
+      }
+    }
+  ],
+  "method": {
+    "title": {
+      "zh": "信讀完了，誰來追後續？",
+      "en": "Who follows up?"
+    },
+    "body": [
+      {
+        "zh": "收到一封合作邀請，AI 摘要完，寫好回信草稿，我按下寄出。過了兩週才想起來，欸，對方是不是一直沒回？",
+        "en": "An AI assistant summarizes an invitation and drafts a reply. I hit send. Two weeks later it occurs to me that I never heard back."
+      },
+      {
+        "zh": "如果打算把這件事交出去，我會這樣寫職務說明：只讀指定的合作信件，記下雙方答應的事、負責人和日期，三個工作天沒收到回覆的話提醒我。可以擬稿，但寄出、報價跟答應交期都先等我確認。",
+        "en": "Here’s the job I’d give it. Read only the designated threads. Record commitments, owners and dates. After three working days without a reply, remind me. Draft freely, but wait for approval before sending, quoting or promising a deadline."
+      },
+      {
+        "zh": "試跑一次　挑一封舊信 → 標出能看的資料 → 寫出要交的東西 → 拿例外測試 → 留下下一個人類能接手的紀錄。",
+        "en": "Try it on an old email. Set the access limits, define the output, test an exception and leave a record another person can pick up."
+      },
+      {
+        "zh": "三種值得重跑的情況　對方換了主旨、兩封信的日期不同、同事已經用電話回覆；最後一種，記得留一個讓人手動結案的地方。",
+        "en": "Three tests worth running again. A changed subject line, conflicting dates and a reply by phone. For that last one, give people a way to close the task manually."
+      }
+    ],
+    "copy": {
+      "zh": "複製這份職務說明",
+      "en": "Copy the job description"
+    }
+  },
+  "blog": {
+    "title": {
+      "zh": "有空才寫",
+      "en": "Things I write about"
+    },
+    "body": [
+      {
+        "zh": "工作上有些事情講了很多次，乾脆寫起來。",
+        "en": "Some things I write down because I’ve explained them one too many times."
+      },
+      {
+        "zh": "旅行通常是怕自己忘記，但遊記的產出速度長年跟不上旅行的速度，所以有些地方就真的忘記了。",
+        "en": "I keep travel notes to remember where I’ve been. I travel faster than I write, though, so some of those memories are probably gone for good."
+      },
+      {
+        "zh": "其他大概就是一些當下覺得蠻有意思，想記下來的事情。",
+        "en": "The rest is whatever caught my attention long enough for me to write it down."
+      },
+      {
+        "zh": "不定期更新，沒有 KPI。",
+        "en": "No publishing schedule. No KPIs."
+      }
+    ],
+    "topics": {
+      "all": {
+        "zh": "全部",
+        "en": "All"
+      },
+      "work": {
+        "zh": "工作這件事",
+        "en": "On Work"
+      },
+      "ai": {
+        "zh": "跟",
+        "en": "AI 一起生活 Living with AI"
+      },
+      "tried": {
+        "zh": "一些跑去做了的事",
+        "en": "Things I Tried"
+      },
+      "elsewhere": {
+        "zh": "在別的地方",
+        "en": "Elsewhere"
+      },
+      "life": {
+        "zh": "有的沒的",
+        "en": "Miscellany"
+      }
+    },
+    "source": {
+      "zh": "原刊於 Facebook，移至這裡時略作整理。",
+      "en": "Originally posted on Facebook and lightly edited for this site."
+    },
+    "empty": {
+      "zh": "這裡暫時沒有文章。看全部",
+      "en": "Nothing here yet. See all posts"
+    }
+  },
+  "podcast": {
+    "title": {
+      "zh": "以好奇仰望",
+      "en": "A podcast in Mandarin"
+    },
+    "body": [
+      {
+        "zh": "有時候看到一則新創新聞，第一個反應是「這也有人買？」接下來就會想知道，誰買、為什麼買，還有用了一個月以後，會不會繼續付錢。",
+        "en": "Sometimes I read a startup story and think, “People pay for that?” Then I want to know who pays, why, and whether they’re still paying a month later."
+      },
+      {
+        "zh": "《以好奇仰望》是我和 Mumu（我的 Muse AI）一起選題的 Podcast，適合散步、運動、打掃的時候聽。走到目的地還沒想通的問題，歡迎寫信來一起想。",
+        "en": "I pick topics for 以好奇仰望 with Mumu, my Muse AI. Listen in Mandarin on a walk, during a workout or while cleaning the house. If a question follows you home, I’d love to hear it."
+      }
+    ],
+    "listen": {
+      "zh": "在 Spotify 收聽",
+      "en": "Listen on Spotify"
+    },
+    "first": {
+      "zh": "先聽這集",
+      "en": "Start with Pickle"
+    },
+    "episode": "【矽谷新創】Pickle 爆紅之後：個人 agent 賣的不是聰明，是可被信任的委託",
+    "summary": {
+      "zh": "請 AI 整理信箱，跟讓它用我的名字回信，中間差了多少信任？聽完這集，可以拿自己信箱裡最新的三封信試想一下。",
+      "en": "How far is it from sorting my inbox to replying in my name? Think about the last three emails you received. Which would you let an agent answer?"
+    },
+    "play": {
+      "zh": "播放單集",
+      "en": "Play episode"
+    },
+    "related": {
+      "zh": "延伸閱讀　信讀完了，誰來追後續？",
+      "en": "Related reading   Who follows up?"
+    },
+    "send": {
+      "zh": "想聽什麼？寄一個問題給我。",
+      "en": "Have a question for a future episode? Send it my way."
+    },
+    "fallback": {
+      "zh": "播放器沒載入？去 Spotify 聽",
+      "en": "Player not loading? Listen on Spotify"
+    }
+  },
+  "speaker": {
+    "title": {
+      "zh": "偶爾在台上，偶爾負責問問題",
+      "en": "Talks and conversations"
+    },
+    "intro": {
+      "zh": "上台分享時，我喜歡帶一件自己做過的事去，講講當初怎麼想、後來哪裡想錯了。主持的時候，最想追問的通常是「可以舉個例子嗎？」",
+      "en": "When I speak, I like to bring a project and talk through what I got right and what I missed. When I moderate, my favorite follow-up is usually “Can you give us an example?”"
+    },
+    "ideas": {
+      "zh": "可以聊的題目",
+      "en": "Talk ideas"
+    },
+    "topics": [
+      [
+        {
+          "zh": "信讀完了，誰追後續？",
+          "en": "Who follows up?"
+        },
+        {
+          "zh": "跟主管和第一線同事一起拆一封信，找出哪些地方可以放手、哪些得自己看。",
+          "en": "Managers and frontline teams map where an AI assistant can act and when it needs to stop."
+        }
+      ],
+      [
+        {
+          "zh": "從群募到企業採購",
+          "en": "From crowdfunding to procurement"
+        },
+        {
+          "zh": "當使用者和付錢的人不同，產品第一句話要寫給誰看？",
+          "en": "Who gets the first line of a pitch when the buyer and user are different people?"
+        }
+      ],
+      [
+        {
+          "zh": "照片是真的，圖說呢？",
+          "en": "The photo is real. What about the caption?"
+        },
+        {
+          "zh": "跟媒體和創作者從一張照片看來源紀錄能回答什麼，還缺哪些證據。",
+          "en": "A practical look at provenance and its limits for newsrooms and creators."
+        }
+      ],
+      [
+        {
+          "zh": "寫得出來以後呢？",
+          "en": "It worked yesterday"
+        },
+        {
+          "zh": "給開始用 AI 寫工具的團隊。用一個「昨天還能跑」的例子討論測試、權限與維護。",
+          "en": "Testing, permissions and maintenance for teams building their own software with AI."
+        }
+      ]
+    ],
+    "selected": {
+      "zh": "幾次印象深刻的分享",
+      "en": "Selected appearances"
+    },
+    "events": [
+      {
+        "name": {
+          "zh": "Startup@Taipei",
+          "en": "Startup@Taipei"
+        },
+        "date": "2026.08.19",
+        "description": {
+          "zh": "新創團隊用 AI 開發時，怎麼提早發現風險？",
+          "en": "Managing risk in AI-assisted development"
+        }
+      },
+      {
+        "name": {
+          "zh": "台灣雲協",
+          "en": "Taiwan Cloud & IoT Association"
+        },
+        "date": "2026",
+        "description": {
+          "zh": "把邊緣 AI 帶到石虎會經過的路上。",
+          "en": "Edge AI and leopard-cat road safety"
+        }
+      },
+      {
+        "name": {
+          "zh": "RightsCon 周邊活動",
+          "en": "RightsCon"
+        },
+        "date": "2025",
+        "description": {
+          "zh": "主持與分享，談影像、信任與驗證。",
+          "en": "Moderator and speaker on digital trust"
+        }
+      },
+      {
+        "name": {
+          "zh": "Meet Taipei",
+          "en": "Meet Taipei"
+        },
+        "date": "2024",
+        "description": {
+          "zh": "與談，AI 和區塊鏈在哪裡碰上？",
+          "en": "Panelist on AI and blockchain"
+        }
+      },
+      {
+        "name": {
+          "zh": "瑞士日內瓦",
+          "en": "Geneva"
+        },
+        "date": "2024",
+        "description": {
+          "zh": "與談，AI 時代如何處理假訊息？",
+          "en": "Geneva panel on disinformation in the age of AI"
+        }
+      }
+    ],
+    "listen": {
+      "zh": "如果想先聽聽看",
+      "en": "Listen first"
+    },
+    "suggestions": {
+      "zh": "想聊遠距工作，從 TEC TALK 開始。好奇照片跟區塊鏈的關係，聽區塊勢。想知道行銷人怎麼自己做工具，選數位關鍵字。",
+      "en": "Try TEC TALK for remote work, Blocktrend for photos and blockchain, or 數位關鍵字 for marketing teams building their own tools."
+    },
+    "organizers": {
+      "zh": "給主辦單位",
+      "en": "Speaker bio"
+    },
+    "bio": {
+      "zh": "嚴世紀（Sofia Yan）是 Omni AI 共同創辦人暨商務長、Numbers Protocol 共同創辦人暨成長策略長。從華語文教學跨入科技新創，參與硬體群募、國際市場開發及數位影像溯源，近年陪企業與非營利組織從日常工作出發，練習與 AI 分工。",
+      "en": "Sofia Yan is Co-founder and Chief Business Officer at Omni AI and Co-founder and Chief Growth Officer at Numbers Protocol. Trained in teaching Chinese, she has worked on hardware launches, international growth and digital provenance. She now helps businesses and nonprofits decide how to share everyday work with AI."
+    },
+    "actions": [
+      {
+        "zh": "複製簡介",
+        "en": "Copy bio"
+      },
+      {
+        "zh": "已複製",
+        "en": "Copied"
+      },
+      {
+        "zh": "下載講者資料",
+        "en": "Download speaker kit"
+      },
+      {
+        "zh": "邀請演講或主持",
+        "en": "Invite me to speak or moderate"
+      }
+    ]
+  },
+  "hello": {
+    "title": {
+      "zh": "還沒想得很清楚也可以寫信",
+      "en": "A rough idea is enough"
+    },
+    "intro": {
+      "zh": "如果你們最近常常有人問「這個 AI 可以做吧？」但每個人說的「這個」好像都不太一樣，歡迎帶一個例子來聊。",
+      "en": "If everyone on your team keeps asking “Could AI do this?” and nobody seems to mean the same thing by “this,” send me an example."
+    },
+    "topics": [
+      [
+        {
+          "zh": "企業內訓",
+          "en": "Workshops"
+        },
+        {
+          "zh": "告訴我誰會來上課，以及你希望他們隔天回去能做哪件事。",
+          "en": "Who’s coming, and what would you like them to do the next day?"
+        }
+      ],
+      [
+        {
+          "zh": "策略顧問",
+          "en": "Advisory work"
+        },
+        {
+          "zh": "跟我說你們卡在哪個決定、試過什麼，以及接下來由誰執行。",
+          "en": "What decision is holding you up? What have you tried, and who will carry it forward?"
+        }
+      ],
+      [
+        {
+          "zh": "演講、主持或訪談",
+          "en": "Events and interviews"
+        },
+        {
+          "zh": "請附上日期、地點、聽眾、語言和預算範圍。",
+          "en": "Include the date, location, audience, language and budget range."
+        }
+      ]
+    ],
+    "other": {
+      "zh": "單純想聊一本書、一間抱石館或下一集的題目也可以。",
+      "en": "A book, a climbing gym or an idea for the next episode works too."
+    },
+    "draft": {
+      "zh": "信件草稿",
+      "en": "Email draft"
+    },
+    "subject": [
+      {
+        "zh": "主旨",
+        "en": "Subject"
+      },
+      {
+        "zh": "想聊聊［主題］｜［單位］",
+        "en": "A conversation about [topic] with [organization]"
+      }
+    ],
+    "body": {
+      "zh": "Hi Sofia，我是［姓名］。我們最近在［情境］碰到［具體問題］，已經試過［做法］。想邀請妳［合作方式］，希望能在［時間］前［預期結果］。方便聊聊嗎？",
+      "en": "Hi Sofia, I’m [name]. We’ve run into [problem] while [context] and tried [approach]. Would you be open to [format]? We’d like to [outcome] by [date]."
+    },
+    "actions": [
+      {
+        "zh": "開啟郵件草稿",
+        "en": "Open email draft"
+      },
+      {
+        "zh": "複製邀約",
+        "en": "Copy note"
+      },
+      {
+        "zh": "沒開啟信箱？複製文字貼到常用的信箱。",
+        "en": "No email app? Copy the note into your inbox."
+      }
+    ]
+  },
+  "missing": {
+    "zh": "找不到這頁。可能是我搬了家，忘記留地址。回首頁，或去翻翻文章。",
+    "en": "I may have moved this page without leaving a forwarding address. Go home or browse the archive."
+  }
+}

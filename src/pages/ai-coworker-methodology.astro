@@ -9,7 +9,9 @@ import SectionHeading from "@/components/SectionHeading.astro";
 import JordanExample from "@/components/JordanExample.astro";
 import CopyText from "@/components/CopyText.astro";
 import { methodology, roles, steps, pitfalls, template, readiness, methodFaqs } from "@/data/methodology-copy";
-import { pageMeta } from "@/data/page-meta";
+import copy,{metadata} from "@/data/editorial";
+import Paragraphs from "@/components/Paragraphs.astro";
+const c=copy.method;
 import { sitePath } from "@/data/site";
 
 const faqs = [...methodFaqs, {
@@ -22,14 +24,14 @@ const decisionColumns = [
   { title: { zh: "禁止執行", en: "Prohibited" }, action: { zh: "由 Jordan 自行寄出", en: "Jordan sends the email" } },
 ];
 ---
-<BaseLayout metadata={pageMeta["/ai-coworker-methodology/"]} faq={faqs.map(({ question, answer }) => ({ question: question.zh, answer: answer.zh }))}>
+<BaseLayout metadata={metadata(c.title,c.body[0])} faq={faqs.map(({ question, answer }) => ({ question: question.zh, answer: answer.zh }))}>
   <Header />
-  <main class="site-container pt-28">
-    <div class="mx-auto max-w-3xl space-y-12">
+  <main class="wrap">
+    <div class="measure space-y-12">
       <section class="space-y-5">
-        <h1 class="page-heading"><Localized {...methodology.title} /></h1>
-        <p class="font-display text-xl font-medium"><LockedCopy id="method.question" /></p>
-        <p class="text-lg leading-relaxed text-muted-foreground"><Localized {...methodology.intro} sentenceLines /></p>
+        <h1><Localized {...c.title}/></h1>
+        <Paragraphs body={c.body}/>
+        <CopyText label={c.copy} value={c.body[1]}/>
         <div class="flex flex-wrap gap-4">
           <a href="#canvas" class="button-primary"><Localized zh="試寫一份職務說明" en="Draft a role" /></a>
           <a href={sitePath("/work/ai-workflows/")} class="button-secondary"><Localized zh="看完整案例" en="Read the case study" /></a>
@@ -38,7 +40,7 @@ const decisionColumns = [
 
       <section id="roles" class="space-y-5 border-t border-border pt-8">
         <SectionHeading title={{ zh: "六個角色範例", en: "Six example roles" }} intro={methodology.rolesIntro} />
-        <div class="grid gap-4 sm:grid-cols-2">
+        <div class="grid gap-4 md:grid-cols-2">
           {roles.map((role) => (
             <article class="site-card space-y-2">
               <h3 class="font-display text-lg font-medium"><Localized {...role.name} /></h3>
@@ -105,7 +107,7 @@ const decisionColumns = [
       </section>
 
       <!-- TAEA Connection -->
-      <section class="space-y-6 bg-card border border-border rounded-xl p-8">
+      <section class="space-y-6 border-t border-border pt-8">
         <h2 class="font-display text-xl md:text-2xl font-medium">
           <span data-l="zh">TAEA、Z App 與 Omni 怎麼接到日常工作</span>
           <span data-l="en">How TAEA, Z App, and Omni connect to daily work</span>
@@ -125,14 +127,14 @@ const decisionColumns = [
           </span>
         </p>
         <div class="grid md:grid-cols-2 gap-4">
-          <div class="rounded-lg border border-border/60 p-5 space-y-2">
+          <div class="border-t border-border pt-5 space-y-2">
             <h3 class="font-display text-lg font-medium">Z App</h3>
             <p class="text-sm text-foreground/70 leading-relaxed">
               <span data-l="zh">用來把任務、決策、審核、紀錄和跨部門交接整理成可追蹤的資料流，讓 AI 可以在有權限與上下文的地方參與，而不是只停在聊天視窗。</span>
               <span data-l="en">Used to organize tasks, decisions, approvals, records, and cross-team handoffs into traceable data flows, so AI can participate with permissions and context instead of staying inside a chat window.</span>
             </p>
           </div>
-          <div class="rounded-lg border border-border/60 p-5 space-y-2">
+          <div class="border-t border-border pt-5 space-y-2">
             <h3 class="font-display text-lg font-medium">Omni</h3>
             <p class="text-sm text-foreground/70 leading-relaxed">
               <span data-l="zh">用來維運 AI 工作流的記憶、週期檢查、audit trail 和 human-in-the-loop 節點，讓 AI 同事的工作可以被追蹤、交接與修正。</span>
@@ -181,7 +183,7 @@ const decisionColumns = [
       </section>
       <div class="flex flex-wrap gap-4">
         <a href={sitePath("/speaker/#booking")} class="button-primary"><Localized zh="帶到團隊裡練習" en="Bring this to your team" /></a>
-        <a href={sitePath("/#advisory")} class="button-secondary"><Localized zh="討論企業導入" en="Discuss AI adoption" /></a>
+        <a href={sitePath("/hello/#advisory")} class="button-secondary"><Localized zh="討論企業導入" en="Discuss AI adoption" /></a>
       </div>
     </div>
   </main>

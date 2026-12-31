@@ -1,53 +1,80 @@
 ---
-import LockedCopy from "@/components/LockedCopy.astro";
-import ThemeToggle from "@/components/ThemeToggle.tsx";
-import LanguageSwitcher from "@/components/LanguageSwitcher.tsx";
-import { navItems, sitePath } from "@/data/site";
-
-const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-
-const currentPath = Astro.url.pathname;
-// Strip Astro base path (e.g. "/" or legacy "/sofia") so isActive() can match clean paths.
-const basePrefix = baseUrl.replace(/\/$/, "");
-const stripBase = (p: string) =>
-  basePrefix && p.startsWith(basePrefix) ? p.slice(basePrefix.length) || "/" : p;
-const here = stripBase(currentPath);
-const isHome = here === "/";
-const links = navItems.filter(item => item.id !== "nav.speaking");
-const linkHref = (item: typeof links[number]) =>
-  isHome && item.path.startsWith("/#") ? item.path.slice(1) : sitePath(item.path);
-
-const isActive = (path: string) => {
-  if (path.includes("#")) return false;
-  const section = path.replace(/\/$/, "");
-  return path === "/" ? here === "/" : here === section || here.startsWith(path);
-};
+import L from "./Localized.astro";
+import { navigation } from "@/data/editorial";
+const path = Astro.url.pathname;
 ---
 
-<header class="sticky top-0 z-50 -mb-16 border-b border-border/50 bg-background/95 backdrop-blur-md">
-  <div class="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center px-4 sm:px-6 md:h-16 md:grid-cols-[1fr_auto_auto] md:gap-4">
-    <a href={isHome ? "#top" : baseUrl}
-      class="w-fit py-2 font-display text-xl font-medium tracking-tight transition-opacity hover:opacity-70">
-      <LockedCopy id="nav.brand" />
-    </a>
-    <nav class="col-span-full row-start-2 flex items-center justify-between gap-1 pb-1 text-sm max-[360px]:text-[13px] md:col-span-1 md:col-start-2 md:row-start-1 md:pb-0">
-      {links.map(item => {
-        const active = isActive(item.path);
-        return (
-          <a href={linkHref(item)} aria-current={active ? "page" : undefined}
-            class:list={[
-              "rounded-md px-1 py-2.5 text-center transition-colors sm:px-3 md:py-2",
-              item.id === "nav.contact" ? "font-medium text-primary hover:underline"
-                : active ? "font-medium text-foreground underline underline-offset-4" : "text-foreground/80 hover:text-primary",
-            ]}>
-            <LockedCopy id={item.id} />
-          </a>
-        );
-      })}
-    </nav>
-    <div class="col-start-2 row-start-1 flex items-center gap-1 md:col-start-3">
-      <LanguageSwitcher client:load />
-      <ThemeToggle client:load />
-    </div>
+<header class="mast wrap" id="top">
+  <a class="signature" href="/">
+    Sofia Yan
+  </a>
+  <nav id="navigation">
+    {navigation.map(([href, zh, en]) => (
+      <a href={href} aria-current={path.startsWith(href) ? "page" : undefined}>
+        <L {zh} {en} />
+      </a>
+    ))}
+  </nav>
+  <div class="languages">
+    <button data-language="zh" lang="zh-Hant">
+      中文
+    </button>
+    <span aria-hidden="true">/</span>
+    <button data-language="en" lang="en">
+      EN
+    </button>
   </div>
+  <button id="menu" aria-controls="navigation" aria-expanded="false">
+    <span>
+      <L zh="選單" en="Menu" />
+    </span>
+    <span>
+      <L zh="關閉" en="Close" />
+    </span>
+  </button>
 </header>
+<script>
+  import { trackEmailClick } from "@/lib/analytics";
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-language]");
+  function reflectLanguage() {
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.language === root.dataset.lang)));
+  }
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      const lang = b.dataset.language!;
+      root.dataset.lang = lang;
+      root.lang = lang === "en" ? "en" : "zh-TW";
+      try {
+        localStorage.setItem("language", lang);
+      } catch {}
+      document.dispatchEvent(new Event("sofia:language-change"));
+    }),
+  );
+  reflectLanguage();
+  document.addEventListener("sofia:language-change", reflectLanguage);
+  const menu = document.querySelector<HTMLButtonElement>("#menu")!;
+  const nav = document.querySelector("nav")!;
+  function toggle(open: boolean) {
+    menu.setAttribute("aria-expanded", String(open));
+    nav.classList.toggle("expanded", open);
+    if (open) nav.querySelectorAll("a")[2].focus();
+  }
+  menu.addEventListener("click", () => toggle(menu.getAttribute("aria-expanded") !== "true"));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("expanded")) {
+      toggle(false);
+      menu.focus();
+    }
+  });
+  document
+    .querySelectorAll('a[href^="mailto:"]:not([data-draft])')
+    .forEach((link) =>
+      link.addEventListener("click", () =>
+        trackEmailClick({
+          location: link.closest("footer") ? "footer" : "content",
+          lang: root.lang === "en" ? "en" : "zh",
+        }),
+      ),
+    );
+</script>

@@ -1,4 +1,7 @@
 ---
+import "@fontsource/newsreader/latin-500.css";
+import "@fontsource/newsreader/latin-500-italic.css";
+import "@fontsource/noto-serif-tc/600.css";
 import "../styles/global.css";
 import SEO from "@/components/SEO.astro";
 import type { Localized } from "@/data/site";
@@ -28,35 +31,16 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Typography: Newsreader + Noto Serif TC (display), Inter + Noto Sans TC (body), IBM Plex Mono (labels) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
-    />
     <!-- Favicon: SVG for modern browsers, PNG fallback, apple-touch-icon for iOS -->
     <link rel="icon" type="image/svg+xml" href={`${baseUrl}favicon.svg`} />
     <link rel="icon" type="image/png" sizes="32x32" href={`${baseUrl}favicon-32.png`} />
     <link rel="icon" type="image/png" sizes="192x192" href={`${baseUrl}favicon-192.png`} />
     <link rel="apple-touch-icon" sizes="180x180" href={`${baseUrl}apple-touch-icon.png`} />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#FAF8F3" />
     <meta name="generator" content={Astro.generator} />
-    <!-- Apply theme + language before paint to avoid FOUC -->
+    <!-- Apply language before paint to avoid FOUC -->
     <script is:inline>
       (function () {
-        try {
-          var stored = localStorage.getItem("theme");
-          var theme =
-            stored === "dark" || stored === "light"
-              ? stored
-              : window.matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light";
-          document.documentElement.classList.add(theme);
-        } catch (e) {
-          document.documentElement.classList.add("light");
-        }
         try {
           var lang = localStorage.getItem("language");
           if (lang !== "zh" && lang !== "en") lang = "zh";
@@ -108,6 +92,40 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
   <body class="min-h-screen bg-background text-foreground antialiased">
     <slot />
     <script is:inline>
+      // Preserve query strings on links to sections moved to another page.
+      (function () {
+        const home = {
+          training: "/hello/#workshop", advisory: "/hello/#advisory", speaking: "/hello/#talk",
+          other: "/hello/#other", intro: "/speaker/#bio", "referral-title": "/speaker/#bio",
+          "referral-copied": "/speaker/#bio",
+        };
+        for (const id of ["home-inquiry","inquiry-title","inquiry-intro","inquiry-topic","inquiry-draft","open-mail","inquiry-copied","home-manual-copy","manual-copy-label","manual-copy-text"])
+          home[id]="/hello/#draft";
+        const work = {
+          "omni-care": "/work/omni-ai/#service-design", dt42: "/about/#dt42",
+          capture: "/work/launch/", aikea: "/work/launch/", methodology: "/ai-coworker-methodology/"
+        };
+        function reveal() {
+          const id=location.hash.slice(1);
+          const routes=location.pathname==='/'?home:location.pathname.replace(/\/$/,'')==='/work'?work:{};
+          if (Object.hasOwn(routes,id)) {
+            const url=new URL(routes[id],location.origin);
+            url.search=location.search;
+            location.replace(url.href);
+            return;
+          }
+          const element=document.getElementById(id);
+          const archive=element?.closest('details.archive');
+          if (archive) {
+            archive.open=true;
+            requestAnimationFrame(()=>element.scrollIntoView());
+          }
+        }
+        reveal();
+        window.addEventListener('hashchange',reveal);
+      })();
+    </script>
+    <script is:inline>
       (function () {
         function localizeAttributes() {
           var en = document.documentElement.lang === "en";
@@ -115,6 +133,9 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
             var value = en ? node.dataset.en : node.dataset.zh;
             if (node.tagName === "TITLE") node.textContent = value;
             else node.content = value;
+          });
+          document.querySelectorAll("a[target='_blank']").forEach(function (link) {
+            link.setAttribute("aria-description", en ? "External link, opens in a new tab" : "外部連結，另開分頁");
           });
           document.querySelectorAll("[data-title-en]").forEach(function (node) {
             node.title = en ? node.dataset.titleEn : node.dataset.titleZh;
@@ -146,7 +167,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
             cta_location: target.getAttribute("data-cta-location") || "",
             cta_destination: target.getAttribute("data-cta-destination") || "",
             cta_content: target.getAttribute("data-cta-content") || "",
-            link_url: target.href || "",
+            link_url: target.protocol === "mailto:" ? "mailto:" : target.href || "",
           };
         }
 

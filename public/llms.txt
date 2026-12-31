@@ -31,6 +31,24 @@ Every blog post has a clean Markdown mirror — append `.md` to the post slug (n
 - [2020-03-25-catkea-diy.md](https://sofiayan.cc/blog/2020-03-25-catkea-diy.md)
 - [2020-02-21-remote-work.md](https://sofiayan.cc/blog/2020-02-21-remote-work.md)
 
+- [2022-life-in-oslo.md](https://sofiayan.cc/blog/2022-life-in-oslo.md)
+- [2024-bologna.md](https://sofiayan.cc/blog/2024-bologna.md)
+- [2024-florence.md](https://sofiayan.cc/blog/2024-florence.md)
+- [2024-rome.md](https://sofiayan.cc/blog/2024-rome.md)
+- [2024-venice.md](https://sofiayan.cc/blog/2024-venice.md)
+- [archive-words.md](https://sofiayan.cc/blog/archive-words.md)
+- [at-38.md](https://sofiayan.cc/blog/at-38.md)
+- [eight-percent.md](https://sofiayan.cc/blog/eight-percent.md)
+- [five-percent.md](https://sofiayan.cc/blog/five-percent.md)
+- [five-years.md](https://sofiayan.cc/blog/five-years.md)
+- [geneva.md](https://sofiayan.cc/blog/geneva.md)
+- [importance.md](https://sofiayan.cc/blog/importance.md)
+- [read-it-myself.md](https://sofiayan.cc/blog/read-it-myself.md)
+- [tour-leader.md](https://sofiayan.cc/blog/tour-leader.md)
+- [useless-and-real.md](https://sofiayan.cc/blog/useless-and-real.md)
+- [white-christmas.md](https://sofiayan.cc/blog/white-christmas.md)
+- [zurich.md](https://sofiayan.cc/blog/zurich.md)
+
 ## Speaker bookings
 
 - [Speaking and booking](https://sofiayan.cc/speaker/#booking): talks and workshops on enterprise AI adoption, AI coworkers, Code with Vibe, and digital content trust.
@@ -38,6 +56,11 @@ Every blog post has a clean Markdown mirror — append `.md` to the post slug (n
 - [LinkedIn DM](https://tw.linkedin.com/in/sofia-yan-b6318a31): for warm intros.
 
 ## Primary URLs
+
+- [Podcast](https://sofiayan.cc/podcast/)
+- [Say hi](https://sofiayan.cc/hello/)
+- [Capture × AIKEA](https://sofiayan.cc/work/launch/)
+- [Teaching](https://sofiayan.cc/work/teaching/)
 
 - [Home](https://sofiayan.cc/)
 - [Selected work](https://sofiayan.cc/work/): cases from Omni AI and Numbers Protocol.

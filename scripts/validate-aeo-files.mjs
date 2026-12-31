@@ -105,17 +105,17 @@ check("src/components/SEO.astro has 5 schema types", () => {
   return "all 5 schemas declared";
 });
 
-check("Speaker page uses the V3 sections, public booking, and FAQ data", () => {
+check("Speaker page uses the V4 sections, public booking, and FAQ data", () => {
   const page = read("src/pages/speaker.astro");
-  for (const marker of ['id="booking"', 'id="topics"', 'id="past-talks"', 'id="media"', 'id="evidence"', 'faq={faqs}', 'id="speaking.s1"', 'speakerBio[0]']) {
+  for (const marker of ['id="booking"', 'id="topics"', 'id="past-talks"', 'id="media"', 'id="evidence"', 'faq={faqs}', 'id="bio"', 'value={c.bio}', 'data-talks="host"', '/hello/#talk', 'kit-zh.txt', 'kit-en.txt']) {
     if (!page.includes(marker)) throw new Error(`missing ${marker}`);
   }
-  return "V3 speaking sections, FAQ, and compatibility anchor present";
+  return "V4 speaking sections, FAQ, and compatibility anchor present";
 });
 
-check("About page uses the V3 story, experience, and education", () => {
+check("About page uses the V4 story, experience, and education", () => {
   const page = read("src/pages/about.astro");
-  for (const marker of ['id="story.open"', 'about.body[0]', 'id="experience"', 'id="edu.1"', 'id="edu.2"']) {
+  for (const marker of ['c.gym', 'c.teaching', 'id="experience"', 'c.body', 'c.roles', '/blog/tour-leader/']) {
     if (!page.includes(marker)) throw new Error(`missing ${marker}`);
   }
   return "story, experience, and education present";

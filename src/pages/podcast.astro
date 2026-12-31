@@ -1,0 +1,78 @@
+---
+import Page from "@/layouts/Editorial.astro";
+import L from "@/components/Localized.astro";
+import SiteLink from "@/components/SiteLink.astro";
+import Paragraphs from "@/components/Paragraphs.astro";
+import copy, { metadata } from "@/data/editorial";
+import { profile } from "@/data/site";
+const c = copy.podcast;
+const episode = "https://open.spotify.com/episode/4AYMuQMIFhxJpgotTdClUM";
+---
+
+<Page metadata={metadata(c.title, c.body[0])}>
+  <section class="spread audio">
+    <h1>
+      <L {...c.title} />
+    </h1>
+    <div class="flow">
+      <Paragraphs body={c.body} />
+      <SiteLink href="https://open.spotify.com/show/1lJePUUeOjnO63dSDEK5ea">
+        <L {...c.listen} /> ↗
+      </SiteLink>
+    </div>
+  </section>
+  <section class="spread chapter">
+    <h2>
+      <L {...c.first} />
+    </h2>
+    <div class="flow">
+      <h3 lang="zh-Hant">{c.episode}</h3>
+      <p>
+        <L {...c.summary} />
+      </p>
+      <div class="row">
+        <SiteLink href={episode}>
+          <L {...c.play} /> ↗
+        </SiteLink>
+        <button id="load" data-src={episode.replace("/episode/", "/embed/episode/")}>
+          <L zh="載入播放器" en="Load player" />
+        </button>
+      </div>
+      <div id="player" hidden>
+        <SiteLink href={episode}>
+          <L {...c.fallback} />
+        </SiteLink>
+      </div>
+      <div>
+        <a class="whitespace-pre-wrap" href="/ai-coworker-methodology/">
+          <L {...c.related} />
+        </a>
+      </div>
+    </div>
+  </section>
+  <div class="chapter">
+    <a href={"mailto:" + profile.email}>
+      <L {...c.send} />
+    </a>
+  </div>
+</Page>
+<script>
+  const button = document.getElementById("load")!;
+  button.addEventListener(
+    "click",
+    () => {
+      const player = document.getElementById("player")!;
+      const iframe = document.createElement("iframe");
+      iframe.title = "Spotify · Pickle";
+      iframe.src = button.dataset.src!;
+      iframe.width = "100%";
+      iframe.height = "232";
+      iframe.allow = "encrypted-media; fullscreen; picture-in-picture";
+      player.prepend(iframe);
+      player.hidden = false;
+      button.hidden = true;
+      player.querySelector("a")!.focus({ preventScroll: true });
+    },
+    { once: true },
+  );
+</script>
