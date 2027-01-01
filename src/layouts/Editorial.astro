@@ -1,0 +1,18 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import type { Localized } from "@/data/site";
+interface Props {
+  metadata: { title: Localized; description: Localized };
+  faq?: { question: string; answer: string }[];
+}
+---
+
+<BaseLayout {...Astro.props}>
+  <Header />
+  <main class="wrap">
+    <slot />
+  </main>
+  <Footer />
+</BaseLayout>

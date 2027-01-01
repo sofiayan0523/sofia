@@ -1,5 +1,6 @@
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
+import copy from "@/data/editorial.json";
 import { attribution } from "@/data/site";
 
 // Plain-text Markdown mirrors of every blog post, for AI agents / answer engines
@@ -19,7 +20,7 @@ export const GET: APIRoute = ({ props }) => {
   const d = post.data;
   const slug = post.id.replace(/\.mdx?$/, "");
   const canonical = `https://sofiayan.cc/blog/${slug}/`;
-  const published = d.publishedAt instanceof Date ? d.publishedAt.toISOString().slice(0, 10) : "";
+  const published = d.publishedAt instanceof Date ? d.publishedAt.toLocaleDateString("sv-SE",{timeZone:"Asia/Taipei"}) : "";
   const tags = Array.isArray(d.tags) && d.tags.length ? d.tags.join(", ") : "";
 
   const meta = [
@@ -44,12 +45,14 @@ export const GET: APIRoute = ({ props }) => {
   // Strip MDX import/export statements and collapse excess blank lines so the
   // mirror reads as clean prose.
   const body = (post.body ?? "")
+    .replace(/\[([^\]]+)\]\(https:\/\/drive\.google\.com\/drive\/u\/\d+\/search\?[^)]*\)/g, "$1")
     .replace(/^\s*import\s.+$/gm, "")
     .replace(/^\s*export\s.+$/gm, "")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
 
-  return new Response(`${header}\n\n${body}\n`, {
+  const note = d.reposted ? "\n\n" + copy.blog.source.zh : "";
+  return new Response(`${header}\n\n${body}${note}\n`, {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
     },

@@ -1,94 +1,71 @@
 ---
-import { getCollection } from "astro:content";
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import Header from "@/components/Header.astro";
-import Footer from "@/components/Footer.astro";
-import BlogCard from "@/components/BlogCard.astro";
-import T from "@/components/T.astro";
-import Localized from "@/components/Localized.astro";
-import LockedCopy from "@/components/LockedCopy.astro";
-import { sitePath } from "@/data/site";
-import { blogIntro } from "@/data/writing-copy";
-import { pageMeta } from "@/data/page-meta";
-
+import Page from "@/layouts/Editorial.astro";
+import L from "@/components/Localized.astro";
+import Stories from "@/components/Stories.astro";
+import Paragraphs from "@/components/Paragraphs.astro";
+import copy, { metadata } from "@/data/editorial";
+import { stories } from "@/data/writing";
 const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-
-const posts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime(),
-);
-
-const categoryOrder = ["ai-insights", "travel"] as const;
-const categoryLabels = { "ai-insights": "category.ai", travel: "category.life" } as const;
-const publishedCategories = new Set(posts.map((post) => post.data.category));
-const categories = ["all", ...categoryOrder.filter((cat) => publishedCategories.has(cat))] as const;
+const c = copy.blog;
+const items = await stories();
 ---
 
-<BaseLayout metadata={pageMeta["/blog/"]}>
-  <Header />
-  <main class="pt-24 pb-20 px-6 md:pt-28">
-    <div class="w-full max-w-5xl mx-auto">
-      <div class="space-y-5 animate-fade-up">
-        <div class="max-w-2xl">
-          <h1 class="page-heading"><Localized {...blogIntro.title} /></h1>
-          <p class="mt-4 text-lg text-muted-foreground"><Localized {...blogIntro.copy} sentenceLines /></p>
-        </div>
-        <a href={sitePath("/ai-coworker-methodology/")} class="text-link inline-block"><LockedCopy id="method.name" /></a>
-
-        <!-- Search (Pagefind UI mounts here) — prominent placement for easy finding -->
-        <div class="max-w-md">
-          <p class="text-sm text-muted-foreground mb-2">
-            <span data-l="zh">想找特定主題？</span><span data-l="en">Looking for a specific topic?</span>
-          </p>
-          <div id="search" class="text-sm"></div>
-          <p data-l="en" lang="en" class="text-xs text-muted-foreground">Search results are articles in Traditional Chinese.</p>
-        </div>
-
-        <!-- Category filter (client-side, progressive enhancement) -->
-        <div class="flex flex-wrap gap-2" data-category-filter>
-          {
-            categories.map((cat) => (
-              <button
-                type="button"
-                data-cat={cat}
-                aria-pressed={cat === "all"}
-                class:list={[
-                  "px-4 py-1.5 rounded-full text-sm border transition-colors",
-                  cat === "all"
-                    ? "bg-primary text-primary-foreground border-primary"
-                    : "border-border hover:bg-secondary",
-                ]}
-              >
-                {cat === "all" ? <T k="category.all" /> : <LockedCopy id={categoryLabels[cat]} />}
-              </button>
-            ))
-          }
-        </div>
-
-        <div id="posts-grid" class="divide-y divide-border/60 border-y border-border/60">
-          {posts.map((post, i) => (
-            <div data-post data-cat={post.data.category}>
-              <BlogCard post={post} index={i} headingLevel="h2" compact />
-            </div>
-          ))}
-        </div>
-
-        <p
-          id="no-results"
-          class="hidden text-center py-20 text-muted-foreground"
-        >
-          <T k="blog.empty" />
-        </p>
-      </div>
-    </div>
-  </main>
-  <Footer />
-</BaseLayout>
-
-<!-- Pagefind UI -->
-<link
-  rel="stylesheet"
-  href={`${baseUrl}pagefind/pagefind-ui.css`}
-/>
+<Page metadata={metadata(c.title, c.body[0])}>
+  <div class="intro flow">
+    <h1>
+      <L {...c.title} />
+    </h1>
+    <Paragraphs body={c.body} />
+  </div>
+  <div id="search"></div>
+  <div class="filters">
+    {Object.entries(c.topics).map(([key, label]) => (
+      <button data-topic={key}>
+        <L {...label} />
+      </button>
+    ))}
+  </div>
+  <div id="posts-grid">
+    <Stories {items} />
+  </div>
+  <a id="no-results" href="/blog/" hidden>
+    <L {...c.empty} />
+  </a>
+  <a class="after" href="/ai-coworker-methodology/">
+    <L {...copy.method.title} />
+  </a>
+</Page>
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-topic]")];
+  const rows = [...document.querySelectorAll<HTMLElement>("[data-topics]")];
+  const legacy = new Map([
+    ["travel", "elsewhere"],
+    ["ai-insights", "ai"],
+    ["thoughts", "life"],
+  ]);
+  function update() {
+    const params = new URLSearchParams(location.search);
+    const selected = params.get("topic") || legacy.get(params.get("category") || "") || "all";
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.topic === selected)));
+    rows.forEach(
+      (row) => (row.hidden = selected !== "all" && !row.dataset.topics!.split(" ").includes(selected)),
+    );
+    document.getElementById("no-results")!.hidden = rows.some((row) => !row.hidden);
+  }
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      const url = new URL(location.href);
+      url.searchParams.delete("category");
+      if (b.dataset.topic === "all") url.searchParams.delete("topic");
+      else url.searchParams.set("topic", b.dataset.topic!);
+      if (url.href !== location.href) history.pushState(null, "", url);
+      update();
+    }),
+  );
+  update();
+  window.addEventListener("popstate", update);
+</script>
+<link rel="stylesheet" href={`${baseUrl}pagefind/pagefind-ui.css`} />
 <script src={`${baseUrl}pagefind/pagefind-ui.js`} is:inline></script>
 <script is:inline define:vars={{ baseUrl }}>
   let searchUI;
@@ -124,56 +101,4 @@ const categories = ["all", ...categoryOrder.filter((cat) => publishedCategories.
   }
   document.addEventListener("DOMContentLoaded", mountSearch);
   document.addEventListener("sofia:language-change", mountSearch);
-
-  // Category filter (vanilla JS with URL Query Persistence)
-  document.addEventListener("DOMContentLoaded", () => {
-    const filterContainer = document.querySelector("[data-category-filter]");
-    if (!filterContainer) return;
-    const buttons = filterContainer.querySelectorAll("button[data-cat]");
-    const posts = document.querySelectorAll("#posts-grid [data-post]");
-    const noResults = document.querySelector("#no-results");
-
-    function setCategory(target) {
-      buttons.forEach((b) => {
-        const isActive = b.dataset.cat === target;
-        b.setAttribute("aria-pressed", String(isActive));
-        b.classList.toggle("bg-primary", isActive);
-        b.classList.toggle("text-primary-foreground", isActive);
-        b.classList.toggle("border-primary", isActive);
-        b.classList.toggle("border-border", !isActive);
-        b.classList.toggle("hover:bg-secondary", !isActive);
-      });
-      let visible = 0;
-      posts.forEach((p) => {
-        const cat = p.dataset.cat;
-        const show = target === "all" || cat === target;
-        p.style.display = show ? "" : "none";
-        if (show) visible++;
-      });
-      if (noResults) noResults.classList.toggle("hidden", visible !== 0);
-
-      // Update URL query parameter
-      const url = new URL(window.location.href);
-      if (target === "all") {
-        url.searchParams.delete("category");
-      } else {
-        url.searchParams.set("category", target);
-      }
-      window.history.replaceState({}, "", url.toString());
-    }
-
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setCategory(btn.dataset.cat);
-      });
-    });
-
-    // On initial load, check URL for category query parameter
-    const urlParams = new URLSearchParams(window.location.search);
-    const initialCat = urlParams.get("category") || "all";
-    const validCats = Array.from(buttons).map((b) => b.dataset.cat);
-    if (validCats.includes(initialCat)) {
-      setCategory(initialCat);
-    }
-  });
 </script>

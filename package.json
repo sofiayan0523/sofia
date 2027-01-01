@@ -23,6 +23,8 @@
     "@astrojs/rss": "^4.0.0",
     "@astrojs/sitemap": "^3.2.0",
     "@astrojs/tailwind": "^5.1.0",
+    "@fontsource/newsreader": "^6.0.3",
+    "@fontsource/noto-serif-tc": "^6.0.2",
     "astro": "^5.0.0",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",

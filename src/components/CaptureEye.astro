@@ -55,9 +55,10 @@ const imageStyle = imgStyle ?? `width: ${width}`;
       .capture-eye-button.full-visibility {
         opacity: 0.38 !important;
         pointer-events: none !important;
-        transition: opacity 180ms ease, transform 180ms ease !important;
+        transition: opacity 150ms ease !important;
       }
 
+      @media (prefers-reduced-motion: reduce) { .capture-eye-button { transition: none !important; } }
       :host(:hover) .capture-eye-button,
       :host(:focus-within) .capture-eye-button,
       :host(:hover) .capture-eye-button.full-visibility,

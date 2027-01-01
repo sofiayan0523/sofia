@@ -1,32 +1,20 @@
 ---
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import Header from "@/components/Header.astro";
-import Footer from "@/components/Footer.astro";
-import T from "@/components/T.astro";
-import { getTranslations, DEFAULT_LANG } from "@/i18n";
-
-const t = getTranslations(DEFAULT_LANG);
-const en = getTranslations("en");
-const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+import Page from "@/layouts/Editorial.astro";
+import L from "@/components/Localized.astro";
+import copy, { metadata } from "@/data/editorial";
 ---
 
-<BaseLayout metadata={{
-  title: { zh: t("notfound.title"), en: en("notfound.title") },
-  description: { zh: t("notfound.description"), en: en("notfound.description") },
-}}>
-  <Header />
-  <main class="min-h-[60vh] flex items-center justify-center pt-32 pb-20 px-6">
-    <div class="text-center space-y-6 animate-fade-up">
-      <p class="font-display text-4xl md:text-5xl font-medium">404</p>
-      <h1 class="font-display text-xl md:text-2xl font-medium"><T k="notfound.title" /></h1>
-      <p class="text-muted-foreground max-w-md mx-auto"><T k="notfound.description" /></p>
-      <a
-        href={baseUrl}
-        class="inline-flex items-center gap-1 px-6 py-3 rounded-md bg-primary text-primary-foreground hover:opacity-90 transition-opacity font-medium"
-      >
-        <T k="notfound.home" />
+<Page metadata={metadata({ zh: "404", en: "404" }, copy.missing)}>
+  <div class="measure flow">
+    <h1>404</h1>
+    <p>
+      <L {...copy.missing} />
+    </p>
+    <div class="row">
+      <a href="/">Sofia Yan</a>
+      <a href="/blog/">
+        <L zh="所有文章" en="All writing" />
       </a>
     </div>
-  </main>
-  <Footer />
-</BaseLayout>
+  </div>
+</Page>

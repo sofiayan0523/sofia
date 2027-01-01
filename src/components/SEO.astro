@@ -1,6 +1,6 @@
 ---
 import { attribution, companies, profile, type Localized } from "@/data/site";
-import { pageMeta } from "@/data/page-meta";
+import copy from "@/data/editorial.json";
 
 interface Props {
   title?: string;
@@ -19,8 +19,8 @@ interface Props {
 }
 
 const SITE_NAME = "Sofia Yan";
-const DEFAULT_TITLE = pageMeta["/"].title.zh;
-const DEFAULT_DESCRIPTION = pageMeta["/"].description.zh;
+const DEFAULT_TITLE = copy.home.meta.title.zh;
+const DEFAULT_DESCRIPTION = copy.home.meta.description.zh;
 const TWITTER_HANDLE = "@sofia_numbers";
 
 const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/");
@@ -41,7 +41,7 @@ const {
   faq,
 } = Astro.props;
 
-const page = metadata ?? (!title ? pageMeta["/"] : undefined);
+const page = metadata ?? (!title ? copy.home.meta : undefined);
 const fullTitle = page?.title.zh ?? `${title} | ${SITE_NAME}`;
 const description = page?.description.zh ?? articleDescription ?? DEFAULT_DESCRIPTION;
 const socialTitle = social?.title.zh ?? fullTitle;
@@ -132,7 +132,7 @@ const orgSchema = {
   url: companies.numbers.url,
   logo: "https://www.numbersprotocol.io/og-image.png",
   description:
-    "Numbers Protocol builds provenance infrastructure for the AI agentic economy. Tagline: Human Truth, Machine Proof. C2PA member; cited by NIST AI Risk Management Framework; co-designed ERC-7053 and ERC-7517 Ethereum standards.",
+    "Numbers Protocol builds provenance infrastructure for the AI agentic economy. Tagline: Human Truth. Machine Proof. C2PA member; cited by NIST AI Risk Management Framework; co-designed ERC-7053 and ERC-7517 Ethereum standards.",
   foundingDate: "2019",
   founder: { "@type": "Person", name: "Sofia Yan" },
   sameAs: [
@@ -159,7 +159,7 @@ const websiteSchema = {
 const articleSchema = type === "article" && article
   ? {
       "@context": "https://schema.org",
-      "@type": "Article",
+      "@type": "BlogPosting",
       headline: title ?? DEFAULT_TITLE,
       description,
       image: [ogImage],

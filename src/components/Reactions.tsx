@@ -14,10 +14,10 @@ interface ReactionCounts {
 }
 
 const REACTION_TYPES = [
-  { key: "claps", label_zh: "鼓掌", label_en: "Clap", emoji: "👏", col: "claps", activeBg: "bg-[#7F9C7E]/15 border-[#7F9C7E] text-[#7F9C7E]" },
-  { key: "loves", label_zh: "溫暖", label_en: "Love", emoji: "❤️", col: "loves", activeBg: "bg-[#F9C6C0]/20 border-[#F9C6C0] text-[#ED5D29]" },
-  { key: "insights", label_zh: "啟發", label_en: "Insightful", emoji: "💡", col: "insights", activeBg: "bg-[#D8B76A]/15 border-[#D8B76A] text-[#D8B76A]" },
-  { key: "amazes", label_zh: "驚嘆", label_en: "Amazed", emoji: "😮", col: "amazes", activeBg: "bg-[#C1E1DC]/20 border-[#C1E1DC] text-[#2E52A0]" },
+  { key: "claps", label_zh: "鼓掌", label_en: "Clap", col: "claps", activeBg: "bg-[#7F9C7E]/15 border-[#7F9C7E] text-[#7F9C7E]" },
+  { key: "loves", label_zh: "溫暖", label_en: "Love", col: "loves", activeBg: "bg-[#F9C6C0]/20 border-[#F9C6C0] text-[#ED5D29]" },
+  { key: "insights", label_zh: "啟發", label_en: "Insightful", col: "insights", activeBg: "bg-[#D8B76A]/15 border-[#D8B76A] text-[#D8B76A]" },
+  { key: "amazes", label_zh: "驚嘆", label_en: "Amazed", col: "amazes", activeBg: "bg-[#C1E1DC]/20 border-[#C1E1DC] text-[#2E52A0]" },
 ] as const;
 
 export default function Reactions({ slug, lang: initialLang = "zh" }: ReactionsProps) {
@@ -36,7 +36,6 @@ export default function Reactions({ slug, lang: initialLang = "zh" }: ReactionsP
   });
   const [userReactions, setUserReactions] = useState<Record<string, number>>({});
   const [loading, setLoading] = useState(true);
-  const [animatingKey, setAnimatingKey] = useState<string | null>(null);
 
   const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
   const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -130,9 +129,6 @@ export default function Reactions({ slug, lang: initialLang = "zh" }: ReactionsP
       console.error(e);
     }
 
-    // Trigger bounce animation
-    setAnimatingKey(key);
-    setTimeout(() => setAnimatingKey(null), 300);
 
     // 2. Persist in Supabase
     if (!hasSupabase) return;
@@ -167,13 +163,12 @@ export default function Reactions({ slug, lang: initialLang = "zh" }: ReactionsP
         {reactTitle}
       </p>
       <div className="flex items-center gap-3 flex-wrap">
-        {REACTION_TYPES.map(({ key, label_zh, label_en, emoji, col, activeBg }) => {
+        {REACTION_TYPES.map(({ key, label_zh, label_en, col, activeBg }) => {
           const count = counts[key];
           const userCount = userReactions[key] || 0;
           const isReacted = userCount > 0;
           const isClap = key === "claps";
           const canClick = isClap ? userCount < 10 : userCount < 1;
-          const isAnimating = animatingKey === key;
           const label = lang === "zh" ? label_zh : label_en;
 
           return (
@@ -186,13 +181,11 @@ export default function Reactions({ slug, lang: initialLang = "zh" }: ReactionsP
                   ? activeBg
                   : "border-border bg-card text-foreground hover:bg-secondary/50"
               } ${
-                isAnimating ? "scale-125 rotate-3" : "scale-100 rotate-0"
-              } ${
-                !canClick && !isClap ? "opacity-90 cursor-default" : "cursor-pointer active:scale-95"
+                !canClick && !isClap ? "opacity-90 cursor-default" : "cursor-pointer"
               }`}
               title={`${label}${isClap ? ` (${userCount}/10)` : ""}`}
             >
-              <span className={`text-base ${isAnimating ? "animate-ping" : ""}`}>{emoji}</span>
+              <span>{label}</span>
               <span className="font-medium">{count}</span>
               {isClap && userCount > 0 && (
                 <span className="text-[10px] px-1 bg-[#7F9C7E]/20 text-[#7F9C7E] rounded-md font-bold">

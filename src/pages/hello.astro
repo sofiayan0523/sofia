@@ -1,0 +1,122 @@
+---
+import Page from "@/layouts/Editorial.astro";
+import L from "@/components/Localized.astro";
+import SiteLink from "@/components/SiteLink.astro";
+import CopyText from "@/components/CopyText.astro";
+import copy, { metadata } from "@/data/editorial";
+import { profile } from "@/data/site";
+const c = copy.hello;
+const keys = ["workshop", "advisory", "talk"];
+const note = (lang: "zh" | "en") => c.subject[1][lang] + "\n\n" + c.body[lang];
+---
+
+<Page metadata={metadata(c.title, c.intro)}>
+  <div class="intro flow">
+    <h1>
+      <L {...c.title} />
+    </h1>
+    <p>
+      <L {...c.intro} />
+    </p>
+    <div class="row">
+      <a href={"mailto:" + profile.email}>{profile.email}</a>
+      <SiteLink href={profile.linkedin}>LinkedIn</SiteLink>
+    </div>
+  </div>
+  <div class="choices">
+    {c.topics.map(([title, description], i) => (
+      <a class="pair" href={"#" + keys[i]} id={keys[i]}>
+        <span>
+          <L {...title} />
+        </span>
+        <p>
+          <L {...description} />
+        </p>
+      </a>
+    ))}
+    <p id="other">
+      <L {...c.other} />
+    </p>
+  </div>
+  <section class="chapter spread" id="draft">
+    <h2>
+      <L {...c.draft} />
+    </h2>
+    <div class="flow">
+      {(["zh", "en"] as const).map((lang) => (
+        <div class="draft flow" data-l={lang} lang={lang === "zh" ? "zh-Hant" : "en"}>
+          <label>
+            {c.subject[0][lang]}
+            <input data-template={c.subject[1][lang]} value={c.subject[1][lang]} />
+          </label>
+          <textarea rows="6" aria-label={c.draft[lang]}>{c.body[lang]}</textarea>
+          <a
+            data-draft
+            href={
+              "mailto:" +
+              profile.email +
+              "?subject=" +
+              encodeURIComponent(c.subject[1][lang]) +
+              "&body=" +
+              encodeURIComponent(c.body[lang])
+            }
+          >
+            {c.actions[0][lang]} ↗
+          </a>
+        </div>
+      ))}
+      <CopyText label={c.actions[1]} value={{ zh: note("zh"), en: note("en") }} />
+      <p class="fine">
+        <L {...c.actions[2]} />
+      </p>
+    </div>
+  </section>
+</Page>
+<script>
+  import { trackInviteOpen, trackInviteMail } from "@/lib/analytics";
+  const choices = [...document.querySelectorAll<HTMLAnchorElement>(".choices a")];
+  const copyButton = document.querySelector<HTMLButtonElement>("#draft [data-copy-zh]")!;
+  const drafts = [...document.querySelectorAll<HTMLElement>(".draft")];
+  const lang = () => (document.documentElement.lang === "en" ? "en" : "zh");
+  const topic = () => choices.find((a) => a.hash === location.hash);
+  for (const draft of drafts) {
+    const input = draft.querySelector("input")!;
+    const body = draft.querySelector("textarea")!;
+    const link = draft.querySelector("a")!;
+    const prefix = link.href.split("?")[0];
+    const language = draft.dataset.l!;
+    function sync() {
+      link.href =
+        prefix + "?subject=" + encodeURIComponent(input.value) + "&body=" + encodeURIComponent(body.value);
+      copyButton.setAttribute("data-copy-" + language, input.value + "\n\n" + body.value);
+      document.querySelector<HTMLElement>("[data-copy-fallback]")!.hidden = true;
+    }
+    function select() {
+      const choice = topic();
+      const name = choice?.querySelector('span [data-l="' + language + '"]')?.textContent;
+      if (!input.dataset.edited)
+        input.value = name
+          ? input.dataset.template!.replace(/［主題］|\[topic\]/, name)
+          : input.dataset.template!;
+      sync();
+    }
+    input.addEventListener("input", () => {
+      input.dataset.edited = "true";
+      sync();
+    });
+    body.addEventListener("input", sync);
+    link.addEventListener("click", () => trackInviteMail({ topic: topic()?.id || "other", lang: lang() }));
+    window.addEventListener("hashchange", select);
+    window.addEventListener("pageshow", select);
+    select();
+  }
+  function highlight() {
+    for (const a of choices) {
+      if (a === topic()) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    }
+  }
+  highlight();
+  window.addEventListener("hashchange", highlight);
+  choices.forEach((a) => a.addEventListener("click", () => trackInviteOpen({ topic: a.id, lang: lang() })));
+</script>

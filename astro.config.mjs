@@ -14,7 +14,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     react(),
-    sitemap({ filter: (url) => !/^\/career\/?$/.test(new URL(url).pathname) }),
+    sitemap({ filter: (url) => !/^\/(?:career\/?$|posts\/|404(?:\.html)?\/?$)/.test(new URL(url).pathname) }),
     tailwind({
       applyBaseStyles: false,
     }),

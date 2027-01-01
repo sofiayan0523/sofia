@@ -4,6 +4,10 @@ const posts = defineCollection({
   type: "content",
   schema: z.object({
     title: z.string(),
+    titleEn: z.string().optional(),
+    excerptEn: z.string().optional(),
+    topics: z.array(z.enum(["work", "ai", "tried", "elsewhere", "life"])).optional(),
+    reposted: z.boolean().default(false),
     excerpt: z.string().optional(),
     category: z.enum(["travel", "ai-insights", "thoughts"]),
     tags: z.array(z.string()).default([]),

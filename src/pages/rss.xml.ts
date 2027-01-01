@@ -1,3 +1,4 @@
+import copy from "@/data/editorial.json";
 import rss from "@astrojs/rss";
 import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
@@ -15,9 +16,8 @@ export const GET: APIRoute = async (context) => {
   const siteRoot = `${origin}${base}`;
 
   return rss({
-    title: "Sofia Yan | Tech & Travel",
-    description:
-      "探索 AI、區塊鏈與數位內容驗證的交會點。旅行手記、科技觀察，以及對生活的隨想。",
+    title: copy.home.meta.title.zh,
+    description: copy.home.meta.description.zh,
     site: siteRoot,
     items: posts.map((post) => ({
       title: post.data.title,
@@ -25,7 +25,7 @@ export const GET: APIRoute = async (context) => {
       description: post.data.excerpt ?? "",
       // Use full URL; rss helper normalises it correctly.
       link: `${siteRoot}blog/${post.id.replace(/\.mdx?$/, "")}/`,
-      categories: [post.data.category, ...(post.data.tags ?? [])],
+      categories: [...(post.data.topics ?? [post.data.category]), ...post.data.tags],
     })),
     customData: `<language>zh-tw</language>`,
   });
